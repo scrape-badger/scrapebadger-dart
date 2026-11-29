@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **requestId** | **String** |  | 
 **batchId** | **String** |  | 
 **status** | **int** | The call's own HTTP status. | 
-**headers** | **BuiltMap&lt;String, String&gt;** | The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms, x-api-tier). | 
+**headers** | **BuiltMap&lt;String, String&gt;** | The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms). | 
 **resultUrl** | **String** |  | 
 **resultExpiresAt** | **int** | Unix time. | 
 **bodySize** | **int** |  | 

@@ -23,7 +23,7 @@ class AccountApi {
   const AccountApi(this._dio, this._serializers);
 
   /// Get account info
-  /// Get account details for the authenticated API key.  Returns credit balances, tier, rate limit, and subscription details. No credits are deducted for this call.
+  /// Get account details for the authenticated API key.  Returns credit balances, max concurrency, requests in flight, and subscription details. No credits are deducted for this call.
   ///
   /// Parameters:
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation

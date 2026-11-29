@@ -28,7 +28,7 @@ void main() {
       // TODO
     });
 
-    // The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms, x-api-tier).
+    // The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms).
     // BuiltMap<String, String> headers
     test('to test the property `headers`', () async {
       // TODO

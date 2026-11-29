@@ -17,7 +17,7 @@ part 'webhook_event.g.dart';
 /// * [requestId] 
 /// * [batchId] 
 /// * [status] - The call's own HTTP status.
-/// * [headers] - The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms, x-api-tier).
+/// * [headers] - The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms).
 /// * [resultUrl] 
 /// * [resultExpiresAt] - Unix time.
 /// * [bodySize] 
@@ -41,7 +41,7 @@ abstract class WebhookEvent implements Built<WebhookEvent, WebhookEventBuilder> 
   @BuiltValueField(wireName: r'status')
   int get status;
 
-  /// The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms, x-api-tier).
+  /// The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms).
   @BuiltValueField(wireName: r'headers')
   BuiltMap<String, String?> get headers;
 

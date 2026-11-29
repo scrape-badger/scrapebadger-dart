@@ -10,14 +10,14 @@ import 'package:built_value/serializer.dart';
 
 part 'account_info.g.dart';
 
-/// Account information response.
+/// Account information response: credit balances and max concurrency.
 ///
 /// Properties:
 /// * [creditsBalance] 
 /// * [subscriptionCreditsBalance] 
 /// * [totalCreditsBalance] 
-/// * [tier] 
-/// * [rateLimitPerMinute] 
+/// * [maxConcurrency] 
+/// * [concurrentRequests] 
 /// * [subscription] 
 /// * [agentTrial] 
 @BuiltValue()
@@ -31,11 +31,11 @@ abstract class AccountInfo implements Built<AccountInfo, AccountInfoBuilder> {
   @BuiltValueField(wireName: r'total_credits_balance')
   int get totalCreditsBalance;
 
-  @BuiltValueField(wireName: r'tier')
-  String? get tier;
+  @BuiltValueField(wireName: r'max_concurrency')
+  int get maxConcurrency;
 
-  @BuiltValueField(wireName: r'rate_limit_per_minute')
-  int? get rateLimitPerMinute;
+  @BuiltValueField(wireName: r'concurrent_requests')
+  int get concurrentRequests;
 
   @BuiltValueField(wireName: r'subscription')
   SubscriptionInfo? get subscription;
@@ -81,15 +81,15 @@ class _$AccountInfoSerializer implements PrimitiveSerializer<AccountInfo> {
       object.totalCreditsBalance,
       specifiedType: const FullType(int),
     );
-    yield r'tier';
-    yield object.tier == null ? null : serializers.serialize(
-      object.tier,
-      specifiedType: const FullType.nullable(String),
+    yield r'max_concurrency';
+    yield serializers.serialize(
+      object.maxConcurrency,
+      specifiedType: const FullType(int),
     );
-    yield r'rate_limit_per_minute';
-    yield object.rateLimitPerMinute == null ? null : serializers.serialize(
-      object.rateLimitPerMinute,
-      specifiedType: const FullType.nullable(int),
+    yield r'concurrent_requests';
+    yield serializers.serialize(
+      object.concurrentRequests,
+      specifiedType: const FullType(int),
     );
     if (object.subscription != null) {
       yield r'subscription';
@@ -149,21 +149,19 @@ class _$AccountInfoSerializer implements PrimitiveSerializer<AccountInfo> {
           ) as int;
           result.totalCreditsBalance = valueDes;
           break;
-        case r'tier':
+        case r'max_concurrency':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
-          result.tier = valueDes;
+            specifiedType: const FullType(int),
+          ) as int;
+          result.maxConcurrency = valueDes;
           break;
-        case r'rate_limit_per_minute':
+        case r'concurrent_requests':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(int),
-          ) as int?;
-          if (valueDes == null) continue;
-          result.rateLimitPerMinute = valueDes;
+            specifiedType: const FullType(int),
+          ) as int;
+          result.concurrentRequests = valueDes;
           break;
         case r'subscription':
           final valueDes = serializers.deserialize(

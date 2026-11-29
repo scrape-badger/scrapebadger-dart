@@ -22,13 +22,13 @@ void main() {
       // TODO
     });
 
-    // String tier
-    test('to test the property `tier`', () async {
+    // int maxConcurrency
+    test('to test the property `maxConcurrency`', () async {
       // TODO
     });
 
-    // int rateLimitPerMinute
-    test('to test the property `rateLimitPerMinute`', () async {
+    // int concurrentRequests
+    test('to test the property `concurrentRequests`', () async {
       // TODO
     });
 

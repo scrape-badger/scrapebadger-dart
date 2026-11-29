@@ -11,8 +11,8 @@ Name | Type | Description | Notes
 **creditsBalance** | **int** |  | 
 **subscriptionCreditsBalance** | **int** |  | 
 **totalCreditsBalance** | **int** |  | 
-**tier** | **String** |  | 
-**rateLimitPerMinute** | **int** |  | 
+**maxConcurrency** | **int** |  | 
+**concurrentRequests** | **int** |  | 
 **subscription** | [**SubscriptionInfo**](SubscriptionInfo.md) |  | [optional] 
 **agentTrial** | [**AgentTrialInfo**](AgentTrialInfo.md) |  | [optional] 
 
