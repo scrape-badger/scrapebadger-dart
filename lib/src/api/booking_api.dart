@@ -671,7 +671,7 @@ class BookingApi {
   }
 
   /// Search properties
-  /// Search Booking.com properties by destination, with dates, occupancy, sorting and filters. Returns prices, review scores, coordinates, room configuration and photos. Paginate with &#x60;offset&#x60;.
+  /// Search Booking.com properties by destination, with dates, occupancy, sorting and filters. Returns prices, review scores, coordinates, room configuration and photos. Paginate with &#x60;offset&#x60;, up to 1000: split a search with more results into narrower ones (property type, star class, a smaller destination) and merge on &#x60;property_id&#x60;.
   ///
   /// Parameters:
   /// * [location] - Free-text destination, e.g. 'Rome'
@@ -682,10 +682,10 @@ class BookingApi {
   /// * [adults] 
   /// * [children] - Comma-separated children ages, e.g. '4,9'
   /// * [rooms] 
-  /// * [offset] - Result offset for pagination
+  /// * [offset] - Result offset for pagination, 0 to 1000. Booking serves a search's first 1,000 results plus one page; a larger offset is a 400
   /// * [limit] 
   /// * [sort] - popularity | price | class_descending | class_ascending | distance_from_search | bayesian_review_score | review_score_and_price | upsort_bh
-  /// * [filters] - Semicolon-separated Booking filter ids, e.g. 'class=4'
+  /// * [filters] - Semicolon-separated Booking filter ids, e.g. 'class=4;mealplan=1'. A filter Booking does not apply is a 400, never an unfiltered result. class takes 1 to 5: Booking has no unrated filter (unrated properties have a null star_rating)
   /// * [currency] - ISO currency, e.g. EUR, USD, GBP
   /// * [language] - Locale, e.g. en-us, fr, de, es
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.

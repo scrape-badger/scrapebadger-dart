@@ -63,7 +63,7 @@ void main() {
 
     // Search properties
     //
-    // Search Booking.com properties by destination, with dates, occupancy, sorting and filters. Returns prices, review scores, coordinates, room configuration and photos. Paginate with `offset`.
+    // Search Booking.com properties by destination, with dates, occupancy, sorting and filters. Returns prices, review scores, coordinates, room configuration and photos. Paginate with `offset`, up to 1000: split a search with more results into narrower ones (property type, star class, a smaller destination) and merge on `property_id`.
     //
     //Future<JsonObject> bookingSearchProperties({ String location, int destId, String destType, String checkin, String checkout, int adults, String children, int rooms, int offset, int limit, String sort, String filters, String currency, String language, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test bookingSearchProperties', () async {
