@@ -439,6 +439,15 @@ void main() {
       // TODO
     });
 
+    // Search tweets across communities
+    //
+    // Search tweets posted in communities, across every community.  The Top and Latest tabs of X's community search page. `tweet_type` is `Top` (default) or `Latest`. Each tweet carries `community_id` and `community_name`, the community it was posted in. `/communities/search` finds communities by name; `/communities/{community_id}/search_tweets` searches inside one community.
+    //
+    //Future<JsonObject> twitterSearchTweetsAcrossCommunities(String query, { String tweetType, int count, String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test twitterSearchTweetsAcrossCommunities', () async {
+      // TODO
+    });
+
     // Search users
     //
     // Search for users by query.
