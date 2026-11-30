@@ -45,7 +45,7 @@ void main() {
 
     // Baidu web search
     //
-    // Baidu web SERP — organic results with real target URLs, related searches, total count.
+    // Baidu web SERP — organic results with real target URLs, Baidu's own cards (Baike, its AI answer, images, goods ...) in `cards`, related searches, total count.
     //
     //Future<JsonObject> baiduBaiduWebSearch(String query, { int page, int num_, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test baiduBaiduWebSearch', () async {

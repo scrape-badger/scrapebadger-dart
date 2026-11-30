@@ -404,7 +404,7 @@ class BaiduApi {
   }
 
   /// Baidu web search
-  /// Baidu web SERP — organic results with real target URLs, related searches, total count.
+  /// Baidu web SERP — organic results with real target URLs, Baidu&#39;s own cards (Baike, its AI answer, images, goods ...) in &#x60;cards&#x60;, related searches, total count.
   ///
   /// Parameters:
   /// * [query] - Search keywords, e.g. '咖啡机' or 'coffee machine'
