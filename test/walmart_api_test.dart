@@ -54,7 +54,7 @@ void main() {
 
     // Get seller profile
     //
-    // Marketplace seller profile — contact details, address, rating, policies.  No `page`: adding one makes Walmart's own SSR throw. Use `/sellers/{id}/products` for the catalogue.
+    // Marketplace seller profile — contact details, address, rating, policies.  Takes no `page` parameter: use `/sellers/{id}/products` for the catalogue.
     //
     //Future<JsonObject> walmartGetSellerProfile(String sellerId, { String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test walmartGetSellerProfile', () async {

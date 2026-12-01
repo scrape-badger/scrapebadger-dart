@@ -106,10 +106,10 @@ class AutoScout24Api {
   }
 
   /// Get listing
-  /// Full public vehicle specifications, equipment, photos, price and seller data.  Exactly one of url or listing_id is required. Supported markets match /markets. Successful detail costs 10 credits; removed or missing listings return an unbilled 404. Invalid inputs return 422 and source failures 503.
+  /// Full public vehicle specifications, equipment, photos, price and seller data.  Exactly one of url or listing_id is required. Supported markets match /markets. Successful detail costs 10 credits; removed, sold or missing listings return an unbilled 404. Invalid inputs return 422 and source failures 503.
   ///
   /// Parameters:
-  /// * [url] - Full HTTPS listing URL from search results. Supply url or listing_id, not both.
+  /// * [url] - Full HTTPS listing URL from search results, including online-purchase `/smyle/details/<uuid>/` URLs. Supply url or listing_id, not both.
   /// * [listingId] - Listing UUID from search results; requires no SEO slug.
   /// * [market] - Inferred from URL, otherwise de. Explicit market must match the URL host.
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.

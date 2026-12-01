@@ -27,8 +27,8 @@ class GrokApi {
   ///
   /// Parameters:
   /// * [prompt] - Prompt to send to Grok (max 4000 characters).
-  /// * [conversationId] - Existing Grok conversation to continue.
-  /// * [mode] - Assistant mode: auto, fast, or expert.
+  /// * [conversationId] - The `conversation_id` of an earlier answer, to continue that conversation.
+  /// * [mode] - Assistant mode: auto (answers in fast mode), fast, or expert. expert can answer 503 (not billed) asking you to retry with mode=fast.
   /// * [webSearch] - Web and X search: auto, force, or off.
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
@@ -624,7 +624,7 @@ class GrokApi {
   /// * [brand] - Brand name to measure.
   /// * [competitors] - Competitor brand names.
   /// * [brandDomain] - Brand domain for citation rank.
-  /// * [mode] - Assistant mode: auto, fast, or expert.
+  /// * [mode] - Assistant mode: auto (answers in fast mode), fast, or expert. expert can answer 503 (not billed) asking you to retry with mode=fast.
   /// * [webSearch] - Web and X search mode.
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.

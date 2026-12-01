@@ -105,11 +105,11 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **depopGetAUserSProducts**
-> JsonObject depopGetAUserSProducts(username, market, perPage, cursor, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2)
+> JsonObject depopGetAUserSProducts(username, market, perPage, page, cursor, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2)
 
 Get a user's products
 
-A user's active listings (cursor-paginated).
+A user's active listings. Page with `cursor` (the previous page's `meta.next_cursor`).
 
 ### Example
 ```dart
@@ -122,8 +122,9 @@ import 'package:scrapebadger/api.dart';
 final api = Scrapebadger().getDepopApi();
 final String username = username_example; // String | 
 final String market = market_example; // String | Market code
-final int perPage = 56; // int | 
-final String cursor = cursor_example; // String | Pagination cursor
+final int perPage = 56; // int | Results per page (at most 24)
+final int page = 56; // int | Page number; or page with `cursor`
+final String cursor = cursor_example; // String | `meta.next_cursor` of the previous page, to get the next one
 final String prefer = respond-async, wait=25; // String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
 final String xCallbackURL = xCallbackURL_example; // String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
 final String idempotencyKey = idempotencyKey_example; // String | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -133,7 +134,7 @@ final String callbackUrl = callbackUrl_example; // String | Query form of `X-Cal
 final String idempotencyKey2 = idempotencyKey_example; // String | Query form of `Idempotency-Key`. Not sent to the scraper.
 
 try {
-    final response = api.depopGetAUserSProducts(username, market, perPage, cursor, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2);
+    final response = api.depopGetAUserSProducts(username, market, perPage, page, cursor, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2);
     print(response);
 } catch on DioException (e) {
     print('Exception when calling DepopApi->depopGetAUserSProducts: $e\n');
@@ -146,8 +147,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **username** | **String**|  | 
  **market** | **String**| Market code | [optional] [default to 'us']
- **perPage** | **int**|  | [optional] [default to 24]
- **cursor** | **String**| Pagination cursor | [optional] 
+ **perPage** | **int**| Results per page (at most 24) | [optional] [default to 24]
+ **page** | **int**| Page number; or page with `cursor` | [optional] [default to 1]
+ **cursor** | **String**| `meta.next_cursor` of the previous page, to get the next one | [optional] 
  **prefer** | **String**| `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. | [optional] 
  **xCallbackURL** | **String**| An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. | [optional] 
  **idempotencyKey** | **String**| 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. | [optional] 
@@ -357,11 +359,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **depopSearchDepopProducts**
-> JsonObject depopSearchDepopProducts(query, market, perPage, cursor, priceMin, priceMax, brands, categories, sizes, conditions, gender, sort, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2)
+> JsonObject depopSearchDepopProducts(query, market, perPage, page, cursor, priceMin, priceMax, brands, colours, sizes, conditions, gender, sort, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2)
 
 Search Depop products
 
-Search the Depop catalog with filters (cursor-paginated).
+Search the Depop catalog with filters.  Page with `cursor` (the previous page's `meta.next_cursor`) while `meta.has_more` is true. Search results carry no seller: `seller_username` is null; get the seller from product detail.
 
 ### Example
 ```dart
@@ -374,12 +376,13 @@ import 'package:scrapebadger/api.dart';
 final api = Scrapebadger().getDepopApi();
 final String query = query_example; // String | Search text, e.g. 'nike vintage'
 final String market = market_example; // String | Market code (us, gb, au, it, fr, ...)
-final int perPage = 56; // int | Results per page
-final String cursor = cursor_example; // String | Pagination cursor (from previous page)
+final int perPage = 56; // int | Results per page (at most 24)
+final int page = 56; // int | Page number; or page with `cursor`
+final String cursor = cursor_example; // String | `meta.next_cursor` of the previous page, to get the next one
 final num priceMin = 8.14; // num | Minimum price
 final num priceMax = 8.14; // num | Maximum price
 final String brands = brands_example; // String | Comma-separated brand IDs
-final String categories = categories_example; // String | Comma-separated category IDs
+final String colours = colours_example; // String | Comma-separated colour slugs, e.g. 'black,red'
 final String sizes = sizes_example; // String | Comma-separated size IDs
 final String conditions = conditions_example; // String | Comma-separated condition slugs (brand_new, used_excellent, ...)
 final String gender = gender_example; // String | male | female
@@ -393,7 +396,7 @@ final String callbackUrl = callbackUrl_example; // String | Query form of `X-Cal
 final String idempotencyKey2 = idempotencyKey_example; // String | Query form of `Idempotency-Key`. Not sent to the scraper.
 
 try {
-    final response = api.depopSearchDepopProducts(query, market, perPage, cursor, priceMin, priceMax, brands, categories, sizes, conditions, gender, sort, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2);
+    final response = api.depopSearchDepopProducts(query, market, perPage, page, cursor, priceMin, priceMax, brands, colours, sizes, conditions, gender, sort, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2);
     print(response);
 } catch on DioException (e) {
     print('Exception when calling DepopApi->depopSearchDepopProducts: $e\n');
@@ -406,12 +409,13 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **query** | **String**| Search text, e.g. 'nike vintage' | 
  **market** | **String**| Market code (us, gb, au, it, fr, ...) | [optional] [default to 'us']
- **perPage** | **int**| Results per page | [optional] [default to 24]
- **cursor** | **String**| Pagination cursor (from previous page) | [optional] 
+ **perPage** | **int**| Results per page (at most 24) | [optional] [default to 24]
+ **page** | **int**| Page number; or page with `cursor` | [optional] [default to 1]
+ **cursor** | **String**| `meta.next_cursor` of the previous page, to get the next one | [optional] 
  **priceMin** | **num**| Minimum price | [optional] 
  **priceMax** | **num**| Maximum price | [optional] 
  **brands** | **String**| Comma-separated brand IDs | [optional] 
- **categories** | **String**| Comma-separated category IDs | [optional] 
+ **colours** | **String**| Comma-separated colour slugs, e.g. 'black,red' | [optional] 
  **sizes** | **String**| Comma-separated size IDs | [optional] 
  **conditions** | **String**| Comma-separated condition slugs (brand_new, used_excellent, ...) | [optional] 
  **gender** | **String**| male | female | [optional] 

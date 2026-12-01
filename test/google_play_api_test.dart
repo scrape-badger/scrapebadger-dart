@@ -18,7 +18,7 @@ void main() {
 
     // Get app detail
     //
-    // Full app detail: ratings histogram, installs, pricing, IAP, developer, screenshots, version metadata and what's-new.
+    // Full app detail: ratings histogram, installs, pricing, IAP, developer, screenshots, version metadata and what's-new.  `developer.developer_id` is the id from the app's developer link: numeric where Play has a custom developer page, otherwise the developer name (e.g. \"Spotify AB\"). Pass it as-is to `/developers/{developer}`. `version` and `android_version_text` can be \"Varies with device\"; `android_version` is then null.
     //
     //Future<JsonObject> googlePlayGetAppDetail(String appId, { String country, String lang, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googlePlayGetAppDetail', () async {
@@ -36,7 +36,7 @@ void main() {
 
     // Get app reviews
     //
-    // Paginated app reviews via the Play batchexecute RPC.
+    // Paginated app reviews: send `next_page_token` back as `page_token` for the next page.
     //
     //Future<JsonObject> googlePlayGetAppReviews(String appId, { String country, String lang, String sort, int count, String pageToken, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googlePlayGetAppReviews', () async {
@@ -81,7 +81,7 @@ void main() {
 
     // Search apps
     //
-    // Search Google Play for apps and games (the ~30 server-rendered results; Play exposes no page parameter).
+    // Search Google Play for apps and games (Play's first ~30 results; Play has no further pages).
     //
     //Future<JsonObject> googlePlaySearchApps(String query, { String country, String lang, String price, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googlePlaySearchApps', () async {

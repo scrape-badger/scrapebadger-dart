@@ -27,7 +27,7 @@ void main() {
 
     // Get listing engagement stats
     //
-    // Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.
+    // Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.  Idealista shows these counters only to the listing's own advertiser; for any other listing the answer is an unbilled 404.
     //
     //Future<JsonObject> idealistaGetListingEngagementStats(String propertyCode, { String market, String locale, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test idealistaGetListingEngagementStats', () async {

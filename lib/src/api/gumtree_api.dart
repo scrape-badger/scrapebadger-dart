@@ -969,7 +969,7 @@ class GumtreeApi {
   /// * [query] - Search keywords, e.g. 'mountain bike'
   /// * [category] - uk: category slug, e.g. 'cars', 'for-sale', 'property-to-rent', 'jobs', 'bicycles'. au/za: numeric category id, e.g. '18320' (au cars) or '9077' (za cars). Use /categories to browse the tree. Default 'all'.
   /// * [location] - uk: location slug ('london'), town name or UK postcode ('SW1A 1AA'). au/za: numeric location id, e.g. '3003435' (au Sydney) or '3100003' (za Gauteng). Use /locations/autocomplete to resolve one. Default: the whole country.
-  /// * [distance] - Radius around `location`: miles (uk) or km (au). Not offered by za.
+  /// * [distance] - Radius around `location`. uk: miles from the location's centre; listings farther away are left out, and `total_results` is null unless `location` is a full postcode (which gives a true radius). au: km. Not offered by za.
   /// * [minPrice] - Minimum price in the market's currency (uk: needs a category, not 'all')
   /// * [maxPrice] - Maximum price in the market's currency (uk: needs a category, not 'all')
   /// * [sort] - Result ordering (default relevance). 'distance' needs uk, or au with a location.

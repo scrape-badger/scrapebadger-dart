@@ -16,7 +16,7 @@ void main() {
 
     // Get listing
     //
-    // Full public vehicle specifications, equipment, photos, price and seller data.  Exactly one of url or listing_id is required. Supported markets match /markets. Successful detail costs 10 credits; removed or missing listings return an unbilled 404. Invalid inputs return 422 and source failures 503.
+    // Full public vehicle specifications, equipment, photos, price and seller data.  Exactly one of url or listing_id is required. Supported markets match /markets. Successful detail costs 10 credits; removed, sold or missing listings return an unbilled 404. Invalid inputs return 422 and source failures 503.
     //
     //Future<AutoScout24ListingResponse> autoscout24GetListing({ String url, String listingId, String market, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test autoscout24GetListing', () async {

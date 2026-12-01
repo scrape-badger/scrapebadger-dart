@@ -249,7 +249,7 @@ class GoogleApi {
   /// Return MLA, APA, Chicago, Harvard, and Vancouver citation formats for a paper.
   ///
   /// Parameters:
-  /// * [q] - Cluster ID from a search result
+  /// * [q] - The `id` of a `/scholar/search` result, e.g. 'QEhbjTxy5DIJ' (not `inline_links.versions.cluster_id`)
   /// * [hl] - Language code
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
@@ -936,13 +936,13 @@ class GoogleApi {
   }
 
   /// Google AI Mode search
-  /// Get AI-generated search results from Google AI Mode.  Returns the structured &#x60;text_blocks&#x60; (paragraphs, headings, comparison &#x60;table&#x60; blocks and lists), a flat &#x60;references&#x60; source list, a compact &#x60;markdown&#x60; rendering of the whole answer and — unless &#x60;include_html&#x60; is false — the raw &#x60;answer_html&#x60; body.  &#x60;location&#x60;, &#x60;uule&#x60; or &#x60;lat&#x60;/&#x60;lon&#x60; localise the answer (\&quot;near me\&quot;, local results) to that place, down to the city or district, wherever the request exits from. Located answers echo a &#x60;location&#x60; object.
+  /// Get AI-generated search results from Google AI Mode.  Returns the structured &#x60;text_blocks&#x60; (paragraphs, headings, comparison &#x60;table&#x60; blocks and lists), a flat &#x60;references&#x60; source list, a compact &#x60;markdown&#x60; rendering of the whole answer and — unless &#x60;include_html&#x60; is false — the raw &#x60;answer_html&#x60; body.  &#x60;location&#x60;, &#x60;uule&#x60; or &#x60;lat&#x60;/&#x60;lon&#x60; localise the answer (\&quot;near me\&quot;, local results) to that place, down to the city or district. Located answers echo a &#x60;location&#x60; object.
   ///
   /// Parameters:
   /// * [q] - Search query for AI-generated response
-  /// * [gl] - Google country (market) code. It shapes the answer; it does not pick the exit IP's country. Defaults to the `location`'s country when `location` is set.
+  /// * [gl] - Google country (market) code. It shapes the answer. Defaults to the `location`'s country when `location` is set.
   /// * [hl] - Language code
-  /// * [includeHtml] - Include the raw `answer_html` (full answer body HTML) in the response for maximum parity. It can be 100s of KB — set false when you only need the structured `text_blocks` + `markdown`.
+  /// * [includeHtml] - Include the raw `answer_html` (full answer body HTML) in the response. It can be 100s of KB — set false when you only need the structured `text_blocks` + `markdown`.
   /// * [location] - Answer as if the user were here: a Google canonical location name (e.g. `Wonju-si,Gangwon-do,South Korea`), a Google criteria ID, or an unambiguous short name within `gl`. Use only one of location, uule, or lat/lon.
   /// * [uule] - A Google UULE value in its `w+` (canonical name) or `j+` (coordinates) form.
   /// * [lat] - Latitude of the user's location (with lon).
@@ -1350,6 +1350,7 @@ class GoogleApi {
   /// * [hl] 
   /// * [stops] 
   /// * [maxPrice] 
+  /// * [sortBy] - top (Google's order) | price (cheapest first)
   /// * [departureToken] - A round-trip offer's departure_token; returns the return-leg flights for that selected outbound (round-trip only).
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
@@ -1383,6 +1384,7 @@ class GoogleApi {
     String? hl = 'en',
     String? stops = 'any',
     int? maxPrice,
+    String? sortBy = 'top',
     String? departureToken,
     String? prefer,
     String? xCallbackURL,
@@ -1437,6 +1439,7 @@ class GoogleApi {
       if (hl != null) r'hl': encodeQueryParameter(_serializers, hl, const FullType(String)),
       if (stops != null) r'stops': encodeQueryParameter(_serializers, stops, const FullType(String)),
       r'max_price': encodeQueryParameter(_serializers, maxPrice, const FullType(int)),
+      if (sortBy != null) r'sort_by': encodeQueryParameter(_serializers, sortBy, const FullType(String)),
       r'departure_token': encodeQueryParameter(_serializers, departureToken, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -1485,7 +1488,7 @@ class GoogleApi {
   }
 
   /// Google Lens visual search
-  /// Google Lens visual search.  Response carries &#x60;&#x60;lens_results&#x60;&#x60; (Scrapingdog parity alias) with &#x60;&#x60;title&#x60;&#x60; / &#x60;&#x60;source&#x60;&#x60; / &#x60;&#x60;source_favicon&#x60;&#x60; / &#x60;&#x60;thumbnail&#x60;&#x60; / &#x60;&#x60;original_thumbnail&#x60;&#x60; / &#x60;&#x60;rating&#x60;&#x60; / &#x60;&#x60;reviews&#x60;&#x60; / &#x60;&#x60;in_stock&#x60;&#x60;, plus &#x60;&#x60;price&#x60;&#x60; (&#x60;&#x60;{value, currency, extracted}&#x60;&#x60;) and the raw &#x60;&#x60;tag&#x60;&#x60; chip it is parsed from, on shoppable matches. &#x60;&#x60;related_searches&#x60;&#x60; chips come alongside. Legacy &#x60;&#x60;results&#x60;&#x60; alias kept for backwards compat.  &#x60;&#x60;query&#x60;&#x60; refines the grid with text. &#x60;&#x60;exact_matches&#x3D;true&#x60;&#x60; returns just the pages hosting the image, each flagged &#x60;&#x60;exact_match: true&#x60;&#x60;, instead of the broad grid — available for most images (8 of 10 in sampling) and falling back to the grid otherwise. &#x60;&#x60;product&#x3D;true&#x60;&#x60; narrows the grid to the tiles Google marked buyable. &#x60;&#x60;visual_matches&#x3D;false&#x60;&#x60; cannot be honoured: visual matches are the only grid served. Anything that could not be applied — including an exact-match lookup that came back empty — is named in the &#x60;&#x60;warnings&#x60;&#x60; array rather than silently dropped (SCR-177, SCR-180).  When Google has no matches for an image — it filters explicit images and matches removed under DMCA — the response is &#x60;&#x60;404&#x60;&#x60; with &#x60;&#x60;error: lens_no_visual_matches&#x60;&#x60;. That is Google&#39;s final answer for the image: it is not charged, and retrying will not change it (SCR-325).
+  /// Google Lens visual search.  Response carries &#x60;&#x60;lens_results&#x60;&#x60; with &#x60;&#x60;title&#x60;&#x60; / &#x60;&#x60;source&#x60;&#x60; / &#x60;&#x60;source_favicon&#x60;&#x60; / &#x60;&#x60;thumbnail&#x60;&#x60; / &#x60;&#x60;original_thumbnail&#x60;&#x60; / &#x60;&#x60;rating&#x60;&#x60; / &#x60;&#x60;reviews&#x60;&#x60; / &#x60;&#x60;in_stock&#x60;&#x60;, plus &#x60;&#x60;price&#x60;&#x60; (&#x60;&#x60;{value, currency, extracted}&#x60;&#x60;) and the raw &#x60;&#x60;tag&#x60;&#x60; chip it is parsed from, on shoppable matches. &#x60;&#x60;related_searches&#x60;&#x60; chips come alongside. Legacy &#x60;&#x60;results&#x60;&#x60; alias kept for backwards compat.  &#x60;&#x60;query&#x60;&#x60; refines the grid with text. &#x60;&#x60;exact_matches&#x3D;true&#x60;&#x60; returns just the pages hosting the image, each flagged &#x60;&#x60;exact_match: true&#x60;&#x60;, instead of the broad grid — available for most images (8 of 10 in sampling) and falling back to the grid otherwise. &#x60;&#x60;product&#x3D;true&#x60;&#x60; narrows the grid to the tiles Google marked buyable. &#x60;&#x60;visual_matches&#x3D;false&#x60;&#x60; cannot be honoured: visual matches are the only grid served. Anything that could not be applied — including an exact-match lookup that came back empty — is named in the &#x60;&#x60;warnings&#x60;&#x60; array rather than silently dropped.  When Google has no matches for an image — it filters explicit images and matches removed under DMCA — the response is &#x60;&#x60;404&#x60;&#x60; with &#x60;&#x60;error: lens_no_visual_matches&#x60;&#x60;. That is Google&#39;s final answer for the image: it is not charged, and retrying will not change it.
   ///
   /// Parameters:
   /// * [url] - Public URL of the image to search visually
@@ -1633,7 +1636,7 @@ class GoogleApi {
   /// * [safe] - Safe search: off or active
   /// * [filter] 
   /// * [nfpr] - Disable auto-correction
-  /// * [requireResolvedLinks] - Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full).
+  /// * [requireResolvedLinks] - Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with `POST /v1/google/resolve`.
   /// * [output] 
   /// * [oq] - Original query sent to Google. Defaults to q; an empty string omits it.
   /// * [sourceid] - Google source identifier. Defaults to chrome; an empty string omits it.
@@ -2268,7 +2271,7 @@ class GoogleApi {
   /// * [domain] - Google domain
   /// * [device] - Device target: desktop, mobile, iphone, android, tablet
   /// * [userAgent] - Custom User-Agent (overrides device)
-  /// * [requireResolvedLinks] - Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full).
+  /// * [requireResolvedLinks] - Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with `POST /v1/google/resolve`.
   /// * [output] - Response format: json (parsed) or html (raw SERP)
   /// * [location] - City-level geo-targeting
   /// * [lr] - Language restrict (e.g. lang_en)
@@ -2515,6 +2518,10 @@ class GoogleApi {
   /// * [propertyToken] - Property token
   /// * [checkIn] - YYYY-MM-DD
   /// * [checkOut] - YYYY-MM-DD
+  /// * [adults] 
+  /// * [currency] - Accepted; rates are returned as Google shows them (no conversion)
+  /// * [gl] 
+  /// * [hl] - Language code
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
   /// * [idempotencyKey] - 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -2535,6 +2542,10 @@ class GoogleApi {
     required String propertyToken,
     required String checkIn,
     required String checkOut,
+    int? adults = 2,
+    String? currency = 'USD',
+    String? gl = 'us',
+    String? hl = 'en',
     String? prefer,
     String? xCallbackURL,
     String? idempotencyKey,
@@ -2576,6 +2587,10 @@ class GoogleApi {
       r'property_token': encodeQueryParameter(_serializers, propertyToken, const FullType(String)),
       r'check_in': encodeQueryParameter(_serializers, checkIn, const FullType(String)),
       r'check_out': encodeQueryParameter(_serializers, checkOut, const FullType(String)),
+      if (adults != null) r'adults': encodeQueryParameter(_serializers, adults, const FullType(int)),
+      if (currency != null) r'currency': encodeQueryParameter(_serializers, currency, const FullType(String)),
+      if (gl != null) r'gl': encodeQueryParameter(_serializers, gl, const FullType(String)),
+      if (hl != null) r'hl': encodeQueryParameter(_serializers, hl, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2626,16 +2641,17 @@ class GoogleApi {
   /// Get deep product details from Google&#39;s immersive product page.
   ///
   /// Parameters:
-  /// * [productId] - Google Shopping ``gpcid`` — the product_id returned on ``/shopping/search`` tiles. Scrapingdog-compatible.
-  /// * [q] - Original search query that surfaced the product. Required by Google's ``/async/oapv`` RPC.
+  /// * [pageToken] - The ``page_token`` of a ``/shopping/search`` result (also in its ``scrapebadger_product_detail_link``). Carries the product, query and market, so ``product_id`` and ``q`` are not needed with it.
+  /// * [productId] - Google Shopping ``gpcid`` — the product_id returned on ``/shopping/search`` tiles. Required unless ``page_token`` is given.
+  /// * [q] - Original search query that surfaced the product. Required with ``product_id``.
   /// * [gl] - Country code (ISO 3166 alpha-2)
   /// * [hl] - Language code
-  /// * [catalogId] - Optional ``catalogid`` from the Shopping tile (improves parity).
+  /// * [catalogId] - Optional ``catalogid`` from the Shopping tile (more complete results).
   /// * [imageDocid] - Optional ``imageDocid`` for higher-fidelity images.
   /// * [headlineOfferDocid] - Optional ``headlineOfferDocid`` to pin the featured seller.
   /// * [mid] - Optional Google Knowledge-Graph ``mid``.
-  /// * [includeOffers] - When true, fetch the full merchant-offer list via a secondary RPC (``/async/piu_ps``). Adds ~1 s.
-  /// * [includeVariants] - When true, fetch size/colour variants via a secondary RPC (``/async/toy_v``). Adds ~1 s.
+  /// * [includeOffers] - When true, also return the full merchant-offer list. Adds ~1 s.
+  /// * [includeVariants] - When true, also return size/colour variants. Adds ~1 s.
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
   /// * [idempotencyKey] - 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -2653,8 +2669,9 @@ class GoogleApi {
   /// Returns a [Future] containing a [Response] with a [JsonObject] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<JsonObject>> googleImmersiveProductDetail({ 
-    required String productId,
-    required String q,
+    String? pageToken,
+    String? productId,
+    String? q,
     String? gl = 'us',
     String? hl = 'en',
     String? catalogId,
@@ -2701,6 +2718,7 @@ class GoogleApi {
     );
 
     final _queryParameters = <String, dynamic>{
+      r'page_token': encodeQueryParameter(_serializers, pageToken, const FullType(String)),
       r'product_id': encodeQueryParameter(_serializers, productId, const FullType(String)),
       r'q': encodeQueryParameter(_serializers, q, const FullType(String)),
       if (gl != null) r'gl': encodeQueryParameter(_serializers, gl, const FullType(String)),
@@ -2983,7 +3001,7 @@ class GoogleApi {
   }
 
   /// Multi-seller offers by barcode
-  /// Google Shopping seller offers (source + price + link per merchant) for a product identified either by &#x60;&#x60;barcode&#x60;&#x60; (resolved via Google web search) or by its Google Shopping &#x60;&#x60;catalog_id&#x60;&#x60; (read straight off Google&#39;s product page, all seller pages fetched in parallel).
+  /// Google Shopping seller offers (source + price + link per merchant) for a product identified either by &#x60;&#x60;barcode&#x60;&#x60; or by its Google Shopping &#x60;&#x60;catalog_id&#x60;&#x60;. A &#x60;&#x60;barcode&#x60;&#x60; that matches no product is a 404.
   ///
   /// Parameters:
   /// * [barcode] - Product barcode — GTIN-8 / UPC-A / EAN-13 / GTIN-14
@@ -3328,7 +3346,7 @@ class GoogleApi {
   }
 
   /// Related topics &amp; queries
-  /// 
+  /// Related queries for a search term. Related topics are not available.
   ///
   /// Parameters:
   /// * [q] - Search term
@@ -3673,14 +3691,25 @@ class GoogleApi {
   }
 
   /// Search Google Jobs
-  /// 
+  /// Search Google Jobs. Page with &#x60;next_page_token&#x60; until &#x60;pagination.next&#x60; is null.
   ///
   /// Parameters:
   /// * [q] - Job title, keywords
   /// * [location] 
   /// * [gl] 
-  /// * [jobType] 
-  /// * [datePosted] 
+  /// * [hl] - Language code, e.g. 'de'
+  /// * [language] - Result language; overrides `hl`
+  /// * [country] - Country code; overrides `gl`
+  /// * [domain] - Google domain, e.g. google.de
+  /// * [jobType] - FULLTIME | PARTTIME | CONTRACTOR | INTERN
+  /// * [datePosted] - today | 3days | week | month
+  /// * [ltype] - Work location: remote | work_from_home | hybrid | onsite
+  /// * [chips] - Google Jobs filter chips, comma-separated
+  /// * [uds] - A filter's `uds` token from the `filters` of a previous response
+  /// * [uule] - Google UULE location
+  /// * [lrad] - Search radius around the location
+  /// * [mode] - serp (default): Google Jobs, the listings from across the web that Google Search shows for the query and location. rpc: only job openings at Google itself (Google Careers).
+  /// * [nextPageToken] - `pagination.next` from the previous page
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
   /// * [idempotencyKey] - 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -3701,8 +3730,19 @@ class GoogleApi {
     required String q,
     String? location,
     String? gl = 'us',
+    String? hl = 'en',
+    String? language,
+    String? country,
+    String? domain = 'google.com',
     String? jobType,
     String? datePosted,
+    String? ltype,
+    String? chips,
+    String? uds,
+    String? uule,
+    String? lrad,
+    String? mode = 'serp',
+    String? nextPageToken,
     String? prefer,
     String? xCallbackURL,
     String? idempotencyKey,
@@ -3744,8 +3784,19 @@ class GoogleApi {
       r'q': encodeQueryParameter(_serializers, q, const FullType(String)),
       r'location': encodeQueryParameter(_serializers, location, const FullType(String)),
       if (gl != null) r'gl': encodeQueryParameter(_serializers, gl, const FullType(String)),
+      if (hl != null) r'hl': encodeQueryParameter(_serializers, hl, const FullType(String)),
+      r'language': encodeQueryParameter(_serializers, language, const FullType(String)),
+      r'country': encodeQueryParameter(_serializers, country, const FullType(String)),
+      if (domain != null) r'domain': encodeQueryParameter(_serializers, domain, const FullType(String)),
       r'job_type': encodeQueryParameter(_serializers, jobType, const FullType(String)),
       r'date_posted': encodeQueryParameter(_serializers, datePosted, const FullType(String)),
+      r'ltype': encodeQueryParameter(_serializers, ltype, const FullType(String)),
+      r'chips': encodeQueryParameter(_serializers, chips, const FullType(String)),
+      r'uds': encodeQueryParameter(_serializers, uds, const FullType(String)),
+      r'uule': encodeQueryParameter(_serializers, uule, const FullType(String)),
+      r'lrad': encodeQueryParameter(_serializers, lrad, const FullType(String)),
+      if (mode != null) r'mode': encodeQueryParameter(_serializers, mode, const FullType(String)),
+      r'next_page_token': encodeQueryParameter(_serializers, nextPageToken, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -4030,7 +4081,7 @@ class GoogleApi {
   }
 
   /// Search Google Scholar
-  /// Search Google Scholar for scholarly articles.  Each result ships with its doc &#x60;&#x60;id&#x60;&#x60;, &#x60;&#x60;type&#x60;&#x60; badge ([BOOK]/[PDF]/...), wrapped &#x60;&#x60;inline_links&#x60;&#x60; (versions + cited_by + related), PDF &#x60;&#x60;resources&#x60;&#x60; list, and structured &#x60;&#x60;authors&#x60;&#x60; (with &#x60;&#x60;author_id&#x60;&#x60; for profiled authors — pipe straight into &#x60;&#x60;/scholar/author&#x60;&#x60;). Envelope carries &#x60;&#x60;scholar_results&#x60;&#x60; alias (Scrapingdog parity), &#x60;&#x60;related_searches&#x60;&#x60;, and matched &#x60;&#x60;profiles&#x60;&#x60; cards.
+  /// Search Google Scholar for scholarly articles.  Each result ships with its doc &#x60;&#x60;id&#x60;&#x60;, &#x60;&#x60;type&#x60;&#x60; badge ([BOOK]/[PDF]/...), wrapped &#x60;&#x60;inline_links&#x60;&#x60; (versions + cited_by + related), PDF &#x60;&#x60;resources&#x60;&#x60; list, and structured &#x60;&#x60;authors&#x60;&#x60; (with &#x60;&#x60;author_id&#x60;&#x60; for profiled authors — pipe straight into &#x60;&#x60;/scholar/author&#x60;&#x60;). The envelope also carries the same list as &#x60;&#x60;scholar_results&#x60;&#x60;, plus &#x60;&#x60;related_searches&#x60;&#x60; and matched &#x60;&#x60;profiles&#x60;&#x60; cards.
   ///
   /// Parameters:
   /// * [q] - Search query for scholarly articles
@@ -4279,15 +4330,17 @@ class GoogleApi {
   }
 
   /// Search hotels
-  /// 
+  /// Hotels for a place or hotel name and dates, with &#x60;suggested_stay&#x60; when Google suggests other dates. Price and star-class filters are not applied.
   ///
   /// Parameters:
   /// * [q] - Location or hotel name
   /// * [checkIn] - YYYY-MM-DD
   /// * [checkOut] - YYYY-MM-DD
   /// * [adults] 
+  /// * [children] 
   /// * [currency] 
   /// * [gl] 
+  /// * [hl] - Language code
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
   /// * [idempotencyKey] - 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -4309,8 +4362,10 @@ class GoogleApi {
     required String checkIn,
     required String checkOut,
     int? adults = 2,
+    int? children = 0,
     String? currency = 'USD',
     String? gl = 'us',
+    String? hl = 'en',
     String? prefer,
     String? xCallbackURL,
     String? idempotencyKey,
@@ -4353,8 +4408,10 @@ class GoogleApi {
       r'check_in': encodeQueryParameter(_serializers, checkIn, const FullType(String)),
       r'check_out': encodeQueryParameter(_serializers, checkOut, const FullType(String)),
       if (adults != null) r'adults': encodeQueryParameter(_serializers, adults, const FullType(int)),
+      if (children != null) r'children': encodeQueryParameter(_serializers, children, const FullType(int)),
       if (currency != null) r'currency': encodeQueryParameter(_serializers, currency, const FullType(String)),
       if (gl != null) r'gl': encodeQueryParameter(_serializers, gl, const FullType(String)),
+      if (hl != null) r'hl': encodeQueryParameter(_serializers, hl, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -4402,21 +4459,21 @@ class GoogleApi {
   }
 
   /// Search patents
-  /// 
+  /// Search Google Patents. A malformed &#x60;before&#x60;/&#x60;after&#x60; date is a 422.
   ///
   /// Parameters:
   /// * [q] - Search query (Boolean logic supported)
   /// * [page] 
   /// * [num_] 
   /// * [sort] - 'new' or 'old'
-  /// * [inventor] - Inventor name(s)
-  /// * [assignee] - Assignee / company name(s)
-  /// * [country] - Country code (US, EP, WO, …)
+  /// * [inventor] - Inventor name(s), comma-separated
+  /// * [assignee] - Assignee / company name(s), comma-separated
+  /// * [country] - Country code(s), comma-separated (US, EP, WO, …)
   /// * [language] - Patent language: ENGLISH, GERMAN, CHINESE, FRENCH, JAPANESE, KOREAN, SPANISH
   /// * [status] - GRANT or APPLICATION
   /// * [patentType] - PATENT or DESIGN
-  /// * [before] - Before date YYYYMMDD
-  /// * [after] - After date YYYYMMDD
+  /// * [before] - Before date: YYYYMMDD (the priority date), or prefixed with priority:, filing: or publication:, e.g. publication:20200101
+  /// * [after] - After date: YYYYMMDD (the priority date), or prefixed with priority:, filing: or publication:, e.g. publication:20200101
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
   /// * [idempotencyKey] - 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -4548,9 +4605,9 @@ class GoogleApi {
   /// Parameters:
   /// * [q] - Product search query
   /// * [gl] 
-  /// * [minPrice] 
-  /// * [maxPrice] 
-  /// * [sortBy] 
+  /// * [minPrice] - Minimum price
+  /// * [maxPrice] - Maximum price; below `min_price` is a 422
+  /// * [sortBy] - price_low | price_high | rating
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
   /// * [idempotencyKey] - 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -4663,13 +4720,13 @@ class GoogleApi {
   }
 
   /// Search Scholar author profiles
-  /// Search Google Scholar for author profiles by name.
+  /// Search Google Scholar for author profiles by name. No matching profile is a 404.
   ///
   /// Parameters:
   /// * [mauthors] - Author name query (e.g. 'Geoffrey Hinton')
   /// * [hl] - Language code
-  /// * [afterAuthor] - Pagination token (next page)
-  /// * [beforeAuthor] - Pagination token (previous page)
+  /// * [afterAuthor] - Next-page token from a previous response
+  /// * [beforeAuthor] - Previous-page token from a previous response
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
   /// * [idempotencyKey] - 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.

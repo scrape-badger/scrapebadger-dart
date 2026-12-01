@@ -592,7 +592,7 @@ class WalmartApi {
   }
 
   /// Get seller profile
-  /// Marketplace seller profile — contact details, address, rating, policies.  No &#x60;page&#x60;: adding one makes Walmart&#39;s own SSR throw. Use &#x60;/sellers/{id}/products&#x60; for the catalogue.
+  /// Marketplace seller profile — contact details, address, rating, policies.  Takes no &#x60;page&#x60; parameter: use &#x60;/sellers/{id}/products&#x60; for the catalogue.
   ///
   /// Parameters:
   /// * [sellerId] - Numeric catalog seller id, e.g. '101040442' — the `catalog_seller_id` on a product, NOT the 32-char hex `seller_id` (which 404s).

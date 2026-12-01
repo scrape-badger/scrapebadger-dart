@@ -27,9 +27,9 @@ void main() {
 
     // Get a user's products
     //
-    // A user's active listings (cursor-paginated).
+    // A user's active listings. Page with `cursor` (the previous page's `meta.next_cursor`).
     //
-    //Future<JsonObject> depopGetAUserSProducts(String username, { String market, int perPage, String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> depopGetAUserSProducts(String username, { String market, int perPage, int page, String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test depopGetAUserSProducts', () async {
       // TODO
     });
@@ -63,9 +63,9 @@ void main() {
 
     // Search Depop products
     //
-    // Search the Depop catalog with filters (cursor-paginated).
+    // Search the Depop catalog with filters.  Page with `cursor` (the previous page's `meta.next_cursor`) while `meta.has_more` is true. Search results carry no seller: `seller_username` is null; get the seller from product detail.
     //
-    //Future<JsonObject> depopSearchDepopProducts(String query, { String market, int perPage, String cursor, num priceMin, num priceMax, String brands, String categories, String sizes, String conditions, String gender, String sort, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> depopSearchDepopProducts(String query, { String market, int perPage, int page, String cursor, num priceMin, num priceMax, String brands, String colours, String sizes, String conditions, String gender, String sort, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test depopSearchDepopProducts', () async {
       // TODO
     });

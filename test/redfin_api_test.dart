@@ -72,7 +72,7 @@ void main() {
 
     // Search properties
     //
-    // Search Redfin for for-sale / for-rent / recently-sold properties.
+    // Search Redfin homes for sale: active and coming-soon listings.  There is no status filter: rentals and sold homes are not returned.
     //
     //Future<JsonObject> redfinSearchProperties(String location, { int page, String sort, int priceMin, int priceMax, int bedsMin, num bathsMin, String homeType, int sqftMin, int sqftMax, int lotMin, int lotMax, int yearBuiltMin, int yearBuiltMax, int maxDaysOnMarket, num north, num south, num east, num west, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test redfinSearchProperties', () async {

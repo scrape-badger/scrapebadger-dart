@@ -27,7 +27,7 @@ void main() {
 
     // Get a public article
     //
-    // A public Pulse article — title, body, author, reactions (JSON-LD).
+    // A public Pulse article — title, body, author, reactions. `comments` holds the comments shown publicly, not all `comment_count` of them.
     //
     //Future<JsonObject> linkedinGetAPublicArticle(String articleSlug, { String country, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test linkedinGetAPublicArticle', () async {
@@ -36,7 +36,7 @@ void main() {
 
     // Get a public post
     //
-    // A public activity share — text, author, reactions, comments (JSON-LD).
+    // A public activity share — text, author, reactions, comments.
     //
     //Future<JsonObject> linkedinGetAPublicPost(String postSlug, { String country, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test linkedinGetAPublicPost', () async {
@@ -45,16 +45,16 @@ void main() {
 
     // Get company
     //
-    // Public company page — industry, size, HQ, followers, specialties (JSON-LD + SSR).
+    // Public company page — industry, size, HQ, followers, specialties.
     //
     //Future<JsonObject> linkedinGetCompany(String universalName, { String country, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test linkedinGetCompany', () async {
       // TODO
     });
 
-    // Get full profile through the authenticated projection
+    // Get full profile
     //
-    // Full profile using the server-owned authenticated LinkedIn session.
+    // Full member profile: paginated positions and the richer sections a public profile does not show. A separate, higher tier than the public profile, never a fallback for it.
     //
     //Future<JsonObject> linkedinGetFullProfileThroughTheAuthenticatedProjection(String publicId, { String country, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test linkedinGetFullProfileThroughTheAuthenticatedProjection', () async {
@@ -63,7 +63,7 @@ void main() {
 
     // Get job detail
     //
-    // Full detail for one job posting (guest API, no login).
+    // Full detail for one public job posting. `apply_url` is null when the posting's external apply link is not public.
     //
     //Future<JsonObject> linkedinGetJobDetail(String jobId, { String country, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test linkedinGetJobDetail', () async {
@@ -72,7 +72,7 @@ void main() {
 
     // Get public profile
     //
-    // Public profile by vanity id (the ``/in/{public_id}`` slug) — name, headline, location, about, experience, education (public JSON-LD + SSR subset).
+    // Public profile by vanity id (the ``/in/{public_id}`` slug) — name, headline, location, about, experience, education (what the public profile shows).
     //
     //Future<JsonObject> linkedinGetPublicProfile(String publicId, { String country, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test linkedinGetPublicProfile', () async {
@@ -108,7 +108,7 @@ void main() {
 
     // Search LinkedIn jobs
     //
-    // Search public LinkedIn job postings (guest API, no login).
+    // Search public LinkedIn job postings.
     //
     //Future<JsonObject> linkedinSearchLinkedinJobs({ String keywords, String location, String geoId, String companyId, String datePosted, String experience, String jobType, String workplace, String sort, int start, String country, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test linkedinSearchLinkedinJobs', () async {

@@ -34,7 +34,7 @@ import 'package:scrapebadger/api.dart';
 
 final api = Scrapebadger().getYandexApi();
 final String query = query_example; // String | Image search query, e.g. 'coffee machine'
-final String domain = domain_example; // String | Yandex market: 'tr' (yandex.com.tr, DEFAULT — the domain that reliably clears anti-bot), 'com', 'ru', 'by', 'kz', 'uz'. 'com'/'ru' have a lower success rate.
+final String domain = domain_example; // String | Yandex market: 'tr' (yandex.com.tr, the default and the most reliable), 'com', 'ru', 'by', 'kz', 'uz'. 'com'/'ru' have a lower success rate.
 final int page = 56; // int | 
 final String prefer = respond-async, wait=25; // String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
 final String xCallbackURL = xCallbackURL_example; // String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
@@ -57,7 +57,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **query** | **String**| Image search query, e.g. 'coffee machine' | 
- **domain** | **String**| Yandex market: 'tr' (yandex.com.tr, DEFAULT — the domain that reliably clears anti-bot), 'com', 'ru', 'by', 'kz', 'uz'. 'com'/'ru' have a lower success rate. | [optional] [default to 'tr']
+ **domain** | **String**| Yandex market: 'tr' (yandex.com.tr, the default and the most reliable), 'com', 'ru', 'by', 'kz', 'uz'. 'com'/'ru' have a lower success rate. | [optional] [default to 'tr']
  **page** | **int**|  | [optional] [default to 1]
  **prefer** | **String**| `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. | [optional] 
  **xCallbackURL** | **String**| An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. | [optional] 
@@ -146,7 +146,7 @@ Name | Type | Description  | Notes
 
 Reverse image search
 
-Reverse image search by URL — hosting pages, similar images, tags, other sizes.
+Reverse image search by URL — hosting pages, similar images, tags, other sizes.  An image Yandex cannot download answers an unbilled 422; check that the URL is public and points at an image.
 
 ### Example
 ```dart
@@ -158,7 +158,7 @@ import 'package:scrapebadger/api.dart';
 
 final api = Scrapebadger().getYandexApi();
 final String imageUrl = imageUrl_example; // String | Public URL of the image to reverse-search
-final String domain = domain_example; // String | Yandex market: 'tr' (yandex.com.tr, DEFAULT — the domain that reliably clears anti-bot), 'com', 'ru', 'by', 'kz', 'uz'. 'com'/'ru' have a lower success rate.
+final String domain = domain_example; // String | Yandex market: 'tr' (yandex.com.tr, the default and the most reliable), 'com', 'ru', 'by', 'kz', 'uz'. 'com'/'ru' have a lower success rate.
 final String prefer = respond-async, wait=25; // String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
 final String xCallbackURL = xCallbackURL_example; // String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
 final String idempotencyKey = idempotencyKey_example; // String | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -180,7 +180,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **imageUrl** | **String**| Public URL of the image to reverse-search | 
- **domain** | **String**| Yandex market: 'tr' (yandex.com.tr, DEFAULT — the domain that reliably clears anti-bot), 'com', 'ru', 'by', 'kz', 'uz'. 'com'/'ru' have a lower success rate. | [optional] [default to 'tr']
+ **domain** | **String**| Yandex market: 'tr' (yandex.com.tr, the default and the most reliable), 'com', 'ru', 'by', 'kz', 'uz'. 'com'/'ru' have a lower success rate. | [optional] [default to 'tr']
  **prefer** | **String**| `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. | [optional] 
  **xCallbackURL** | **String**| An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. | [optional] 
  **idempotencyKey** | **String**| 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. | [optional] 
@@ -209,7 +209,7 @@ Name | Type | Description  | Notes
 
 Web search
 
-Search Yandex web results — organic results, ads, displayed URLs, snippets.
+Search Yandex web results — organic results with title, site name, displayed URL, snippet and favicon, plus ads.
 
 ### Example
 ```dart
@@ -221,10 +221,10 @@ import 'package:scrapebadger/api.dart';
 
 final api = Scrapebadger().getYandexApi();
 final String query = query_example; // String | Search query, e.g. 'coffee machine'
-final String domain = domain_example; // String | Yandex market: 'tr' (yandex.com.tr, DEFAULT — the domain that reliably clears anti-bot), 'com', 'ru', 'by', 'kz', 'uz'. 'com'/'ru' have a lower success rate.
+final String domain = domain_example; // String | Yandex market: 'tr' (yandex.com.tr, the default), 'com', 'ru', 'by', 'kz', 'uz'. com, ru, by, kz and uz return that market's results from yandex.com.tr: the response `domain` says yandex.com.tr.
 final int page = 56; // int | 
 final int lr = 56; // int | Yandex region id, e.g. 213=Moscow, 84=USA
-final String lang = lang_example; // String | UI language: ru, en, tr, be, kk, uk
+final String lang = lang_example; // String | Only results in this language: ru, en, tr, be, kk, uk. Not a UI language; omit it (the default) for results in any language.
 final String prefer = respond-async, wait=25; // String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
 final String xCallbackURL = xCallbackURL_example; // String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
 final String idempotencyKey = idempotencyKey_example; // String | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -246,10 +246,10 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **query** | **String**| Search query, e.g. 'coffee machine' | 
- **domain** | **String**| Yandex market: 'tr' (yandex.com.tr, DEFAULT — the domain that reliably clears anti-bot), 'com', 'ru', 'by', 'kz', 'uz'. 'com'/'ru' have a lower success rate. | [optional] [default to 'tr']
+ **domain** | **String**| Yandex market: 'tr' (yandex.com.tr, the default), 'com', 'ru', 'by', 'kz', 'uz'. com, ru, by, kz and uz return that market's results from yandex.com.tr: the response `domain` says yandex.com.tr. | [optional] [default to 'tr']
  **page** | **int**|  | [optional] [default to 1]
  **lr** | **int**| Yandex region id, e.g. 213=Moscow, 84=USA | [optional] 
- **lang** | **String**| UI language: ru, en, tr, be, kk, uk | [optional] 
+ **lang** | **String**| Only results in this language: ru, en, tr, be, kk, uk. Not a UI language; omit it (the default) for results in any language. | [optional] 
  **prefer** | **String**| `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. | [optional] 
  **xCallbackURL** | **String**| An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. | [optional] 
  **idempotencyKey** | **String**| 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. | [optional] 

@@ -182,13 +182,14 @@ class DepopApi {
   }
 
   /// Get a user&#39;s products
-  /// A user&#39;s active listings (cursor-paginated).
+  /// A user&#39;s active listings. Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;).
   ///
   /// Parameters:
   /// * [username] 
   /// * [market] - Market code
-  /// * [perPage] 
-  /// * [cursor] - Pagination cursor
+  /// * [perPage] - Results per page (at most 24)
+  /// * [page] - Page number; or page with `cursor`
+  /// * [cursor] - `meta.next_cursor` of the previous page, to get the next one
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
   /// * [idempotencyKey] - 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -209,6 +210,7 @@ class DepopApi {
     required String username,
     String? market = 'us',
     int? perPage = 24,
+    int? page = 1,
     String? cursor,
     String? prefer,
     String? xCallbackURL,
@@ -250,6 +252,7 @@ class DepopApi {
     final _queryParameters = <String, dynamic>{
       if (market != null) r'market': encodeQueryParameter(_serializers, market, const FullType(String)),
       if (perPage != null) r'per_page': encodeQueryParameter(_serializers, perPage, const FullType(int)),
+      if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
       r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -623,17 +626,18 @@ class DepopApi {
   }
 
   /// Search Depop products
-  /// Search the Depop catalog with filters (cursor-paginated).
+  /// Search the Depop catalog with filters.  Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;) while &#x60;meta.has_more&#x60; is true. Search results carry no seller: &#x60;seller_username&#x60; is null; get the seller from product detail.
   ///
   /// Parameters:
   /// * [query] - Search text, e.g. 'nike vintage'
   /// * [market] - Market code (us, gb, au, it, fr, ...)
-  /// * [perPage] - Results per page
-  /// * [cursor] - Pagination cursor (from previous page)
+  /// * [perPage] - Results per page (at most 24)
+  /// * [page] - Page number; or page with `cursor`
+  /// * [cursor] - `meta.next_cursor` of the previous page, to get the next one
   /// * [priceMin] - Minimum price
   /// * [priceMax] - Maximum price
   /// * [brands] - Comma-separated brand IDs
-  /// * [categories] - Comma-separated category IDs
+  /// * [colours] - Comma-separated colour slugs, e.g. 'black,red'
   /// * [sizes] - Comma-separated size IDs
   /// * [conditions] - Comma-separated condition slugs (brand_new, used_excellent, ...)
   /// * [gender] - male | female
@@ -658,11 +662,12 @@ class DepopApi {
     required String query,
     String? market = 'us',
     int? perPage = 24,
+    int? page = 1,
     String? cursor,
     num? priceMin,
     num? priceMax,
     String? brands,
-    String? categories,
+    String? colours,
     String? sizes,
     String? conditions,
     String? gender,
@@ -708,11 +713,12 @@ class DepopApi {
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
       if (market != null) r'market': encodeQueryParameter(_serializers, market, const FullType(String)),
       if (perPage != null) r'per_page': encodeQueryParameter(_serializers, perPage, const FullType(int)),
+      if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
       r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       r'price_min': encodeQueryParameter(_serializers, priceMin, const FullType(num)),
       r'price_max': encodeQueryParameter(_serializers, priceMax, const FullType(num)),
       r'brands': encodeQueryParameter(_serializers, brands, const FullType(String)),
-      r'categories': encodeQueryParameter(_serializers, categories, const FullType(String)),
+      r'colours': encodeQueryParameter(_serializers, colours, const FullType(String)),
       r'sizes': encodeQueryParameter(_serializers, sizes, const FullType(String)),
       r'conditions': encodeQueryParameter(_serializers, conditions, const FullType(String)),
       r'gender': encodeQueryParameter(_serializers, gender, const FullType(String)),

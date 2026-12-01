@@ -237,7 +237,7 @@ class InstagramApi {
   }
 
   /// Get active stories
-  /// Active stories (account pool only).
+  /// Active stories.
   ///
   /// Parameters:
   /// * [username] 
@@ -564,7 +564,7 @@ class InstagramApi {
   }
 
   /// Get followers
-  /// Followers list, paginated (account pool).
+  /// Followers list, paginated.
   ///
   /// Parameters:
   /// * [username] 
@@ -1934,7 +1934,7 @@ class InstagramApi {
   }
 
   /// Recent hashtag posts
-  /// 
+  /// Recent posts for a hashtag. An unbilled 503 means they can&#39;t be read right now; retry later.
   ///
   /// Parameters:
   /// * [tag] 
@@ -2370,7 +2370,7 @@ class InstagramApi {
   }
 
   /// Top hashtag posts
-  /// 
+  /// Top posts for a hashtag. An unbilled 503 means they can&#39;t be read right now; retry later.
   ///
   /// Parameters:
   /// * [tag] 

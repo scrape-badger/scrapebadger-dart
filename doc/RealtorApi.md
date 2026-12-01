@@ -316,7 +316,7 @@ final int bathsMin = 56; // int |
 final int sqftMin = 56; // int | US only
 final int sqftMax = 56; // int | US only
 final String propertyType = propertyType_example; // String | US only, CSV of property types
-final String sort = sort_example; // String | relevant | newest | price_low | price_high | photo_count
+final String sort = sort_example; // String | relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and `newest` means) most recently sold first.
 final int page = 56; // int | 
 final int limit = 56; // int | 
 final num latMin = 8.14; // num | CA bbox south
@@ -353,7 +353,7 @@ Name | Type | Description  | Notes
  **sqftMin** | **int**| US only | [optional] 
  **sqftMax** | **int**| US only | [optional] 
  **propertyType** | **String**| US only, CSV of property types | [optional] 
- **sort** | **String**| relevant | newest | price_low | price_high | photo_count | [optional] [default to 'relevant']
+ **sort** | **String**| relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and `newest` means) most recently sold first. | [optional] [default to 'relevant']
  **page** | **int**|  | [optional] [default to 1]
  **limit** | **int**|  | [optional] 
  **latMin** | **num**| CA bbox south | [optional] 

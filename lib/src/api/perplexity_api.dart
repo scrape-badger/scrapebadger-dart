@@ -26,9 +26,9 @@ class PerplexityApi {
   ///
   /// Parameters:
   /// * [prompt] - The prompt to send to Perplexity (max 4096 characters).
-  /// * [country] - ISO-3166 alpha-2 egress country, e.g. 'US', 'GB', 'DE'.
-  /// * [strictCountry] - Answer only from an exit in `country`, never another one; 503 `country_unavailable` (not billed) when none answers. Requires `country`.
-  /// * [location] - Where the asker is: a city (tokyo, osaka, seoul, new-york, london, ...) or 'lat,lng' in decimal degrees. Perplexity answers a local-sounding question for it instead of the exit IP's city. It does not pick the egress: `country` does.
+  /// * [country] - ISO-3166 alpha-2 country to ask from, e.g. 'US', 'GB', 'DE'.
+  /// * [strictCountry] - Answer only from `country`, never from another country; 503 `country_unavailable` (not billed) when that country is unavailable right now. Requires `country`.
+  /// * [location] - Where the asker is: a city (tokyo, osaka, seoul, new-york, london, ...) or 'lat,lng' in decimal degrees. Perplexity answers a local-sounding question for that place. It does not change the country the question is asked from: `country` does.
   /// * [html] - Also return `answer_html`: the answer rendered as an HTML fragment, with each `[n]` citation linked to its source (`<a class=\"citation\" data-ref=\"n\">`). Raw HTML and unsafe links in the answer are dropped. Same price.
   /// * [raw] - Also return `raw`: Perplexity's own final answer object as it sent it (answer blocks, web results, related queries, model and mode metadata), minus its thread write token. Every other field is parsed from it. Same price.
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
@@ -258,9 +258,9 @@ class PerplexityApi {
   /// * [domain] - Brand domain, for citation matching.
   /// * [aliases] - Comma-separated alternative names.
   /// * [competitors] - Comma-separated competitor names.
-  /// * [country] - ISO-3166 alpha-2 egress country.
-  /// * [strictCountry] - Answer only from an exit in `country`, never another one; 503 `country_unavailable` (not billed) when none answers. Requires `country`.
-  /// * [location] - Where the asker is: a city (tokyo, osaka, seoul, new-york, london, ...) or 'lat,lng' in decimal degrees. Perplexity answers a local-sounding question for it instead of the exit IP's city. It does not pick the egress: `country` does.
+  /// * [country] - ISO-3166 alpha-2 country to ask from.
+  /// * [strictCountry] - Answer only from `country`, never from another country; 503 `country_unavailable` (not billed) when that country is unavailable right now. Requires `country`.
+  /// * [location] - Where the asker is: a city (tokyo, osaka, seoul, new-york, london, ...) or 'lat,lng' in decimal degrees. Perplexity answers a local-sounding question for that place. It does not change the country the question is asked from: `country` does.
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
   /// * [idempotencyKey] - 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.

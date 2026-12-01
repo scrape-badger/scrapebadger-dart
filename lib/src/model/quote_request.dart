@@ -21,7 +21,7 @@ part 'quote_request.g.dart';
 abstract class QuoteRequest implements Built<QuoteRequest, QuoteRequestBuilder> {
   @BuiltValueField(wireName: r'method')
   QuoteRequestMethodEnum? get method;
-  // enum methodEnum {  GET,  POST,  };
+  // enum methodEnum {  GET,  POST,  PUT,  PATCH,  DELETE,  };
 
   @BuiltValueField(wireName: r'path')
   String get path;
@@ -170,6 +170,12 @@ class QuoteRequestMethodEnum extends EnumClass {
   static const QuoteRequestMethodEnum GET = _$quoteRequestMethodEnum_GET;
   @BuiltValueEnumConst(wireName: r'POST')
   static const QuoteRequestMethodEnum POST = _$quoteRequestMethodEnum_POST;
+  @BuiltValueEnumConst(wireName: r'PUT')
+  static const QuoteRequestMethodEnum PUT = _$quoteRequestMethodEnum_PUT;
+  @BuiltValueEnumConst(wireName: r'PATCH')
+  static const QuoteRequestMethodEnum PATCH = _$quoteRequestMethodEnum_PATCH;
+  @BuiltValueEnumConst(wireName: r'DELETE')
+  static const QuoteRequestMethodEnum DELETE = _$quoteRequestMethodEnum_DELETE;
 
   static Serializer<QuoteRequestMethodEnum> get serializer => _$quoteRequestMethodEnumSerializer;
 

@@ -213,7 +213,7 @@ void main() {
 
     // Stream formats
     //
-    // Stream/format metadata (best-effort; media URLs may be PO-token gated).
+    // Stream/format metadata (best-effort; YouTube may refuse direct downloads of some media URLs).
     //
     //Future<JsonObject> youtubeStreamFormats(String videoId, { String client, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test youtubeStreamFormats', () async {

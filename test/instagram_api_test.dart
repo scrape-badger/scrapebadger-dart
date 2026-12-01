@@ -25,7 +25,7 @@ void main() {
 
     // Get active stories
     //
-    // Active stories (account pool only).
+    // Active stories.
     //
     //Future<JsonObject> instagramGetActiveStories(String username, { String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test instagramGetActiveStories', () async {
@@ -48,7 +48,7 @@ void main() {
 
     // Get followers
     //
-    // Followers list, paginated (account pool).
+    // Followers list, paginated.
     //
     //Future<JsonObject> instagramGetFollowers(String username, { int amount, String cursor, String order, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test instagramGetFollowers', () async {
@@ -147,6 +147,8 @@ void main() {
 
     // Recent hashtag posts
     //
+    // Recent posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
+    //
     //Future<JsonObject> instagramRecentHashtagPosts(String tag, { int amount, String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test instagramRecentHashtagPosts', () async {
       // TODO
@@ -174,6 +176,8 @@ void main() {
     });
 
     // Top hashtag posts
+    //
+    // Top posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
     //
     //Future<JsonObject> instagramTopHashtagPosts(String tag, { int amount, String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test instagramTopHashtagPosts', () async {

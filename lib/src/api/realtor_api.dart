@@ -524,7 +524,7 @@ class RealtorApi {
   /// * [sqftMin] - US only
   /// * [sqftMax] - US only
   /// * [propertyType] - US only, CSV of property types
-  /// * [sort] - relevant | newest | price_low | price_high | photo_count
+  /// * [sort] - relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and `newest` means) most recently sold first.
   /// * [page] 
   /// * [limit] 
   /// * [latMin] - CA bbox south

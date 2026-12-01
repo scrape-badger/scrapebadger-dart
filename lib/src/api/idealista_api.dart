@@ -272,7 +272,7 @@ class IdealistaApi {
   }
 
   /// Get listing engagement stats
-  /// Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.
+  /// Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.  Idealista shows these counters only to the listing&#39;s own advertiser; for any other listing the answer is an unbilled 404.
   ///
   /// Parameters:
   /// * [propertyCode] 

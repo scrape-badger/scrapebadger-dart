@@ -72,7 +72,7 @@ void main() {
 
     // Web search
     //
-    // Bing web SERP — organic results, ads, related searches and total count.
+    // Bing web SERP — organic results, ads, related searches and total count.  Each ad carries its `block` on the page (top, middle, bottom or right). `total_results` is null when Bing shows no result count.
     //
     //Future<JsonObject> bingWebSearch(String query, { String market, int count, int offset, String safeSearch, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test bingWebSearch', () async {

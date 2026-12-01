@@ -22,7 +22,7 @@ Method | HTTP request | Description
 
 Baidu image search
 
-Baidu image search via the acjson JSON API.
+Baidu image search: title, full-size and thumbnail URLs, size and the source page of each image.
 
 ### Example
 ```dart
@@ -81,7 +81,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **baiduBaiduNewsSearch**
-> JsonObject baiduBaiduNewsSearch(query, page, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2)
+> JsonObject baiduBaiduNewsSearch(query, page, sort, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2)
 
 Baidu news search
 
@@ -98,6 +98,7 @@ import 'package:scrapebadger/api.dart';
 final api = Scrapebadger().getBaiduApi();
 final String query = query_example; // String | Search keywords
 final int page = 56; // int | 
+final String sort = sort_example; // String | relevance (Baidu's order) | time (newest first)
 final String prefer = respond-async, wait=25; // String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
 final String xCallbackURL = xCallbackURL_example; // String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
 final String idempotencyKey = idempotencyKey_example; // String | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -107,7 +108,7 @@ final String callbackUrl = callbackUrl_example; // String | Query form of `X-Cal
 final String idempotencyKey2 = idempotencyKey_example; // String | Query form of `Idempotency-Key`. Not sent to the scraper.
 
 try {
-    final response = api.baiduBaiduNewsSearch(query, page, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2);
+    final response = api.baiduBaiduNewsSearch(query, page, sort, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2);
     print(response);
 } catch on DioException (e) {
     print('Exception when calling BaiduApi->baiduBaiduNewsSearch: $e\n');
@@ -120,6 +121,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **query** | **String**| Search keywords | 
  **page** | **int**|  | [optional] [default to 1]
+ **sort** | **String**| relevance (Baidu's order) | time (newest first) | [optional] [default to 'relevance']
  **prefer** | **String**| `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. | [optional] 
  **xCallbackURL** | **String**| An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. | [optional] 
  **idempotencyKey** | **String**| 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. | [optional] 
@@ -230,7 +232,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **baiduBaiduWebSearch**
-> JsonObject baiduBaiduWebSearch(query, page, num_, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2)
+> JsonObject baiduBaiduWebSearch(query, page, num_, language, timeFrom, timeTo, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2)
 
 Baidu web search
 
@@ -248,6 +250,9 @@ final api = Scrapebadger().getBaiduApi();
 final String query = query_example; // String | Search keywords, e.g. '咖啡机' or 'coffee machine'
 final int page = 56; // int | Result page (10 results per page)
 final int num_ = 56; // int | Results per page (rn)
+final String language = language_example; // String | Baidu's language filter: all, zh-cn (Simplified Chinese) or zh-tw (Traditional Chinese). Baidu treats it as a preference: results in the other script still appear.
+final int timeFrom = 56; // int | Only pages Baidu dates at or after this Unix time (seconds).
+final int timeTo = 56; // int | Only pages Baidu dates at or before this Unix time (seconds). Default: now.
 final String prefer = respond-async, wait=25; // String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
 final String xCallbackURL = xCallbackURL_example; // String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
 final String idempotencyKey = idempotencyKey_example; // String | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -257,7 +262,7 @@ final String callbackUrl = callbackUrl_example; // String | Query form of `X-Cal
 final String idempotencyKey2 = idempotencyKey_example; // String | Query form of `Idempotency-Key`. Not sent to the scraper.
 
 try {
-    final response = api.baiduBaiduWebSearch(query, page, num_, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2);
+    final response = api.baiduBaiduWebSearch(query, page, num_, language, timeFrom, timeTo, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2);
     print(response);
 } catch on DioException (e) {
     print('Exception when calling BaiduApi->baiduBaiduWebSearch: $e\n');
@@ -271,6 +276,9 @@ Name | Type | Description  | Notes
  **query** | **String**| Search keywords, e.g. '咖啡机' or 'coffee machine' | 
  **page** | **int**| Result page (10 results per page) | [optional] [default to 1]
  **num_** | **int**| Results per page (rn) | [optional] [default to 10]
+ **language** | **String**| Baidu's language filter: all, zh-cn (Simplified Chinese) or zh-tw (Traditional Chinese). Baidu treats it as a preference: results in the other script still appear. | [optional] [default to 'all']
+ **timeFrom** | **int**| Only pages Baidu dates at or after this Unix time (seconds). | [optional] 
+ **timeTo** | **int**| Only pages Baidu dates at or before this Unix time (seconds). Default: now. | [optional] 
  **prefer** | **String**| `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. | [optional] 
  **xCallbackURL** | **String**| An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. | [optional] 
  **idempotencyKey** | **String**| 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. | [optional] 

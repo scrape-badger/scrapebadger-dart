@@ -27,7 +27,7 @@ void main() {
 
     // Reverse image search
     //
-    // Reverse image search by URL — hosting pages, similar images, tags, other sizes.
+    // Reverse image search by URL — hosting pages, similar images, tags, other sizes.  An image Yandex cannot download answers an unbilled 422; check that the URL is public and points at an image.
     //
     //Future<JsonObject> yandexReverseImageSearch(String imageUrl, { String domain, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test yandexReverseImageSearch', () async {
@@ -36,7 +36,7 @@ void main() {
 
     // Web search
     //
-    // Search Yandex web results — organic results, ads, displayed URLs, snippets.
+    // Search Yandex web results — organic results with title, site name, displayed URL, snippet and favicon, plus ads.
     //
     //Future<JsonObject> yandexWebSearch(String query, { String domain, int page, int lr, String lang, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test yandexWebSearch', () async {

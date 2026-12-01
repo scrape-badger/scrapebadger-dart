@@ -20,8 +20,8 @@ part 'brave_response.g.dart';
 /// * [safeSearch] 
 /// * [resultCount] 
 /// * [results] 
-/// * [queryInfo] 
-/// * [sourceUrl] 
+/// * [queryInfo] - How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`.
+/// * [sourceUrl] - The Brave Search results page for the same request.
 /// * [fetchedAt] 
 /// * [fetchedUtc] 
 @BuiltValue()
@@ -44,9 +44,11 @@ abstract class BraveResponse implements Built<BraveResponse, BraveResponseBuilde
   @BuiltValueField(wireName: r'results')
   BuiltList<BraveResult> get results;
 
+  /// How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`.
   @BuiltValueField(wireName: r'query_info')
   BuiltMap<String, JsonObject?> get queryInfo;
 
+  /// The Brave Search results page for the same request.
   @BuiltValueField(wireName: r'source_url')
   String get sourceUrl;
 

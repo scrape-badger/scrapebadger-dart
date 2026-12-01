@@ -37,11 +37,13 @@ void main() {
       // TODO
     });
 
+    // How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`.
     // BuiltMap<String, JsonObject> queryInfo
     test('to test the property `queryInfo`', () async {
       // TODO
     });
 
+    // The Brave Search results page for the same request.
     // String sourceUrl
     test('to test the property `sourceUrl`', () async {
       // TODO

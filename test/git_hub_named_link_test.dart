@@ -17,5 +17,10 @@ void main() {
       // TODO
     });
 
+    // int repositoryCount
+    test('to test the property `repositoryCount`', () async {
+      // TODO
+    });
+
   });
 }

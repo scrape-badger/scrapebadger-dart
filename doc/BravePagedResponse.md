@@ -14,8 +14,8 @@ Name | Type | Description | Notes
 **safeSearch** | **String** |  | 
 **resultCount** | **int** |  | 
 **results** | [**BuiltList&lt;BraveResult&gt;**](BraveResult.md) |  | 
-**queryInfo** | [**BuiltMap&lt;String, JsonObject&gt;**](JsonObject.md) |  | 
-**sourceUrl** | **String** |  | 
+**queryInfo** | [**BuiltMap&lt;String, JsonObject&gt;**](JsonObject.md) | How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`. | 
+**sourceUrl** | **String** | The Brave Search results page for the same request. | 
 **fetchedAt** | **String** |  | 
 **fetchedUtc** | **num** |  | 
 **page** | **int** |  | 

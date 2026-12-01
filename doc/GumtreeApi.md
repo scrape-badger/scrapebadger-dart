@@ -572,7 +572,7 @@ final api = Scrapebadger().getGumtreeApi();
 final String query = query_example; // String | Search keywords, e.g. 'mountain bike'
 final String category = category_example; // String | uk: category slug, e.g. 'cars', 'for-sale', 'property-to-rent', 'jobs', 'bicycles'. au/za: numeric category id, e.g. '18320' (au cars) or '9077' (za cars). Use /categories to browse the tree. Default 'all'.
 final String location = location_example; // String | uk: location slug ('london'), town name or UK postcode ('SW1A 1AA'). au/za: numeric location id, e.g. '3003435' (au Sydney) or '3100003' (za Gauteng). Use /locations/autocomplete to resolve one. Default: the whole country.
-final num distance = 8.14; // num | Radius around `location`: miles (uk) or km (au). Not offered by za.
+final num distance = 8.14; // num | Radius around `location`. uk: miles from the location's centre; listings farther away are left out, and `total_results` is null unless `location` is a full postcode (which gives a true radius). au: km. Not offered by za.
 final int minPrice = 56; // int | Minimum price in the market's currency (uk: needs a category, not 'all')
 final int maxPrice = 56; // int | Maximum price in the market's currency (uk: needs a category, not 'all')
 final String sort = sort_example; // String | Result ordering (default relevance). 'distance' needs uk, or au with a location.
@@ -605,7 +605,7 @@ Name | Type | Description  | Notes
  **query** | **String**| Search keywords, e.g. 'mountain bike' | [optional] 
  **category** | **String**| uk: category slug, e.g. 'cars', 'for-sale', 'property-to-rent', 'jobs', 'bicycles'. au/za: numeric category id, e.g. '18320' (au cars) or '9077' (za cars). Use /categories to browse the tree. Default 'all'. | [optional] [default to 'all']
  **location** | **String**| uk: location slug ('london'), town name or UK postcode ('SW1A 1AA'). au/za: numeric location id, e.g. '3003435' (au Sydney) or '3100003' (za Gauteng). Use /locations/autocomplete to resolve one. Default: the whole country. | [optional] 
- **distance** | **num**| Radius around `location`: miles (uk) or km (au). Not offered by za. | [optional] 
+ **distance** | **num**| Radius around `location`. uk: miles from the location's centre; listings farther away are left out, and `total_results` is null unless `location` is a full postcode (which gives a true radius). au: km. Not offered by za. | [optional] 
  **minPrice** | **int**| Minimum price in the market's currency (uk: needs a category, not 'all') | [optional] 
  **maxPrice** | **int**| Maximum price in the market's currency (uk: needs a category, not 'all') | [optional] 
  **sort** | **String**| Result ordering (default relevance). 'distance' needs uk, or au with a location. | [optional] 

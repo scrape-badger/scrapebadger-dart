@@ -22,7 +22,7 @@ class BaiduApi {
   const BaiduApi(this._dio, this._serializers);
 
   /// Baidu image search
-  /// Baidu image search via the acjson JSON API.
+  /// Baidu image search: title, full-size and thumbnail URLs, size and the source page of each image.
   ///
   /// Parameters:
   /// * [query] - Search keywords
@@ -138,6 +138,7 @@ class BaiduApi {
   /// Parameters:
   /// * [query] - Search keywords
   /// * [page] 
+  /// * [sort] - relevance (Baidu's order) | time (newest first)
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
   /// * [idempotencyKey] - 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -157,6 +158,7 @@ class BaiduApi {
   Future<Response<JsonObject>> baiduBaiduNewsSearch({ 
     required String query,
     int? page = 1,
+    String? sort = 'relevance',
     String? prefer,
     String? xCallbackURL,
     String? idempotencyKey,
@@ -197,6 +199,7 @@ class BaiduApi {
     final _queryParameters = <String, dynamic>{
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
+      if (sort != null) r'sort': encodeQueryParameter(_serializers, sort, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -410,6 +413,9 @@ class BaiduApi {
   /// * [query] - Search keywords, e.g. '咖啡机' or 'coffee machine'
   /// * [page] - Result page (10 results per page)
   /// * [num_] - Results per page (rn)
+  /// * [language] - Baidu's language filter: all, zh-cn (Simplified Chinese) or zh-tw (Traditional Chinese). Baidu treats it as a preference: results in the other script still appear.
+  /// * [timeFrom] - Only pages Baidu dates at or after this Unix time (seconds).
+  /// * [timeTo] - Only pages Baidu dates at or before this Unix time (seconds). Default: now.
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
   /// * [idempotencyKey] - 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -430,6 +436,9 @@ class BaiduApi {
     required String query,
     int? page = 1,
     int? num_ = 10,
+    String? language = 'all',
+    int? timeFrom,
+    int? timeTo,
     String? prefer,
     String? xCallbackURL,
     String? idempotencyKey,
@@ -471,6 +480,9 @@ class BaiduApi {
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
       if (num_ != null) r'num': encodeQueryParameter(_serializers, num_, const FullType(int)),
+      if (language != null) r'language': encodeQueryParameter(_serializers, language, const FullType(String)),
+      r'time_from': encodeQueryParameter(_serializers, timeFrom, const FullType(int)),
+      r'time_to': encodeQueryParameter(_serializers, timeTo, const FullType(int)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),

@@ -159,7 +159,7 @@ Name | Type | Description  | Notes
 
 Get active stories
 
-Active stories (account pool only).
+Active stories.
 
 ### Example
 ```dart
@@ -342,7 +342,7 @@ Name | Type | Description  | Notes
 
 Get followers
 
-Followers list, paginated (account pool).
+Followers list, paginated.
 
 ### Example
 ```dart
@@ -1103,6 +1103,8 @@ This endpoint does not need any parameter.
 
 Recent hashtag posts
 
+Recent posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
+
 ### Example
 ```dart
 import 'package:scrapebadger/api.dart';
@@ -1342,6 +1344,8 @@ Name | Type | Description  | Notes
 > JsonObject instagramTopHashtagPosts(tag, amount, cursor, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2)
 
 Top hashtag posts
+
+Top posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
 
 ### Example
 ```dart

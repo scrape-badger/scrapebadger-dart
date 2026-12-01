@@ -15,6 +15,7 @@ part 'git_hub_named_link.g.dart';
 /// Properties:
 /// * [name] 
 /// * [link] 
+/// * [repositoryCount] 
 @BuiltValue()
 abstract class GitHubNamedLink implements Built<GitHubNamedLink, GitHubNamedLinkBuilder> {
   @BuiltValueField(wireName: r'name')
@@ -22,6 +23,9 @@ abstract class GitHubNamedLink implements Built<GitHubNamedLink, GitHubNamedLink
 
   @BuiltValueField(wireName: r'link')
   String get link;
+
+  @BuiltValueField(wireName: r'repository_count')
+  int? get repositoryCount;
 
   GitHubNamedLink._();
 
@@ -56,6 +60,13 @@ class _$GitHubNamedLinkSerializer implements PrimitiveSerializer<GitHubNamedLink
       object.link,
       specifiedType: const FullType(String),
     );
+    if (object.repositoryCount != null) {
+      yield r'repository_count';
+      yield serializers.serialize(
+        object.repositoryCount,
+        specifiedType: const FullType.nullable(int),
+      );
+    }
   }
 
   @override
@@ -92,6 +103,14 @@ class _$GitHubNamedLinkSerializer implements PrimitiveSerializer<GitHubNamedLink
             specifiedType: const FullType(String),
           ) as String;
           result.link = valueDes;
+          break;
+        case r'repository_count':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.repositoryCount = valueDes;
           break;
         default:
           unhandled.add(key);

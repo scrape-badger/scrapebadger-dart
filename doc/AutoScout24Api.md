@@ -62,7 +62,7 @@ This endpoint does not need any parameter.
 
 Get listing
 
-Full public vehicle specifications, equipment, photos, price and seller data.  Exactly one of url or listing_id is required. Supported markets match /markets. Successful detail costs 10 credits; removed or missing listings return an unbilled 404. Invalid inputs return 422 and source failures 503.
+Full public vehicle specifications, equipment, photos, price and seller data.  Exactly one of url or listing_id is required. Supported markets match /markets. Successful detail costs 10 credits; removed, sold or missing listings return an unbilled 404. Invalid inputs return 422 and source failures 503.
 
 ### Example
 ```dart
@@ -73,7 +73,7 @@ import 'package:scrapebadger/api.dart';
 //defaultApiClient.getAuthentication<ApiKeyAuth>('ApiKeyAuth').apiKeyPrefix = 'Bearer';
 
 final api = Scrapebadger().getAutoScout24Api();
-final String url = url_example; // String | Full HTTPS listing URL from search results. Supply url or listing_id, not both.
+final String url = url_example; // String | Full HTTPS listing URL from search results, including online-purchase `/smyle/details/<uuid>/` URLs. Supply url or listing_id, not both.
 final String listingId = listingId_example; // String | Listing UUID from search results; requires no SEO slug.
 final String market = market_example; // String | Inferred from URL, otherwise de. Explicit market must match the URL host.
 final String prefer = respond-async, wait=25; // String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
@@ -96,7 +96,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **url** | **String**| Full HTTPS listing URL from search results. Supply url or listing_id, not both. | [optional] 
+ **url** | **String**| Full HTTPS listing URL from search results, including online-purchase `/smyle/details/<uuid>/` URLs. Supply url or listing_id, not both. | [optional] 
  **listingId** | **String**| Listing UUID from search results; requires no SEO slug. | [optional] 
  **market** | **String**| Inferred from URL, otherwise de. Explicit market must match the URL host. | [optional] 
  **prefer** | **String**| `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. | [optional] 

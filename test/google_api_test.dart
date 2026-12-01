@@ -73,7 +73,7 @@ void main() {
 
     // Google AI Mode search
     //
-    // Get AI-generated search results from Google AI Mode.  Returns the structured `text_blocks` (paragraphs, headings, comparison `table` blocks and lists), a flat `references` source list, a compact `markdown` rendering of the whole answer and — unless `include_html` is false — the raw `answer_html` body.  `location`, `uule` or `lat`/`lon` localise the answer (\"near me\", local results) to that place, down to the city or district, wherever the request exits from. Located answers echo a `location` object.
+    // Get AI-generated search results from Google AI Mode.  Returns the structured `text_blocks` (paragraphs, headings, comparison `table` blocks and lists), a flat `references` source list, a compact `markdown` rendering of the whole answer and — unless `include_html` is false — the raw `answer_html` body.  `location`, `uule` or `lat`/`lon` localise the answer (\"near me\", local results) to that place, down to the city or district. Located answers echo a `location` object.
     //
     //Future<JsonObject> googleGoogleAiModeSearch(String q, { String gl, String hl, bool includeHtml, String location, String uule, num lat, num lon, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleGoogleAiModeSearch', () async {
@@ -102,14 +102,14 @@ void main() {
     //
     // Search Google Flights for available itineraries.
     //
-    //Future<JsonObject> googleGoogleFlightsSearch(String departureId, String arrivalId, String outboundDate, { String returnDate, String tripType, int adults, int children, int infantsInSeat, int infantsOnLap, String travelClass, String currency, String gl, String hl, String stops, int maxPrice, String departureToken, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> googleGoogleFlightsSearch(String departureId, String arrivalId, String outboundDate, { String returnDate, String tripType, int adults, int children, int infantsInSeat, int infantsOnLap, String travelClass, String currency, String gl, String hl, String stops, int maxPrice, String sortBy, String departureToken, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleGoogleFlightsSearch', () async {
       // TODO
     });
 
     // Google Lens visual search
     //
-    // Google Lens visual search.  Response carries ``lens_results`` (Scrapingdog parity alias) with ``title`` / ``source`` / ``source_favicon`` / ``thumbnail`` / ``original_thumbnail`` / ``rating`` / ``reviews`` / ``in_stock``, plus ``price`` (``{value, currency, extracted}``) and the raw ``tag`` chip it is parsed from, on shoppable matches. ``related_searches`` chips come alongside. Legacy ``results`` alias kept for backwards compat.  ``query`` refines the grid with text. ``exact_matches=true`` returns just the pages hosting the image, each flagged ``exact_match: true``, instead of the broad grid — available for most images (8 of 10 in sampling) and falling back to the grid otherwise. ``product=true`` narrows the grid to the tiles Google marked buyable. ``visual_matches=false`` cannot be honoured: visual matches are the only grid served. Anything that could not be applied — including an exact-match lookup that came back empty — is named in the ``warnings`` array rather than silently dropped (SCR-177, SCR-180).  When Google has no matches for an image — it filters explicit images and matches removed under DMCA — the response is ``404`` with ``error: lens_no_visual_matches``. That is Google's final answer for the image: it is not charged, and retrying will not change it (SCR-325).
+    // Google Lens visual search.  Response carries ``lens_results`` with ``title`` / ``source`` / ``source_favicon`` / ``thumbnail`` / ``original_thumbnail`` / ``rating`` / ``reviews`` / ``in_stock``, plus ``price`` (``{value, currency, extracted}``) and the raw ``tag`` chip it is parsed from, on shoppable matches. ``related_searches`` chips come alongside. Legacy ``results`` alias kept for backwards compat.  ``query`` refines the grid with text. ``exact_matches=true`` returns just the pages hosting the image, each flagged ``exact_match: true``, instead of the broad grid — available for most images (8 of 10 in sampling) and falling back to the grid otherwise. ``product=true`` narrows the grid to the tiles Google marked buyable. ``visual_matches=false`` cannot be honoured: visual matches are the only grid served. Anything that could not be applied — including an exact-match lookup that came back empty — is named in the ``warnings`` array rather than silently dropped.  When Google has no matches for an image — it filters explicit images and matches removed under DMCA — the response is ``404`` with ``error: lens_no_visual_matches``. That is Google's final answer for the image: it is not charged, and retrying will not change it.
     //
     //Future<JsonObject> googleGoogleLensVisualSearch(String url, { String query, String country, String language, String gl, String hl, bool product, bool visualMatches, bool exactMatches, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleGoogleLensVisualSearch', () async {
@@ -172,7 +172,7 @@ void main() {
 
     // Hotel details
     //
-    //Future<JsonObject> googleHotelDetails(String propertyToken, String checkIn, String checkOut, { String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> googleHotelDetails(String propertyToken, String checkIn, String checkOut, { int adults, String currency, String gl, String hl, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleHotelDetails', () async {
       // TODO
     });
@@ -181,7 +181,7 @@ void main() {
     //
     // Get deep product details from Google's immersive product page.
     //
-    //Future<JsonObject> googleImmersiveProductDetail(String productId, String q, { String gl, String hl, String catalogId, String imageDocid, String headlineOfferDocid, String mid, bool includeOffers, bool includeVariants, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> googleImmersiveProductDetail({ String pageToken, String productId, String q, String gl, String hl, String catalogId, String imageDocid, String headlineOfferDocid, String mid, bool includeOffers, bool includeVariants, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleImmersiveProductDetail', () async {
       // TODO
     });
@@ -202,7 +202,7 @@ void main() {
 
     // Multi-seller offers by barcode
     //
-    // Google Shopping seller offers (source + price + link per merchant) for a product identified either by ``barcode`` (resolved via Google web search) or by its Google Shopping ``catalog_id`` (read straight off Google's product page, all seller pages fetched in parallel).
+    // Google Shopping seller offers (source + price + link per merchant) for a product identified either by ``barcode`` or by its Google Shopping ``catalog_id``. A ``barcode`` that matches no product is a 404.
     //
     //Future<JsonObject> googleMultiSellerOffersByBarcode({ String barcode, String catalogId, String gl, String hl, String domain, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleMultiSellerOffersByBarcode', () async {
@@ -224,6 +224,8 @@ void main() {
     });
 
     // Related topics & queries
+    //
+    // Related queries for a search term. Related topics are not available.
     //
     //Future<JsonObject> googleRelatedTopicsQueries(String q, { String geo, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleRelatedTopicsQueries', () async {
@@ -250,7 +252,9 @@ void main() {
 
     // Search Google Jobs
     //
-    //Future<JsonObject> googleSearchGoogleJobs(String q, { String location, String gl, String jobType, String datePosted, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    // Search Google Jobs. Page with `next_page_token` until `pagination.next` is null.
+    //
+    //Future<JsonObject> googleSearchGoogleJobs(String q, { String location, String gl, String hl, String language, String country, String domain, String jobType, String datePosted, String ltype, String chips, String uds, String uule, String lrad, String mode, String nextPageToken, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleSearchGoogleJobs', () async {
       // TODO
     });
@@ -271,7 +275,7 @@ void main() {
 
     // Search Google Scholar
     //
-    // Search Google Scholar for scholarly articles.  Each result ships with its doc ``id``, ``type`` badge ([BOOK]/[PDF]/...), wrapped ``inline_links`` (versions + cited_by + related), PDF ``resources`` list, and structured ``authors`` (with ``author_id`` for profiled authors — pipe straight into ``/scholar/author``). Envelope carries ``scholar_results`` alias (Scrapingdog parity), ``related_searches``, and matched ``profiles`` cards.
+    // Search Google Scholar for scholarly articles.  Each result ships with its doc ``id``, ``type`` badge ([BOOK]/[PDF]/...), wrapped ``inline_links`` (versions + cited_by + related), PDF ``resources`` list, and structured ``authors`` (with ``author_id`` for profiled authors — pipe straight into ``/scholar/author``). The envelope also carries the same list as ``scholar_results``, plus ``related_searches`` and matched ``profiles`` cards.
     //
     //Future<JsonObject> googleSearchGoogleScholar(String q, { String hl, int asYlo, int asYhi, String asSdt, int page, int num_, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleSearchGoogleScholar', () async {
@@ -289,12 +293,16 @@ void main() {
 
     // Search hotels
     //
-    //Future<JsonObject> googleSearchHotels(String q, String checkIn, String checkOut, { int adults, String currency, String gl, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    // Hotels for a place or hotel name and dates, with `suggested_stay` when Google suggests other dates. Price and star-class filters are not applied.
+    //
+    //Future<JsonObject> googleSearchHotels(String q, String checkIn, String checkOut, { int adults, int children, String currency, String gl, String hl, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleSearchHotels', () async {
       // TODO
     });
 
     // Search patents
+    //
+    // Search Google Patents. A malformed `before`/`after` date is a 422.
     //
     //Future<JsonObject> googleSearchPatents(String q, { int page, int num_, String sort, String inventor, String assignee, String country, String language, String status, String patentType, String before, String after, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleSearchPatents', () async {
@@ -310,7 +318,7 @@ void main() {
 
     // Search Scholar author profiles
     //
-    // Search Google Scholar for author profiles by name.
+    // Search Google Scholar for author profiles by name. No matching profile is a 404.
     //
     //Future<JsonObject> googleSearchScholarAuthorProfiles(String mauthors, { String hl, String afterAuthor, String beforeAuthor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleSearchScholarAuthorProfiles', () async {
