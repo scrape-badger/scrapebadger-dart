@@ -2758,7 +2758,7 @@ class YouTubeApi {
   /// Parameters:
   /// * [query] - Search keywords
   /// * [type] - video|channel|playlist|movie|all
-  /// * [sortBy] - relevance|date|views|rating
+  /// * [sortBy] - relevance|views (YouTube's Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads
   /// * [uploadDate] - hour|today|week|month|year
   /// * [duration] - short|medium|long
   /// * [features] - hd,4k,360,vr180,3d,hdr,cc,subtitles,live

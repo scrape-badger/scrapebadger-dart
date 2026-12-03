@@ -1154,9 +1154,9 @@ class LeboncoinApi {
   ///
   /// Parameters:
   /// * [text] - Free-text query
-  /// * [category] - Category id (see /categories)
-  /// * [regionId] - Region id (see /regions)
-  /// * [departmentId] - Department id, e.g. 75
+  /// * [category] - Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422.
+  /// * [regionId] - Region id, key or name from /regions, e.g. 12 or Ile-de-France
+  /// * [departmentId] - Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id=9).
   /// * [city] 
   /// * [zipcode] 
   /// * [priceMin] 

@@ -18,7 +18,9 @@ void main() {
 
     // Blended top search
     //
-    //Future<JsonObject> instagramBlendedTopSearch(String query, { String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    // Top results for a keyword: the posts Instagram's search shows for it, under `media_grid.sections[].layout_content.fill_items[].media`. Pass `next_cursor` back as `cursor` for the next page. An unbilled 503 means no results could be read right now; retry later.
+    //
+    //Future<JsonObject> instagramBlendedTopSearch(String query, { String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test instagramBlendedTopSearch', () async {
       // TODO
     });
@@ -147,7 +149,7 @@ void main() {
 
     // Recent hashtag posts
     //
-    // Recent posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
+    // Posts for a hashtag, newest first. Instagram no longer lists a hashtag's posts by date: this returns the posts Instagram shows for `#tag` (as `top` does), each page ordered by `taken_at`, newest first. An unbilled 503 means they can't be read right now; retry later.
     //
     //Future<JsonObject> instagramRecentHashtagPosts(String tag, { int amount, String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test instagramRecentHashtagPosts', () async {
@@ -177,7 +179,7 @@ void main() {
 
     // Top hashtag posts
     //
-    // Top posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
+    // Top posts for a hashtag: the posts Instagram shows for `#tag`, in its order. An unbilled 503 means they can't be read right now; retry later.
     //
     //Future<JsonObject> instagramTopHashtagPosts(String tag, { int amount, String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test instagramTopHashtagPosts', () async {

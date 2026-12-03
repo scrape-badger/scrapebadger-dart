@@ -13,10 +13,10 @@ part 'google_resolve_item.g.dart';
 /// One result to resolve: its `link_token`, plus any fields to get back with it.
 ///
 /// Properties:
-/// * [linkToken] - The `link_token` of an organic result, from a Google Search or Light Search response or from an earlier resolve response.
+/// * [linkToken] - The `link_token` of an organic result, from a Google Search response or from an earlier resolve response.
 @BuiltValue()
 abstract class GoogleResolveItem implements Built<GoogleResolveItem, GoogleResolveItemBuilder> {
-  /// The `link_token` of an organic result, from a Google Search or Light Search response or from an earlier resolve response.
+  /// The `link_token` of an organic result, from a Google Search response or from an earlier resolve response.
   @BuiltValueField(wireName: r'link_token')
   String get linkToken;
 

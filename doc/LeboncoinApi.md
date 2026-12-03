@@ -665,9 +665,9 @@ import 'package:scrapebadger/api.dart';
 
 final api = Scrapebadger().getLeboncoinApi();
 final String text = text_example; // String | Free-text query
-final String category = category_example; // String | Category id (see /categories)
-final String regionId = regionId_example; // String | Region id (see /regions)
-final String departmentId = departmentId_example; // String | Department id, e.g. 75
+final String category = category_example; // String | Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422.
+final String regionId = regionId_example; // String | Region id, key or name from /regions, e.g. 12 or Ile-de-France
+final String departmentId = departmentId_example; // String | Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id=9).
 final String city = city_example; // String | 
 final String zipcode = zipcode_example; // String | 
 final int priceMin = 56; // int | 
@@ -698,9 +698,9 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **text** | **String**| Free-text query | [optional] 
- **category** | **String**| Category id (see /categories) | [optional] 
- **regionId** | **String**| Region id (see /regions) | [optional] 
- **departmentId** | **String**| Department id, e.g. 75 | [optional] 
+ **category** | **String**| Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422. | [optional] 
+ **regionId** | **String**| Region id, key or name from /regions, e.g. 12 or Ile-de-France | [optional] 
+ **departmentId** | **String**| Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id=9). | [optional] 
  **city** | **String**|  | [optional] 
  **zipcode** | **String**|  | [optional] 
  **priceMin** | **int**|  | [optional] 
