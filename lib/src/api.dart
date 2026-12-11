@@ -55,6 +55,7 @@ import 'package:scrapebadger/src/api/results_api.dart';
 import 'package:scrapebadger/src/api/rufus_api.dart';
 import 'package:scrapebadger/src/api/target_api.dart';
 import 'package:scrapebadger/src/api/tik_tok_api.dart';
+import 'package:scrapebadger/src/api/trustpilot_api.dart';
 import 'package:scrapebadger/src/api/twitter_api.dart';
 import 'package:scrapebadger/src/api/vinted_api.dart';
 import 'package:scrapebadger/src/api/wallapop_api.dart';
@@ -394,6 +395,12 @@ class Scrapebadger {
   /// by doing that all interceptors will not be executed
   TikTokApi getTikTokApi() {
     return TikTokApi(dio, serializers);
+  }
+
+  /// Get TrustpilotApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  TrustpilotApi getTrustpilotApi() {
+    return TrustpilotApi(dio, serializers);
   }
 
   /// Get TwitterApi instance, base route and serializer can be overridden by a given but be careful,

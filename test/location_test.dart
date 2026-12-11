@@ -7,5 +7,25 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(Location, () {
+    // String address
+    test('to test the property `address`', () async {
+      // TODO
+    });
+
+    // String city
+    test('to test the property `city`', () async {
+      // TODO
+    });
+
+    // String zipCode
+    test('to test the property `zipCode`', () async {
+      // TODO
+    });
+
+    // String country
+    test('to test the property `country`', () async {
+      // TODO
+    });
+
   });
 }

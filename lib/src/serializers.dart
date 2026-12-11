@@ -14,10 +14,13 @@ import 'package:built_value/iso_8601_date_time_serializer.dart';
 import 'package:scrapebadger/src/date_serializer.dart';
 import 'package:scrapebadger/src/model/date.dart';
 
+import 'package:scrapebadger/src/model/ai_summary.dart';
 import 'package:scrapebadger/src/model/account_info.dart';
 import 'package:scrapebadger/src/model/account_webhook_deliveries403_response.dart';
+import 'package:scrapebadger/src/model/address.dart';
 import 'package:scrapebadger/src/model/age.dart';
 import 'package:scrapebadger/src/model/agent_trial_info.dart';
+import 'package:scrapebadger/src/model/applied_filters.dart';
 import 'package:scrapebadger/src/model/article.dart';
 import 'package:scrapebadger/src/model/async_accepted.dart';
 import 'package:scrapebadger/src/model/async_accepted_next_action.dart';
@@ -47,12 +50,24 @@ import 'package:scrapebadger/src/model/brave_response.dart';
 import 'package:scrapebadger/src/model/brave_result.dart';
 import 'package:scrapebadger/src/model/brave_search_response.dart';
 import 'package:scrapebadger/src/model/brave_suggestion.dart';
+import 'package:scrapebadger/src/model/business.dart';
+import 'package:scrapebadger/src/model/business_ref.dart';
+import 'package:scrapebadger/src/model/business_response.dart';
+import 'package:scrapebadger/src/model/categories_response.dart';
+import 'package:scrapebadger/src/model/category.dart';
+import 'package:scrapebadger/src/model/category_business.dart';
+import 'package:scrapebadger/src/model/category_info.dart';
+import 'package:scrapebadger/src/model/category_level.dart';
+import 'package:scrapebadger/src/model/category_node.dart';
+import 'package:scrapebadger/src/model/category_response.dart';
 import 'package:scrapebadger/src/model/categoryname.dart';
 import 'package:scrapebadger/src/model/cluster.dart';
 import 'package:scrapebadger/src/model/colors_response.dart';
 import 'package:scrapebadger/src/model/colour.dart';
 import 'package:scrapebadger/src/model/colourwayid.dart';
 import 'package:scrapebadger/src/model/confidence.dart';
+import 'package:scrapebadger/src/model/consumer.dart';
+import 'package:scrapebadger/src/model/contact.dart';
 import 'package:scrapebadger/src/model/data.dart';
 import 'package:scrapebadger/src/model/deep_results.dart';
 import 'package:scrapebadger/src/model/description.dart';
@@ -117,7 +132,9 @@ import 'package:scrapebadger/src/model/isrestockingsoon.dart';
 import 'package:scrapebadger/src/model/issellingfast.dart';
 import 'package:scrapebadger/src/model/item_detail_response.dart';
 import 'package:scrapebadger/src/model/language.dart';
+import 'package:scrapebadger/src/model/language1.dart';
 import 'package:scrapebadger/src/model/location.dart';
+import 'package:scrapebadger/src/model/location1.dart';
 import 'package:scrapebadger/src/model/markets_response.dart';
 import 'package:scrapebadger/src/model/meta_url.dart';
 import 'package:scrapebadger/src/model/model_source.dart';
@@ -129,6 +146,7 @@ import 'package:scrapebadger/src/model/page_fetched.dart';
 import 'package:scrapebadger/src/model/page_fetched_at.dart';
 import 'package:scrapebadger/src/model/page_fetched_utc.dart';
 import 'package:scrapebadger/src/model/portal_api_routers_v1_asos_search_response.dart';
+import 'package:scrapebadger/src/model/portal_api_routers_v1_trustpilot_search_response.dart';
 import 'package:scrapebadger/src/model/portal_api_routers_v1_twitter_filter_rules_filter_rule_pricing_response.dart';
 import 'package:scrapebadger/src/model/portal_api_routers_vinted_schemas_search_response.dart';
 import 'package:scrapebadger/src/model/price.dart';
@@ -146,12 +164,21 @@ import 'package:scrapebadger/src/model/published_utc.dart';
 import 'package:scrapebadger/src/model/qa.dart';
 import 'package:scrapebadger/src/model/quote_request.dart';
 import 'package:scrapebadger/src/model/rating.dart';
+import 'package:scrapebadger/src/model/rating_distribution.dart';
 import 'package:scrapebadger/src/model/ratings.dart';
+import 'package:scrapebadger/src/model/recent_review.dart';
 import 'package:scrapebadger/src/model/recipe.dart';
+import 'package:scrapebadger/src/model/reply.dart';
+import 'package:scrapebadger/src/model/reply_behavior.dart';
 import 'package:scrapebadger/src/model/review.dart';
+import 'package:scrapebadger/src/model/review1.dart';
+import 'package:scrapebadger/src/model/review_response.dart';
+import 'package:scrapebadger/src/model/reviews_response.dart';
 import 'package:scrapebadger/src/model/rufus_ask_request.dart';
 import 'package:scrapebadger/src/model/screenshot_request.dart';
+import 'package:scrapebadger/src/model/search_business.dart';
 import 'package:scrapebadger/src/model/searchterm.dart';
+import 'package:scrapebadger/src/model/similar_business.dart';
 import 'package:scrapebadger/src/model/site_name.dart';
 import 'package:scrapebadger/src/model/snippet.dart';
 import 'package:scrapebadger/src/model/software.dart';
@@ -165,6 +192,7 @@ import 'package:scrapebadger/src/model/stream_monitor_update.dart';
 import 'package:scrapebadger/src/model/subscription_info.dart';
 import 'package:scrapebadger/src/model/subtype.dart';
 import 'package:scrapebadger/src/model/thumbnail.dart';
+import 'package:scrapebadger/src/model/topic.dart';
 import 'package:scrapebadger/src/model/type.dart';
 import 'package:scrapebadger/src/model/url.dart';
 import 'package:scrapebadger/src/model/user_items_response.dart';
@@ -172,6 +200,7 @@ import 'package:scrapebadger/src/model/user_profile_response.dart';
 import 'package:scrapebadger/src/model/validation_error.dart';
 import 'package:scrapebadger/src/model/validation_error_loc_inner.dart';
 import 'package:scrapebadger/src/model/variant.dart';
+import 'package:scrapebadger/src/model/verification.dart';
 import 'package:scrapebadger/src/model/video.dart';
 import 'package:scrapebadger/src/model/vinted_brand.dart';
 import 'package:scrapebadger/src/model/vinted_color.dart';
@@ -210,10 +239,13 @@ import 'package:scrapebadger/src/model/yelp_search_response.dart';
 part 'serializers.g.dart';
 
 @SerializersFor([
+  AISummary,
   AccountInfo,
   AccountWebhookDeliveries403Response,
+  Address,
   Age,
   AgentTrialInfo,
+  AppliedFilters,
   Article,
   AsyncAccepted,
   AsyncAcceptedNextAction,
@@ -243,12 +275,24 @@ part 'serializers.g.dart';
   BraveResult,
   BraveSearchResponse,
   BraveSuggestion,
+  Business,
+  BusinessRef,
+  BusinessResponse,
+  CategoriesResponse,
+  Category,
+  CategoryBusiness,
+  CategoryInfo,
+  CategoryLevel,
+  CategoryNode,
+  CategoryResponse,
   Categoryname,
   Cluster,
   ColorsResponse,
   Colour,
   Colourwayid,
   Confidence,
+  Consumer,
+  Contact,
   Data,
   DeepResults,
   Description,
@@ -313,7 +357,9 @@ part 'serializers.g.dart';
   Issellingfast,
   ItemDetailResponse,
   Language,
+  Language1,
   Location,
+  Location1,
   MarketsResponse,
   MetaUrl,
   ModelSource,
@@ -325,6 +371,7 @@ part 'serializers.g.dart';
   PageFetchedAt,
   PageFetchedUtc,
   PortalApiRoutersV1AsosSearchResponse,
+  PortalApiRoutersV1TrustpilotSearchResponse,
   PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse,
   PortalApiRoutersVintedSchemasSearchResponse,
   Price,
@@ -342,12 +389,21 @@ part 'serializers.g.dart';
   Qa,
   QuoteRequest,
   Rating,
+  RatingDistribution,
   Ratings,
+  RecentReview,
   Recipe,
+  Reply,
+  ReplyBehavior,
   Review,
+  Review1,
+  ReviewResponse,
+  ReviewsResponse,
   RufusAskRequest,
   ScreenshotRequest,
+  SearchBusiness,
   Searchterm,
+  SimilarBusiness,
   SiteName,
   Snippet,
   Software,
@@ -361,6 +417,7 @@ part 'serializers.g.dart';
   SubscriptionInfo,
   Subtype,
   Thumbnail,
+  Topic,
   Type,
   Url,
   UserItemsResponse,
@@ -368,6 +425,7 @@ part 'serializers.g.dart';
   ValidationError,
   ValidationErrorLocInner,
   Variant,
+  Verification,
   Video,
   VintedBrand,
   VintedColor,

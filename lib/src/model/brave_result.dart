@@ -3,7 +3,6 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:scrapebadger/src/model/review.dart';
 import 'package:scrapebadger/src/model/data.dart';
 import 'package:scrapebadger/src/model/product_cluster.dart';
 import 'package:scrapebadger/src/model/model_source.dart';
@@ -11,8 +10,6 @@ import 'package:scrapebadger/src/model/page_fetched_at.dart';
 import 'package:scrapebadger/src/model/published_at.dart';
 import 'package:scrapebadger/src/model/video.dart';
 import 'package:scrapebadger/src/model/software.dart';
-import 'package:scrapebadger/src/model/language.dart';
-import 'package:scrapebadger/src/model/location.dart';
 import 'package:scrapebadger/src/model/profile.dart';
 import 'package:scrapebadger/src/model/thumbnail.dart';
 import 'package:scrapebadger/src/model/book.dart';
@@ -23,6 +20,7 @@ import 'package:scrapebadger/src/model/published_utc.dart';
 import 'package:scrapebadger/src/model/product1.dart';
 import 'package:scrapebadger/src/model/is_live.dart';
 import 'package:scrapebadger/src/model/confidence.dart';
+import 'package:scrapebadger/src/model/review1.dart';
 import 'package:scrapebadger/src/model/display_url.dart';
 import 'package:scrapebadger/src/model/properties.dart';
 import 'package:scrapebadger/src/model/page_age.dart';
@@ -37,9 +35,11 @@ import 'package:scrapebadger/src/model/organization.dart';
 import 'package:scrapebadger/src/model/snippet.dart';
 import 'package:scrapebadger/src/model/site_name.dart';
 import 'package:scrapebadger/src/model/type.dart';
+import 'package:scrapebadger/src/model/location1.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:scrapebadger/src/model/description.dart';
 import 'package:scrapebadger/src/model/family_friendly.dart';
+import 'package:scrapebadger/src/model/language1.dart';
 import 'package:scrapebadger/src/model/cluster.dart';
 import 'package:scrapebadger/src/model/deep_results.dart';
 import 'package:built_value/json_object.dart';
@@ -117,7 +117,7 @@ abstract class BraveResult implements Built<BraveResult, BraveResultBuilder> {
   SiteName? get siteName;
 
   @BuiltValueField(wireName: r'language')
-  Language? get language;
+  Language1? get language;
 
   @BuiltValueField(wireName: r'type')
   Type? get type;
@@ -171,7 +171,7 @@ abstract class BraveResult implements Built<BraveResult, BraveResultBuilder> {
   Organization? get organization;
 
   @BuiltValueField(wireName: r'location')
-  Location? get location;
+  Location1? get location;
 
   @BuiltValueField(wireName: r'product')
   Product1? get product;
@@ -186,7 +186,7 @@ abstract class BraveResult implements Built<BraveResult, BraveResultBuilder> {
   Recipe? get recipe;
 
   @BuiltValueField(wireName: r'review')
-  Review? get review;
+  Review1? get review;
 
   @BuiltValueField(wireName: r'software')
   Software? get software;
@@ -291,7 +291,7 @@ class _$BraveResultSerializer implements PrimitiveSerializer<BraveResult> {
       yield r'language';
       yield serializers.serialize(
         object.language,
-        specifiedType: const FullType(Language),
+        specifiedType: const FullType(Language1),
       );
     }
     if (object.type != null) {
@@ -417,7 +417,7 @@ class _$BraveResultSerializer implements PrimitiveSerializer<BraveResult> {
       yield r'location';
       yield serializers.serialize(
         object.location,
-        specifiedType: const FullType(Location),
+        specifiedType: const FullType(Location1),
       );
     }
     if (object.product != null) {
@@ -452,7 +452,7 @@ class _$BraveResultSerializer implements PrimitiveSerializer<BraveResult> {
       yield r'review';
       yield serializers.serialize(
         object.review,
-        specifiedType: const FullType(Review),
+        specifiedType: const FullType(Review1),
       );
     }
     if (object.software != null) {
@@ -608,8 +608,8 @@ class _$BraveResultSerializer implements PrimitiveSerializer<BraveResult> {
         case r'language':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Language),
-          ) as Language;
+            specifiedType: const FullType(Language1),
+          ) as Language1;
           result.language.replace(valueDes);
           break;
         case r'type':
@@ -734,8 +734,8 @@ class _$BraveResultSerializer implements PrimitiveSerializer<BraveResult> {
         case r'location':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Location),
-          ) as Location;
+            specifiedType: const FullType(Location1),
+          ) as Location1;
           result.location.replace(valueDes);
           break;
         case r'product':
@@ -769,8 +769,8 @@ class _$BraveResultSerializer implements PrimitiveSerializer<BraveResult> {
         case r'review':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Review),
-          ) as Review;
+            specifiedType: const FullType(Review1),
+          ) as Review1;
           result.review.replace(valueDes);
           break;
         case r'software':

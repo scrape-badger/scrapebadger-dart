@@ -42,7 +42,7 @@ void main() {
       // TODO
     });
 
-    // Language language
+    // Language1 language
     test('to test the property `language`', () async {
       // TODO
     });
@@ -132,7 +132,7 @@ void main() {
       // TODO
     });
 
-    // Location location
+    // Location1 location
     test('to test the property `location`', () async {
       // TODO
     });
@@ -157,7 +157,7 @@ void main() {
       // TODO
     });
 
-    // Review review
+    // Review1 review
     test('to test the property `review`', () async {
       // TODO
     });

@@ -625,6 +625,12 @@ Class | Method | HTTP request | Description
 [*TikTokApi*](doc/TikTokApi.md) | [**tiktokTrendingHashtags**](doc/TikTokApi.md#tiktoktrendinghashtags) | **GET** /v1/tiktok/trending/hashtags | Trending hashtags
 [*TikTokApi*](doc/TikTokApi.md) | [**tiktokTrendingSongs**](doc/TikTokApi.md#tiktoktrendingsongs) | **GET** /v1/tiktok/trending/songs | Trending songs
 [*TikTokApi*](doc/TikTokApi.md) | [**tiktokTrendingVideos**](doc/TikTokApi.md#tiktoktrendingvideos) | **GET** /v1/tiktok/trending/videos | Trending videos
+[*TrustpilotApi*](doc/TrustpilotApi.md) | [**trustpilotGetBusiness**](doc/TrustpilotApi.md#trustpilotgetbusiness) | **GET** /v1/trustpilot/businesses/{domain} | Get business
+[*TrustpilotApi*](doc/TrustpilotApi.md) | [**trustpilotGetBusinessReviews**](doc/TrustpilotApi.md#trustpilotgetbusinessreviews) | **GET** /v1/trustpilot/businesses/{domain}/reviews | Get business reviews
+[*TrustpilotApi*](doc/TrustpilotApi.md) | [**trustpilotGetCategoryBusinesses**](doc/TrustpilotApi.md#trustpilotgetcategorybusinesses) | **GET** /v1/trustpilot/categories/{category_id} | Get category businesses
+[*TrustpilotApi*](doc/TrustpilotApi.md) | [**trustpilotGetReview**](doc/TrustpilotApi.md#trustpilotgetreview) | **GET** /v1/trustpilot/reviews/{review_id} | Get review
+[*TrustpilotApi*](doc/TrustpilotApi.md) | [**trustpilotListCategories**](doc/TrustpilotApi.md#trustpilotlistcategories) | **GET** /v1/trustpilot/categories | List categories
+[*TrustpilotApi*](doc/TrustpilotApi.md) | [**trustpilotSearchBusinesses**](doc/TrustpilotApi.md#trustpilotsearchbusinesses) | **GET** /v1/trustpilot/search | Search businesses
 [*TwitterApi*](doc/TwitterApi.md) | [**twitterAdvancedTweetSearch**](doc/TwitterApi.md#twitteradvancedtweetsearch) | **GET** /v1/twitter/tweets/advanced_search | Advanced tweet search
 [*TwitterApi*](doc/TwitterApi.md) | [**twitterBatchGetUsersByIds**](doc/TwitterApi.md#twitterbatchgetusersbyids) | **GET** /v1/twitter/users/batch_by_ids | Batch get users by IDs
 [*TwitterApi*](doc/TwitterApi.md) | [**twitterBatchGetUsersByUsernames**](doc/TwitterApi.md#twitterbatchgetusersbyusernames) | **GET** /v1/twitter/users/batch_by_usernames | Batch get users by usernames
@@ -794,10 +800,13 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
+ - [AISummary](doc/AISummary.md)
  - [AccountInfo](doc/AccountInfo.md)
  - [AccountWebhookDeliveries403Response](doc/AccountWebhookDeliveries403Response.md)
+ - [Address](doc/Address.md)
  - [Age](doc/Age.md)
  - [AgentTrialInfo](doc/AgentTrialInfo.md)
+ - [AppliedFilters](doc/AppliedFilters.md)
  - [Article](doc/Article.md)
  - [AsyncAccepted](doc/AsyncAccepted.md)
  - [AsyncAcceptedNextAction](doc/AsyncAcceptedNextAction.md)
@@ -827,12 +836,24 @@ Class | Method | HTTP request | Description
  - [BraveResult](doc/BraveResult.md)
  - [BraveSearchResponse](doc/BraveSearchResponse.md)
  - [BraveSuggestion](doc/BraveSuggestion.md)
+ - [Business](doc/Business.md)
+ - [BusinessRef](doc/BusinessRef.md)
+ - [BusinessResponse](doc/BusinessResponse.md)
+ - [CategoriesResponse](doc/CategoriesResponse.md)
+ - [Category](doc/Category.md)
+ - [CategoryBusiness](doc/CategoryBusiness.md)
+ - [CategoryInfo](doc/CategoryInfo.md)
+ - [CategoryLevel](doc/CategoryLevel.md)
+ - [CategoryNode](doc/CategoryNode.md)
+ - [CategoryResponse](doc/CategoryResponse.md)
  - [Categoryname](doc/Categoryname.md)
  - [Cluster](doc/Cluster.md)
  - [ColorsResponse](doc/ColorsResponse.md)
  - [Colour](doc/Colour.md)
  - [Colourwayid](doc/Colourwayid.md)
  - [Confidence](doc/Confidence.md)
+ - [Consumer](doc/Consumer.md)
+ - [Contact](doc/Contact.md)
  - [Data](doc/Data.md)
  - [DeepResults](doc/DeepResults.md)
  - [Description](doc/Description.md)
@@ -897,7 +918,9 @@ Class | Method | HTTP request | Description
  - [Issellingfast](doc/Issellingfast.md)
  - [ItemDetailResponse](doc/ItemDetailResponse.md)
  - [Language](doc/Language.md)
+ - [Language1](doc/Language1.md)
  - [Location](doc/Location.md)
+ - [Location1](doc/Location1.md)
  - [MarketsResponse](doc/MarketsResponse.md)
  - [MetaUrl](doc/MetaUrl.md)
  - [ModelSource](doc/ModelSource.md)
@@ -909,6 +932,7 @@ Class | Method | HTTP request | Description
  - [PageFetchedAt](doc/PageFetchedAt.md)
  - [PageFetchedUtc](doc/PageFetchedUtc.md)
  - [PortalApiRoutersV1AsosSearchResponse](doc/PortalApiRoutersV1AsosSearchResponse.md)
+ - [PortalApiRoutersV1TrustpilotSearchResponse](doc/PortalApiRoutersV1TrustpilotSearchResponse.md)
  - [PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse](doc/PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse.md)
  - [PortalApiRoutersVintedSchemasSearchResponse](doc/PortalApiRoutersVintedSchemasSearchResponse.md)
  - [Price](doc/Price.md)
@@ -926,12 +950,21 @@ Class | Method | HTTP request | Description
  - [Qa](doc/Qa.md)
  - [QuoteRequest](doc/QuoteRequest.md)
  - [Rating](doc/Rating.md)
+ - [RatingDistribution](doc/RatingDistribution.md)
  - [Ratings](doc/Ratings.md)
+ - [RecentReview](doc/RecentReview.md)
  - [Recipe](doc/Recipe.md)
+ - [Reply](doc/Reply.md)
+ - [ReplyBehavior](doc/ReplyBehavior.md)
  - [Review](doc/Review.md)
+ - [Review1](doc/Review1.md)
+ - [ReviewResponse](doc/ReviewResponse.md)
+ - [ReviewsResponse](doc/ReviewsResponse.md)
  - [RufusAskRequest](doc/RufusAskRequest.md)
  - [ScreenshotRequest](doc/ScreenshotRequest.md)
+ - [SearchBusiness](doc/SearchBusiness.md)
  - [Searchterm](doc/Searchterm.md)
+ - [SimilarBusiness](doc/SimilarBusiness.md)
  - [SiteName](doc/SiteName.md)
  - [Snippet](doc/Snippet.md)
  - [Software](doc/Software.md)
@@ -945,6 +978,7 @@ Class | Method | HTTP request | Description
  - [SubscriptionInfo](doc/SubscriptionInfo.md)
  - [Subtype](doc/Subtype.md)
  - [Thumbnail](doc/Thumbnail.md)
+ - [Topic](doc/Topic.md)
  - [Type](doc/Type.md)
  - [Url](doc/Url.md)
  - [UserItemsResponse](doc/UserItemsResponse.md)
@@ -952,6 +986,7 @@ Class | Method | HTTP request | Description
  - [ValidationError](doc/ValidationError.md)
  - [ValidationErrorLocInner](doc/ValidationErrorLocInner.md)
  - [Variant](doc/Variant.md)
+ - [Verification](doc/Verification.md)
  - [Video](doc/Video.md)
  - [VintedBrand](doc/VintedBrand.md)
  - [VintedColor](doc/VintedColor.md)
