@@ -30,7 +30,7 @@ class TrustpilotApi {
   /// A business&#39;s Trustpilot profile: TrustScore, star distribution, categories, contact details, reply behaviour, AI review summary and topics, review languages and similar businesses. 10 credits.
   ///
   /// Parameters:
-  /// * [domain] - The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>: www.amazon.com, paypal.com/uk. A Trustpilot review page URL also works.
+  /// * [domain] - The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>: www.amazon.com, paypal.com/uk. A Trustpilot review page address also works, written without https://, such as www.trustpilot.com/review/www.amazon.com.
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
   /// * [idempotencyKey] - 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -137,7 +137,7 @@ class TrustpilotApi {
   /// A business&#39;s reviews, 20 per page, newest first, with the business&#39;s replies. 10 credits; empty pages free.  Filter by stars, language, period, verified, replied-to, text or topic. Trustpilot shows 10 pages of each list to visitors, so narrow the filters to reach older reviews.
   ///
   /// Parameters:
-  /// * [domain] - The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>: www.amazon.com, paypal.com/uk. A Trustpilot review page URL also works.
+  /// * [domain] - The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>: www.amazon.com, paypal.com/uk. A Trustpilot review page address also works, written without https://, such as www.trustpilot.com/review/www.amazon.com.
   /// * [page] - 1-based page of 20 reviews. Trustpilot shows 10 pages of each list; narrow it with stars, languages or date to reach older reviews.
   /// * [stars] - Comma-separated star ratings to keep, e.g. 1,2.
   /// * [languages] - all, or a two-letter language code (see review_languages in the business).
