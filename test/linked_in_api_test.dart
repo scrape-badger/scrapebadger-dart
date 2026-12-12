@@ -52,15 +52,6 @@ void main() {
       // TODO
     });
 
-    // Get full profile
-    //
-    // Full member profile: paginated positions and the richer sections a public profile does not show. A separate, higher tier than the public profile, never a fallback for it.
-    //
-    //Future<JsonObject> linkedinGetFullProfileThroughTheAuthenticatedProjection(String publicId, { String country, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
-    test('test linkedinGetFullProfileThroughTheAuthenticatedProjection', () async {
-      // TODO
-    });
-
     // Get job detail
     //
     // Full detail for one public job posting. `apply_url` is null when the posting's external apply link is not public.
