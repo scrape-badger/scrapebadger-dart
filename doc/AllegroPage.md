@@ -8,6 +8,7 @@ import 'package:scrapebadger/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**suggestedCategoryPath** | [**BuiltList&lt;AllegroCategoryNode&gt;**](AllegroCategoryNode.md) | Localized suggested category hierarchy, from root to leaf. | [optional] 
 **searchPhrase** | **String** |  | 
 **order** | **String** |  | 
 **availableCount** | **int** |  | 

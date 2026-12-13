@@ -24,6 +24,13 @@ part 'allegro_item.g.dart';
 /// * [rating] 
 /// * [ratingCount] 
 /// * [parameters] 
+/// * [largeImage] 
+/// * [bundleLabel] 
+/// * [variantsLabel] 
+/// * [dispatchLabels] 
+/// * [smartLabels] 
+/// * [energyLabelIcon] 
+/// * [promotionEmphasized] 
 /// * [productName] 
 /// * [representativeOfferId] 
 /// * [productUrl] 
@@ -92,6 +99,27 @@ abstract class AllegroItem implements Built<AllegroItem, AllegroItemBuilder> {
 
   @BuiltValueField(wireName: r'parameters')
   BuiltMap<String, BuiltList<String>> get parameters;
+
+  @BuiltValueField(wireName: r'large_image')
+  String? get largeImage;
+
+  @BuiltValueField(wireName: r'bundle_label')
+  String? get bundleLabel;
+
+  @BuiltValueField(wireName: r'variants_label')
+  String? get variantsLabel;
+
+  @BuiltValueField(wireName: r'dispatch_labels')
+  BuiltList<String>? get dispatchLabels;
+
+  @BuiltValueField(wireName: r'smart_labels')
+  BuiltList<String>? get smartLabels;
+
+  @BuiltValueField(wireName: r'energy_label_icon')
+  String? get energyLabelIcon;
+
+  @BuiltValueField(wireName: r'promotion_emphasized')
+  bool? get promotionEmphasized;
 
   @BuiltValueField(wireName: r'product_name')
   String get productName;
@@ -191,7 +219,11 @@ abstract class AllegroItem implements Built<AllegroItem, AllegroItemBuilder> {
   factory AllegroItem([void updates(AllegroItemBuilder b)]) = _$AllegroItem;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(AllegroItemBuilder b) => b;
+  static void _defaults(AllegroItemBuilder b) => b
+      ..largeImage = ''
+      ..bundleLabel = ''
+      ..variantsLabel = ''
+      ..energyLabelIcon = '';
 
   @BuiltValueSerializer(custom: true)
   static Serializer<AllegroItem> get serializer => _$AllegroItemSerializer();
@@ -269,6 +301,55 @@ class _$AllegroItemSerializer implements PrimitiveSerializer<AllegroItem> {
       object.parameters,
       specifiedType: const FullType(BuiltMap, [FullType(String), FullType(BuiltList, [FullType(String)])]),
     );
+    if (object.largeImage != null) {
+      yield r'large_image';
+      yield serializers.serialize(
+        object.largeImage,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.bundleLabel != null) {
+      yield r'bundle_label';
+      yield serializers.serialize(
+        object.bundleLabel,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.variantsLabel != null) {
+      yield r'variants_label';
+      yield serializers.serialize(
+        object.variantsLabel,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.dispatchLabels != null) {
+      yield r'dispatch_labels';
+      yield serializers.serialize(
+        object.dispatchLabels,
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
+      );
+    }
+    if (object.smartLabels != null) {
+      yield r'smart_labels';
+      yield serializers.serialize(
+        object.smartLabels,
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
+      );
+    }
+    if (object.energyLabelIcon != null) {
+      yield r'energy_label_icon';
+      yield serializers.serialize(
+        object.energyLabelIcon,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.promotionEmphasized != null) {
+      yield r'promotion_emphasized';
+      yield serializers.serialize(
+        object.promotionEmphasized,
+        specifiedType: const FullType.nullable(bool),
+      );
+    }
     yield r'product_name';
     yield serializers.serialize(
       object.productName,
@@ -533,6 +614,56 @@ class _$AllegroItemSerializer implements PrimitiveSerializer<AllegroItem> {
             specifiedType: const FullType(BuiltMap, [FullType(String), FullType(BuiltList, [FullType(String)])]),
           ) as BuiltMap<String, BuiltList<String>>;
           result.parameters.replace(valueDes);
+          break;
+        case r'large_image':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.largeImage = valueDes;
+          break;
+        case r'bundle_label':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.bundleLabel = valueDes;
+          break;
+        case r'variants_label':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.variantsLabel = valueDes;
+          break;
+        case r'dispatch_labels':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>;
+          result.dispatchLabels.replace(valueDes);
+          break;
+        case r'smart_labels':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>;
+          result.smartLabels.replace(valueDes);
+          break;
+        case r'energy_label_icon':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.energyLabelIcon = valueDes;
+          break;
+        case r'promotion_emphasized':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.promotionEmphasized = valueDes;
           break;
         case r'product_name':
           final valueDes = serializers.deserialize(

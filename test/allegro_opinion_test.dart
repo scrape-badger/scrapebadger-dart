@@ -27,6 +27,16 @@ void main() {
       // TODO
     });
 
+    // num helpfulPercent
+    test('to test the property `helpfulPercent`', () async {
+      // TODO
+    });
+
+    // num unhelpfulPercent
+    test('to test the property `unhelpfulPercent`', () async {
+      // TODO
+    });
+
     // BuiltList<String> flags
     test('to test the property `flags`', () async {
       // TODO

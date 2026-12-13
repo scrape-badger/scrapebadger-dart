@@ -11,6 +11,9 @@ part 'allegro_suggestion.g.dart';
 /// AllegroSuggestion
 ///
 /// Properties:
+/// * [completionText] 
+/// * [imageSize] 
+/// * [imageAspect] 
 /// * [groupType] 
 /// * [displayType] 
 /// * [query] 
@@ -20,6 +23,15 @@ part 'allegro_suggestion.g.dart';
 /// * [url] 
 @BuiltValue()
 abstract class AllegroSuggestion implements Built<AllegroSuggestion, AllegroSuggestionBuilder> {
+  @BuiltValueField(wireName: r'completion_text')
+  String? get completionText;
+
+  @BuiltValueField(wireName: r'image_size')
+  String? get imageSize;
+
+  @BuiltValueField(wireName: r'image_aspect')
+  num? get imageAspect;
+
   @BuiltValueField(wireName: r'group_type')
   String get groupType;
 
@@ -46,7 +58,9 @@ abstract class AllegroSuggestion implements Built<AllegroSuggestion, AllegroSugg
   factory AllegroSuggestion([void updates(AllegroSuggestionBuilder b)]) = _$AllegroSuggestion;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(AllegroSuggestionBuilder b) => b;
+  static void _defaults(AllegroSuggestionBuilder b) => b
+      ..completionText = ''
+      ..imageSize = '';
 
   @BuiltValueSerializer(custom: true)
   static Serializer<AllegroSuggestion> get serializer => _$AllegroSuggestionSerializer();
@@ -64,6 +78,27 @@ class _$AllegroSuggestionSerializer implements PrimitiveSerializer<AllegroSugges
     AllegroSuggestion object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.completionText != null) {
+      yield r'completion_text';
+      yield serializers.serialize(
+        object.completionText,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.imageSize != null) {
+      yield r'image_size';
+      yield serializers.serialize(
+        object.imageSize,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.imageAspect != null) {
+      yield r'image_aspect';
+      yield serializers.serialize(
+        object.imageAspect,
+        specifiedType: const FullType.nullable(num),
+      );
+    }
     yield r'group_type';
     yield serializers.serialize(
       object.groupType,
@@ -122,6 +157,28 @@ class _$AllegroSuggestionSerializer implements PrimitiveSerializer<AllegroSugges
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'completion_text':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.completionText = valueDes;
+          break;
+        case r'image_size':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.imageSize = valueDes;
+          break;
+        case r'image_aspect':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
+          result.imageAspect = valueDes;
+          break;
         case r'group_type':
           final valueDes = serializers.deserialize(
             value,

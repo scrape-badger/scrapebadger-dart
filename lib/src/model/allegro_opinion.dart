@@ -16,6 +16,8 @@ part 'allegro_opinion.g.dart';
 /// * [body] 
 /// * [publishedAt] 
 /// * [publishedUtc] 
+/// * [helpfulPercent] 
+/// * [unhelpfulPercent] 
 /// * [flags] 
 /// * [translatedBody] 
 /// * [translatedPros] 
@@ -42,6 +44,12 @@ abstract class AllegroOpinion implements Built<AllegroOpinion, AllegroOpinionBui
 
   @BuiltValueField(wireName: r'published_utc')
   num get publishedUtc;
+
+  @BuiltValueField(wireName: r'helpful_percent')
+  num? get helpfulPercent;
+
+  @BuiltValueField(wireName: r'unhelpful_percent')
+  num? get unhelpfulPercent;
 
   @BuiltValueField(wireName: r'flags')
   BuiltList<String> get flags;
@@ -125,6 +133,20 @@ class _$AllegroOpinionSerializer implements PrimitiveSerializer<AllegroOpinion> 
       object.publishedUtc,
       specifiedType: const FullType(num),
     );
+    if (object.helpfulPercent != null) {
+      yield r'helpful_percent';
+      yield serializers.serialize(
+        object.helpfulPercent,
+        specifiedType: const FullType.nullable(num),
+      );
+    }
+    if (object.unhelpfulPercent != null) {
+      yield r'unhelpful_percent';
+      yield serializers.serialize(
+        object.unhelpfulPercent,
+        specifiedType: const FullType.nullable(num),
+      );
+    }
     yield r'flags';
     yield serializers.serialize(
       object.flags,
@@ -240,6 +262,22 @@ class _$AllegroOpinionSerializer implements PrimitiveSerializer<AllegroOpinion> 
             specifiedType: const FullType(num),
           ) as num;
           result.publishedUtc = valueDes;
+          break;
+        case r'helpful_percent':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
+          result.helpfulPercent = valueDes;
+          break;
+        case r'unhelpful_percent':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
+          result.unhelpfulPercent = valueDes;
           break;
         case r'flags':
           final valueDes = serializers.deserialize(

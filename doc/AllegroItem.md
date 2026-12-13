@@ -20,6 +20,13 @@ Name | Type | Description | Notes
 **rating** | **num** |  | 
 **ratingCount** | **int** |  | 
 **parameters** | [**BuiltMap&lt;String, BuiltList&lt;String&gt;&gt;**](BuiltList.md) |  | 
+**largeImage** | **String** |  | [optional] [default to '']
+**bundleLabel** | **String** |  | [optional] [default to '']
+**variantsLabel** | **String** |  | [optional] [default to '']
+**dispatchLabels** | **BuiltList&lt;String&gt;** |  | [optional] 
+**smartLabels** | **BuiltList&lt;String&gt;** |  | [optional] 
+**energyLabelIcon** | **String** |  | [optional] [default to '']
+**promotionEmphasized** | **bool** |  | [optional] 
 **productName** | **String** |  | 
 **representativeOfferId** | **String** |  | 
 **productUrl** | **String** |  | 

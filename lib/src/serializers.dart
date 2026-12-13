@@ -21,8 +21,10 @@ import 'package:scrapebadger/src/model/address.dart';
 import 'package:scrapebadger/src/model/age.dart';
 import 'package:scrapebadger/src/model/agent_trial_info.dart';
 import 'package:scrapebadger/src/model/allegro_breadcrumb.dart';
+import 'package:scrapebadger/src/model/allegro_category_node.dart';
 import 'package:scrapebadger/src/model/allegro_detail.dart';
 import 'package:scrapebadger/src/model/allegro_feature.dart';
+import 'package:scrapebadger/src/model/allegro_gallery_image.dart';
 import 'package:scrapebadger/src/model/allegro_item.dart';
 import 'package:scrapebadger/src/model/allegro_opinion.dart';
 import 'package:scrapebadger/src/model/allegro_opinions.dart';
@@ -265,8 +267,10 @@ part 'serializers.g.dart';
   Age,
   AgentTrialInfo,
   AllegroBreadcrumb,
+  AllegroCategoryNode,
   AllegroDetail,
   AllegroFeature,
+  AllegroGalleryImage,
   AllegroItem,
   AllegroOpinion,
   AllegroOpinions,

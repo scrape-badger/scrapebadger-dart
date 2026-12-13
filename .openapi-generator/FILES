@@ -14,8 +14,10 @@ doc/AirbnbApi.md
 doc/AliExpressApi.md
 doc/AllegroApi.md
 doc/AllegroBreadcrumb.md
+doc/AllegroCategoryNode.md
 doc/AllegroDetail.md
 doc/AllegroFeature.md
+doc/AllegroGalleryImage.md
 doc/AllegroItem.md
 doc/AllegroOpinion.md
 doc/AllegroOpinions.md
@@ -374,8 +376,10 @@ lib/src/model/age.dart
 lib/src/model/agent_trial_info.dart
 lib/src/model/ai_summary.dart
 lib/src/model/allegro_breadcrumb.dart
+lib/src/model/allegro_category_node.dart
 lib/src/model/allegro_detail.dart
 lib/src/model/allegro_feature.dart
+lib/src/model/allegro_gallery_image.dart
 lib/src/model/allegro_item.dart
 lib/src/model/allegro_opinion.dart
 lib/src/model/allegro_opinions.dart
@@ -621,8 +625,10 @@ test/airbnb_api_test.dart
 test/ali_express_api_test.dart
 test/allegro_api_test.dart
 test/allegro_breadcrumb_test.dart
+test/allegro_category_node_test.dart
 test/allegro_detail_test.dart
 test/allegro_feature_test.dart
+test/allegro_gallery_image_test.dart
 test/allegro_item_test.dart
 test/allegro_opinion_test.dart
 test/allegro_opinions_test.dart

@@ -67,6 +67,46 @@ void main() {
       // TODO
     });
 
+    // String productName (default value: '')
+    test('to test the property `productName`', () async {
+      // TODO
+    });
+
+    // String sellerLogo (default value: '')
+    test('to test the property `sellerLogo`', () async {
+      // TODO
+    });
+
+    // bool pharmacy
+    test('to test the property `pharmacy`', () async {
+      // TODO
+    });
+
+    // bool auction
+    test('to test the property `auction`', () async {
+      // TODO
+    });
+
+    // String categoryId (default value: '')
+    test('to test the property `categoryId`', () async {
+      // TODO
+    });
+
+    // String categoryName (default value: '')
+    test('to test the property `categoryName`', () async {
+      // TODO
+    });
+
+    // String shippingCountry (default value: '')
+    test('to test the property `shippingCountry`', () async {
+      // TODO
+    });
+
+    // BuiltList<AllegroGalleryImage> gallery
+    test('to test the property `gallery`', () async {
+      // TODO
+    });
+
     // BuiltList<AllegroShippingOption> shippingOptions
     test('to test the property `shippingOptions`', () async {
       // TODO

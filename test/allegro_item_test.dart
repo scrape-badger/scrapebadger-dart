@@ -67,6 +67,41 @@ void main() {
       // TODO
     });
 
+    // String largeImage (default value: '')
+    test('to test the property `largeImage`', () async {
+      // TODO
+    });
+
+    // String bundleLabel (default value: '')
+    test('to test the property `bundleLabel`', () async {
+      // TODO
+    });
+
+    // String variantsLabel (default value: '')
+    test('to test the property `variantsLabel`', () async {
+      // TODO
+    });
+
+    // BuiltList<String> dispatchLabels
+    test('to test the property `dispatchLabels`', () async {
+      // TODO
+    });
+
+    // BuiltList<String> smartLabels
+    test('to test the property `smartLabels`', () async {
+      // TODO
+    });
+
+    // String energyLabelIcon (default value: '')
+    test('to test the property `energyLabelIcon`', () async {
+      // TODO
+    });
+
+    // bool promotionEmphasized
+    test('to test the property `promotionEmphasized`', () async {
+      // TODO
+    });
+
     // String productName
     test('to test the property `productName`', () async {
       // TODO

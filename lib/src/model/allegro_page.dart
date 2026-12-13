@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
+import 'package:scrapebadger/src/model/allegro_category_node.dart';
 import 'package:scrapebadger/src/model/allegro_item.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -13,6 +14,7 @@ part 'allegro_page.g.dart';
 /// AllegroPage
 ///
 /// Properties:
+/// * [suggestedCategoryPath] - Localized suggested category hierarchy, from root to leaf.
 /// * [searchPhrase] 
 /// * [order] 
 /// * [availableCount] 
@@ -28,6 +30,10 @@ part 'allegro_page.g.dart';
 /// * [items] 
 @BuiltValue()
 abstract class AllegroPage implements Built<AllegroPage, AllegroPageBuilder> {
+  /// Localized suggested category hierarchy, from root to leaf.
+  @BuiltValueField(wireName: r'suggested_category_path')
+  BuiltList<AllegroCategoryNode>? get suggestedCategoryPath;
+
   @BuiltValueField(wireName: r'search_phrase')
   String get searchPhrase;
 
@@ -90,6 +96,13 @@ class _$AllegroPageSerializer implements PrimitiveSerializer<AllegroPage> {
     AllegroPage object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.suggestedCategoryPath != null) {
+      yield r'suggested_category_path';
+      yield serializers.serialize(
+        object.suggestedCategoryPath,
+        specifiedType: const FullType(BuiltList, [FullType(AllegroCategoryNode)]),
+      );
+    }
     yield r'search_phrase';
     yield serializers.serialize(
       object.searchPhrase,
@@ -178,6 +191,13 @@ class _$AllegroPageSerializer implements PrimitiveSerializer<AllegroPage> {
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'suggested_category_path':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(BuiltList, [FullType(AllegroCategoryNode)]),
+          ) as BuiltList<AllegroCategoryNode>;
+          result.suggestedCategoryPath.replace(valueDes);
+          break;
         case r'search_phrase':
           final valueDes = serializers.deserialize(
             value,

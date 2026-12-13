@@ -8,6 +8,9 @@ import 'package:scrapebadger/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**completionText** | **String** |  | [optional] [default to '']
+**imageSize** | **String** |  | [optional] [default to '']
+**imageAspect** | **num** |  | [optional] 
 **groupType** | **String** |  | 
 **displayType** | **String** |  | 
 **query** | **String** |  | 

@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **body** | **String** |  | 
 **publishedAt** | **String** |  | 
 **publishedUtc** | **num** |  | 
+**helpfulPercent** | **num** |  | [optional] 
+**unhelpfulPercent** | **num** |  | [optional] 
 **flags** | **BuiltList&lt;String&gt;** |  | 
 **translatedBody** | **String** |  | 
 **translatedPros** | **String** |  | 

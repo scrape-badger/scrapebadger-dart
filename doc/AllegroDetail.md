@@ -20,6 +20,14 @@ Name | Type | Description | Notes
 **rating** | **num** |  | 
 **ratingCount** | **int** |  | 
 **parameters** | [**BuiltMap&lt;String, BuiltList&lt;String&gt;&gt;**](BuiltList.md) |  | 
+**productName** | **String** |  | [optional] [default to '']
+**sellerLogo** | **String** |  | [optional] [default to '']
+**pharmacy** | **bool** |  | [optional] 
+**auction** | **bool** |  | [optional] 
+**categoryId** | **String** |  | [optional] [default to '']
+**categoryName** | **String** |  | [optional] [default to '']
+**shippingCountry** | **String** |  | [optional] [default to '']
+**gallery** | [**BuiltList&lt;AllegroGalleryImage&gt;**](AllegroGalleryImage.md) |  | [optional] 
 **shippingOptions** | [**BuiltList&lt;AllegroShippingOption&gt;**](AllegroShippingOption.md) |  | 
 **returnPolicyUrl** | **String** |  | 
 **returnPolicyCategory** | **String** |  | 

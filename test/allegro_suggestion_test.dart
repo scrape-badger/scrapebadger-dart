@@ -7,6 +7,21 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(AllegroSuggestion, () {
+    // String completionText (default value: '')
+    test('to test the property `completionText`', () async {
+      // TODO
+    });
+
+    // String imageSize (default value: '')
+    test('to test the property `imageSize`', () async {
+      // TODO
+    });
+
+    // num imageAspect
+    test('to test the property `imageAspect`', () async {
+      // TODO
+    });
+
     // String groupType
     test('to test the property `groupType`', () async {
       // TODO

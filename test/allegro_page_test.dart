@@ -7,6 +7,12 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(AllegroPage, () {
+    // Localized suggested category hierarchy, from root to leaf.
+    // BuiltList<AllegroCategoryNode> suggestedCategoryPath
+    test('to test the property `suggestedCategoryPath`', () async {
+      // TODO
+    });
+
     // String searchPhrase
     test('to test the property `searchPhrase`', () async {
       // TODO

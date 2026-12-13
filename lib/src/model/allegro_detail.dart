@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:scrapebadger/src/model/allegro_gallery_image.dart';
 import 'package:scrapebadger/src/model/allegro_shipping_option.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:scrapebadger/src/model/allegro_rating_bucket.dart';
@@ -29,6 +30,14 @@ part 'allegro_detail.g.dart';
 /// * [rating] 
 /// * [ratingCount] 
 /// * [parameters] 
+/// * [productName] 
+/// * [sellerLogo] 
+/// * [pharmacy] 
+/// * [auction] 
+/// * [categoryId] 
+/// * [categoryName] 
+/// * [shippingCountry] 
+/// * [gallery] 
 /// * [shippingOptions] 
 /// * [returnPolicyUrl] 
 /// * [returnPolicyCategory] 
@@ -97,6 +106,30 @@ abstract class AllegroDetail implements Built<AllegroDetail, AllegroDetailBuilde
 
   @BuiltValueField(wireName: r'parameters')
   BuiltMap<String, BuiltList<String>> get parameters;
+
+  @BuiltValueField(wireName: r'product_name')
+  String? get productName;
+
+  @BuiltValueField(wireName: r'seller_logo')
+  String? get sellerLogo;
+
+  @BuiltValueField(wireName: r'pharmacy')
+  bool? get pharmacy;
+
+  @BuiltValueField(wireName: r'auction')
+  bool? get auction;
+
+  @BuiltValueField(wireName: r'category_id')
+  String? get categoryId;
+
+  @BuiltValueField(wireName: r'category_name')
+  String? get categoryName;
+
+  @BuiltValueField(wireName: r'shipping_country')
+  String? get shippingCountry;
+
+  @BuiltValueField(wireName: r'gallery')
+  BuiltList<AllegroGalleryImage>? get gallery;
 
   @BuiltValueField(wireName: r'shipping_options')
   BuiltList<AllegroShippingOption> get shippingOptions;
@@ -196,7 +229,12 @@ abstract class AllegroDetail implements Built<AllegroDetail, AllegroDetailBuilde
   factory AllegroDetail([void updates(AllegroDetailBuilder b)]) = _$AllegroDetail;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(AllegroDetailBuilder b) => b;
+  static void _defaults(AllegroDetailBuilder b) => b
+      ..productName = ''
+      ..sellerLogo = ''
+      ..categoryId = ''
+      ..categoryName = ''
+      ..shippingCountry = '';
 
   @BuiltValueSerializer(custom: true)
   static Serializer<AllegroDetail> get serializer => _$AllegroDetailSerializer();
@@ -274,6 +312,62 @@ class _$AllegroDetailSerializer implements PrimitiveSerializer<AllegroDetail> {
       object.parameters,
       specifiedType: const FullType(BuiltMap, [FullType(String), FullType(BuiltList, [FullType(String)])]),
     );
+    if (object.productName != null) {
+      yield r'product_name';
+      yield serializers.serialize(
+        object.productName,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.sellerLogo != null) {
+      yield r'seller_logo';
+      yield serializers.serialize(
+        object.sellerLogo,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.pharmacy != null) {
+      yield r'pharmacy';
+      yield serializers.serialize(
+        object.pharmacy,
+        specifiedType: const FullType.nullable(bool),
+      );
+    }
+    if (object.auction != null) {
+      yield r'auction';
+      yield serializers.serialize(
+        object.auction,
+        specifiedType: const FullType.nullable(bool),
+      );
+    }
+    if (object.categoryId != null) {
+      yield r'category_id';
+      yield serializers.serialize(
+        object.categoryId,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.categoryName != null) {
+      yield r'category_name';
+      yield serializers.serialize(
+        object.categoryName,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.shippingCountry != null) {
+      yield r'shipping_country';
+      yield serializers.serialize(
+        object.shippingCountry,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.gallery != null) {
+      yield r'gallery';
+      yield serializers.serialize(
+        object.gallery,
+        specifiedType: const FullType(BuiltList, [FullType(AllegroGalleryImage)]),
+      );
+    }
     yield r'shipping_options';
     yield serializers.serialize(
       object.shippingOptions,
@@ -538,6 +632,64 @@ class _$AllegroDetailSerializer implements PrimitiveSerializer<AllegroDetail> {
             specifiedType: const FullType(BuiltMap, [FullType(String), FullType(BuiltList, [FullType(String)])]),
           ) as BuiltMap<String, BuiltList<String>>;
           result.parameters.replace(valueDes);
+          break;
+        case r'product_name':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.productName = valueDes;
+          break;
+        case r'seller_logo':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.sellerLogo = valueDes;
+          break;
+        case r'pharmacy':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.pharmacy = valueDes;
+          break;
+        case r'auction':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.auction = valueDes;
+          break;
+        case r'category_id':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.categoryId = valueDes;
+          break;
+        case r'category_name':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.categoryName = valueDes;
+          break;
+        case r'shipping_country':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.shippingCountry = valueDes;
+          break;
+        case r'gallery':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(BuiltList, [FullType(AllegroGalleryImage)]),
+          ) as BuiltList<AllegroGalleryImage>;
+          result.gallery.replace(valueDes);
           break;
         case r'shipping_options':
           final valueDes = serializers.deserialize(
