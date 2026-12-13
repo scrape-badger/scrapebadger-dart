@@ -37,6 +37,7 @@ import 'package:scrapebadger/src/model/allegro_ratings.dart';
 import 'package:scrapebadger/src/model/allegro_representative_offer.dart';
 import 'package:scrapebadger/src/model/allegro_review.dart';
 import 'package:scrapebadger/src/model/allegro_reviews.dart';
+import 'package:scrapebadger/src/model/allegro_seller_reply.dart';
 import 'package:scrapebadger/src/model/allegro_seller_summary.dart';
 import 'package:scrapebadger/src/model/allegro_shipping_option.dart';
 import 'package:scrapebadger/src/model/allegro_shop.dart';
@@ -285,6 +286,7 @@ part 'serializers.g.dart';
   AllegroRepresentativeOffer,
   AllegroReview,
   AllegroReviews,
+  AllegroSellerReply,
   AllegroSellerSummary,
   AllegroShippingOption,
   AllegroShop,

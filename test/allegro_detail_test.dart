@@ -67,6 +67,151 @@ void main() {
       // TODO
     });
 
+    // String offerStatus (default value: '')
+    test('to test the property `offerStatus`', () async {
+      // TODO
+    });
+
+    // String originalTitle (default value: '')
+    test('to test the property `originalTitle`', () async {
+      // TODO
+    });
+
+    // bool buyNow
+    test('to test the property `buyNow`', () async {
+      // TODO
+    });
+
+    // int buyerCount
+    test('to test the property `buyerCount`', () async {
+      // TODO
+    });
+
+    // int offerCount
+    test('to test the property `offerCount`', () async {
+      // TODO
+    });
+
+    // String productOffersUrl (default value: '')
+    test('to test the property `productOffersUrl`', () async {
+      // TODO
+    });
+
+    // String dispatchCountry (default value: '')
+    test('to test the property `dispatchCountry`', () async {
+      // TODO
+    });
+
+    // String dispatchCountryName (default value: '')
+    test('to test the property `dispatchCountryName`', () async {
+      // TODO
+    });
+
+    // bool foreignDispatch
+    test('to test the property `foreignDispatch`', () async {
+      // TODO
+    });
+
+    // String handlingTimeLabel (default value: '')
+    test('to test the property `handlingTimeLabel`', () async {
+      // TODO
+    });
+
+    // String cheapestDeliveryPrice
+    test('to test the property `cheapestDeliveryPrice`', () async {
+      // TODO
+    });
+
+    // String priceWithDeliveryLabel (default value: '')
+    test('to test the property `priceWithDeliveryLabel`', () async {
+      // TODO
+    });
+
+    // String warrantyPeriodLabel (default value: '')
+    test('to test the property `warrantyPeriodLabel`', () async {
+      // TODO
+    });
+
+    // String warrantyTypeLabel (default value: '')
+    test('to test the property `warrantyTypeLabel`', () async {
+      // TODO
+    });
+
+    // String impliedWarrantyPeriodLabel (default value: '')
+    test('to test the property `impliedWarrantyPeriodLabel`', () async {
+      // TODO
+    });
+
+    // String businessImpliedWarrantyPeriodLabel (default value: '')
+    test('to test the property `businessImpliedWarrantyPeriodLabel`', () async {
+      // TODO
+    });
+
+    // String withdrawalPeriodLabel (default value: '')
+    test('to test the property `withdrawalPeriodLabel`', () async {
+      // TODO
+    });
+
+    // String returnCostLabel (default value: '')
+    test('to test the property `returnCostLabel`', () async {
+      // TODO
+    });
+
+    // bool sellerCompanyVerified
+    test('to test the property `sellerCompanyVerified`', () async {
+      // TODO
+    });
+
+    // int sellerPositiveCountLastYear
+    test('to test the property `sellerPositiveCountLastYear`', () async {
+      // TODO
+    });
+
+    // int sellerNegativeCountLastYear
+    test('to test the property `sellerNegativeCountLastYear`', () async {
+      // TODO
+    });
+
+    // num sellerPositivePercentLastYear
+    test('to test the property `sellerPositivePercentLastYear`', () async {
+      // TODO
+    });
+
+    // num sellerNegativePercentLastYear
+    test('to test the property `sellerNegativePercentLastYear`', () async {
+      // TODO
+    });
+
+    // String startedAt
+    test('to test the property `startedAt`', () async {
+      // TODO
+    });
+
+    // num startedUtc
+    test('to test the property `startedUtc`', () async {
+      // TODO
+    });
+
+    // String endingAt
+    test('to test the property `endingAt`', () async {
+      // TODO
+    });
+
+    // num endingUtc
+    test('to test the property `endingUtc`', () async {
+      // TODO
+    });
+
+    // String endedAt
+    test('to test the property `endedAt`', () async {
+      // TODO
+    });
+
+    // num endedUtc
+    test('to test the property `endedUtc`', () async {
+      // TODO
+    });
+
     // String productName (default value: '')
     test('to test the property `productName`', () async {
       // TODO

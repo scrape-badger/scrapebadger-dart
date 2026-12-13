@@ -30,6 +30,35 @@ part 'allegro_detail.g.dart';
 /// * [rating] 
 /// * [ratingCount] 
 /// * [parameters] 
+/// * [offerStatus] 
+/// * [originalTitle] 
+/// * [buyNow] 
+/// * [buyerCount] 
+/// * [offerCount] 
+/// * [productOffersUrl] 
+/// * [dispatchCountry] 
+/// * [dispatchCountryName] 
+/// * [foreignDispatch] 
+/// * [handlingTimeLabel] 
+/// * [cheapestDeliveryPrice] 
+/// * [priceWithDeliveryLabel] 
+/// * [warrantyPeriodLabel] 
+/// * [warrantyTypeLabel] 
+/// * [impliedWarrantyPeriodLabel] 
+/// * [businessImpliedWarrantyPeriodLabel] 
+/// * [withdrawalPeriodLabel] 
+/// * [returnCostLabel] 
+/// * [sellerCompanyVerified] 
+/// * [sellerPositiveCountLastYear] 
+/// * [sellerNegativeCountLastYear] 
+/// * [sellerPositivePercentLastYear] 
+/// * [sellerNegativePercentLastYear] 
+/// * [startedAt] 
+/// * [startedUtc] 
+/// * [endingAt] 
+/// * [endingUtc] 
+/// * [endedAt] 
+/// * [endedUtc] 
 /// * [productName] 
 /// * [sellerLogo] 
 /// * [pharmacy] 
@@ -106,6 +135,93 @@ abstract class AllegroDetail implements Built<AllegroDetail, AllegroDetailBuilde
 
   @BuiltValueField(wireName: r'parameters')
   BuiltMap<String, BuiltList<String>> get parameters;
+
+  @BuiltValueField(wireName: r'offer_status')
+  String? get offerStatus;
+
+  @BuiltValueField(wireName: r'original_title')
+  String? get originalTitle;
+
+  @BuiltValueField(wireName: r'buy_now')
+  bool? get buyNow;
+
+  @BuiltValueField(wireName: r'buyer_count')
+  int? get buyerCount;
+
+  @BuiltValueField(wireName: r'offer_count')
+  int? get offerCount;
+
+  @BuiltValueField(wireName: r'product_offers_url')
+  String? get productOffersUrl;
+
+  @BuiltValueField(wireName: r'dispatch_country')
+  String? get dispatchCountry;
+
+  @BuiltValueField(wireName: r'dispatch_country_name')
+  String? get dispatchCountryName;
+
+  @BuiltValueField(wireName: r'foreign_dispatch')
+  bool? get foreignDispatch;
+
+  @BuiltValueField(wireName: r'handling_time_label')
+  String? get handlingTimeLabel;
+
+  @BuiltValueField(wireName: r'cheapest_delivery_price')
+  String? get cheapestDeliveryPrice;
+
+  @BuiltValueField(wireName: r'price_with_delivery_label')
+  String? get priceWithDeliveryLabel;
+
+  @BuiltValueField(wireName: r'warranty_period_label')
+  String? get warrantyPeriodLabel;
+
+  @BuiltValueField(wireName: r'warranty_type_label')
+  String? get warrantyTypeLabel;
+
+  @BuiltValueField(wireName: r'implied_warranty_period_label')
+  String? get impliedWarrantyPeriodLabel;
+
+  @BuiltValueField(wireName: r'business_implied_warranty_period_label')
+  String? get businessImpliedWarrantyPeriodLabel;
+
+  @BuiltValueField(wireName: r'withdrawal_period_label')
+  String? get withdrawalPeriodLabel;
+
+  @BuiltValueField(wireName: r'return_cost_label')
+  String? get returnCostLabel;
+
+  @BuiltValueField(wireName: r'seller_company_verified')
+  bool? get sellerCompanyVerified;
+
+  @BuiltValueField(wireName: r'seller_positive_count_last_year')
+  int? get sellerPositiveCountLastYear;
+
+  @BuiltValueField(wireName: r'seller_negative_count_last_year')
+  int? get sellerNegativeCountLastYear;
+
+  @BuiltValueField(wireName: r'seller_positive_percent_last_year')
+  num? get sellerPositivePercentLastYear;
+
+  @BuiltValueField(wireName: r'seller_negative_percent_last_year')
+  num? get sellerNegativePercentLastYear;
+
+  @BuiltValueField(wireName: r'started_at')
+  String? get startedAt;
+
+  @BuiltValueField(wireName: r'started_utc')
+  num? get startedUtc;
+
+  @BuiltValueField(wireName: r'ending_at')
+  String? get endingAt;
+
+  @BuiltValueField(wireName: r'ending_utc')
+  num? get endingUtc;
+
+  @BuiltValueField(wireName: r'ended_at')
+  String? get endedAt;
+
+  @BuiltValueField(wireName: r'ended_utc')
+  num? get endedUtc;
 
   @BuiltValueField(wireName: r'product_name')
   String? get productName;
@@ -230,6 +346,19 @@ abstract class AllegroDetail implements Built<AllegroDetail, AllegroDetailBuilde
 
   @BuiltValueHook(initializeBuilder: true)
   static void _defaults(AllegroDetailBuilder b) => b
+      ..offerStatus = ''
+      ..originalTitle = ''
+      ..productOffersUrl = ''
+      ..dispatchCountry = ''
+      ..dispatchCountryName = ''
+      ..handlingTimeLabel = ''
+      ..priceWithDeliveryLabel = ''
+      ..warrantyPeriodLabel = ''
+      ..warrantyTypeLabel = ''
+      ..impliedWarrantyPeriodLabel = ''
+      ..businessImpliedWarrantyPeriodLabel = ''
+      ..withdrawalPeriodLabel = ''
+      ..returnCostLabel = ''
       ..productName = ''
       ..sellerLogo = ''
       ..categoryId = ''
@@ -312,6 +441,209 @@ class _$AllegroDetailSerializer implements PrimitiveSerializer<AllegroDetail> {
       object.parameters,
       specifiedType: const FullType(BuiltMap, [FullType(String), FullType(BuiltList, [FullType(String)])]),
     );
+    if (object.offerStatus != null) {
+      yield r'offer_status';
+      yield serializers.serialize(
+        object.offerStatus,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.originalTitle != null) {
+      yield r'original_title';
+      yield serializers.serialize(
+        object.originalTitle,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.buyNow != null) {
+      yield r'buy_now';
+      yield serializers.serialize(
+        object.buyNow,
+        specifiedType: const FullType.nullable(bool),
+      );
+    }
+    if (object.buyerCount != null) {
+      yield r'buyer_count';
+      yield serializers.serialize(
+        object.buyerCount,
+        specifiedType: const FullType.nullable(int),
+      );
+    }
+    if (object.offerCount != null) {
+      yield r'offer_count';
+      yield serializers.serialize(
+        object.offerCount,
+        specifiedType: const FullType.nullable(int),
+      );
+    }
+    if (object.productOffersUrl != null) {
+      yield r'product_offers_url';
+      yield serializers.serialize(
+        object.productOffersUrl,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.dispatchCountry != null) {
+      yield r'dispatch_country';
+      yield serializers.serialize(
+        object.dispatchCountry,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.dispatchCountryName != null) {
+      yield r'dispatch_country_name';
+      yield serializers.serialize(
+        object.dispatchCountryName,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.foreignDispatch != null) {
+      yield r'foreign_dispatch';
+      yield serializers.serialize(
+        object.foreignDispatch,
+        specifiedType: const FullType.nullable(bool),
+      );
+    }
+    if (object.handlingTimeLabel != null) {
+      yield r'handling_time_label';
+      yield serializers.serialize(
+        object.handlingTimeLabel,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.cheapestDeliveryPrice != null) {
+      yield r'cheapest_delivery_price';
+      yield serializers.serialize(
+        object.cheapestDeliveryPrice,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
+    if (object.priceWithDeliveryLabel != null) {
+      yield r'price_with_delivery_label';
+      yield serializers.serialize(
+        object.priceWithDeliveryLabel,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.warrantyPeriodLabel != null) {
+      yield r'warranty_period_label';
+      yield serializers.serialize(
+        object.warrantyPeriodLabel,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.warrantyTypeLabel != null) {
+      yield r'warranty_type_label';
+      yield serializers.serialize(
+        object.warrantyTypeLabel,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.impliedWarrantyPeriodLabel != null) {
+      yield r'implied_warranty_period_label';
+      yield serializers.serialize(
+        object.impliedWarrantyPeriodLabel,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.businessImpliedWarrantyPeriodLabel != null) {
+      yield r'business_implied_warranty_period_label';
+      yield serializers.serialize(
+        object.businessImpliedWarrantyPeriodLabel,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.withdrawalPeriodLabel != null) {
+      yield r'withdrawal_period_label';
+      yield serializers.serialize(
+        object.withdrawalPeriodLabel,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.returnCostLabel != null) {
+      yield r'return_cost_label';
+      yield serializers.serialize(
+        object.returnCostLabel,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.sellerCompanyVerified != null) {
+      yield r'seller_company_verified';
+      yield serializers.serialize(
+        object.sellerCompanyVerified,
+        specifiedType: const FullType.nullable(bool),
+      );
+    }
+    if (object.sellerPositiveCountLastYear != null) {
+      yield r'seller_positive_count_last_year';
+      yield serializers.serialize(
+        object.sellerPositiveCountLastYear,
+        specifiedType: const FullType.nullable(int),
+      );
+    }
+    if (object.sellerNegativeCountLastYear != null) {
+      yield r'seller_negative_count_last_year';
+      yield serializers.serialize(
+        object.sellerNegativeCountLastYear,
+        specifiedType: const FullType.nullable(int),
+      );
+    }
+    if (object.sellerPositivePercentLastYear != null) {
+      yield r'seller_positive_percent_last_year';
+      yield serializers.serialize(
+        object.sellerPositivePercentLastYear,
+        specifiedType: const FullType.nullable(num),
+      );
+    }
+    if (object.sellerNegativePercentLastYear != null) {
+      yield r'seller_negative_percent_last_year';
+      yield serializers.serialize(
+        object.sellerNegativePercentLastYear,
+        specifiedType: const FullType.nullable(num),
+      );
+    }
+    if (object.startedAt != null) {
+      yield r'started_at';
+      yield serializers.serialize(
+        object.startedAt,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
+    if (object.startedUtc != null) {
+      yield r'started_utc';
+      yield serializers.serialize(
+        object.startedUtc,
+        specifiedType: const FullType.nullable(num),
+      );
+    }
+    if (object.endingAt != null) {
+      yield r'ending_at';
+      yield serializers.serialize(
+        object.endingAt,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
+    if (object.endingUtc != null) {
+      yield r'ending_utc';
+      yield serializers.serialize(
+        object.endingUtc,
+        specifiedType: const FullType.nullable(num),
+      );
+    }
+    if (object.endedAt != null) {
+      yield r'ended_at';
+      yield serializers.serialize(
+        object.endedAt,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
+    if (object.endedUtc != null) {
+      yield r'ended_utc';
+      yield serializers.serialize(
+        object.endedUtc,
+        specifiedType: const FullType.nullable(num),
+      );
+    }
     if (object.productName != null) {
       yield r'product_name';
       yield serializers.serialize(
@@ -632,6 +964,225 @@ class _$AllegroDetailSerializer implements PrimitiveSerializer<AllegroDetail> {
             specifiedType: const FullType(BuiltMap, [FullType(String), FullType(BuiltList, [FullType(String)])]),
           ) as BuiltMap<String, BuiltList<String>>;
           result.parameters.replace(valueDes);
+          break;
+        case r'offer_status':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.offerStatus = valueDes;
+          break;
+        case r'original_title':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.originalTitle = valueDes;
+          break;
+        case r'buy_now':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.buyNow = valueDes;
+          break;
+        case r'buyer_count':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.buyerCount = valueDes;
+          break;
+        case r'offer_count':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.offerCount = valueDes;
+          break;
+        case r'product_offers_url':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.productOffersUrl = valueDes;
+          break;
+        case r'dispatch_country':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.dispatchCountry = valueDes;
+          break;
+        case r'dispatch_country_name':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.dispatchCountryName = valueDes;
+          break;
+        case r'foreign_dispatch':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.foreignDispatch = valueDes;
+          break;
+        case r'handling_time_label':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.handlingTimeLabel = valueDes;
+          break;
+        case r'cheapest_delivery_price':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.cheapestDeliveryPrice = valueDes;
+          break;
+        case r'price_with_delivery_label':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.priceWithDeliveryLabel = valueDes;
+          break;
+        case r'warranty_period_label':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.warrantyPeriodLabel = valueDes;
+          break;
+        case r'warranty_type_label':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.warrantyTypeLabel = valueDes;
+          break;
+        case r'implied_warranty_period_label':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.impliedWarrantyPeriodLabel = valueDes;
+          break;
+        case r'business_implied_warranty_period_label':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.businessImpliedWarrantyPeriodLabel = valueDes;
+          break;
+        case r'withdrawal_period_label':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.withdrawalPeriodLabel = valueDes;
+          break;
+        case r'return_cost_label':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.returnCostLabel = valueDes;
+          break;
+        case r'seller_company_verified':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.sellerCompanyVerified = valueDes;
+          break;
+        case r'seller_positive_count_last_year':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.sellerPositiveCountLastYear = valueDes;
+          break;
+        case r'seller_negative_count_last_year':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.sellerNegativeCountLastYear = valueDes;
+          break;
+        case r'seller_positive_percent_last_year':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
+          result.sellerPositivePercentLastYear = valueDes;
+          break;
+        case r'seller_negative_percent_last_year':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
+          result.sellerNegativePercentLastYear = valueDes;
+          break;
+        case r'started_at':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.startedAt = valueDes;
+          break;
+        case r'started_utc':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
+          result.startedUtc = valueDes;
+          break;
+        case r'ending_at':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.endingAt = valueDes;
+          break;
+        case r'ending_utc':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
+          result.endingUtc = valueDes;
+          break;
+        case r'ended_at':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.endedAt = valueDes;
+          break;
+        case r'ended_utc':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
+          result.endedUtc = valueDes;
           break;
         case r'product_name':
           final valueDes = serializers.deserialize(

@@ -834,6 +834,7 @@ Class | Method | HTTP request | Description
  - [AllegroRepresentativeOffer](doc/AllegroRepresentativeOffer.md)
  - [AllegroReview](doc/AllegroReview.md)
  - [AllegroReviews](doc/AllegroReviews.md)
+ - [AllegroSellerReply](doc/AllegroSellerReply.md)
  - [AllegroSellerSummary](doc/AllegroSellerSummary.md)
  - [AllegroShippingOption](doc/AllegroShippingOption.md)
  - [AllegroShop](doc/AllegroShop.md)

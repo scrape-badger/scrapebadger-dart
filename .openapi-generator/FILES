@@ -30,6 +30,7 @@ doc/AllegroRatings.md
 doc/AllegroRepresentativeOffer.md
 doc/AllegroReview.md
 doc/AllegroReviews.md
+doc/AllegroSellerReply.md
 doc/AllegroSellerSummary.md
 doc/AllegroShippingOption.md
 doc/AllegroShop.md
@@ -394,6 +395,7 @@ lib/src/model/allegro_ratings.dart
 lib/src/model/allegro_representative_offer.dart
 lib/src/model/allegro_review.dart
 lib/src/model/allegro_reviews.dart
+lib/src/model/allegro_seller_reply.dart
 lib/src/model/allegro_seller_summary.dart
 lib/src/model/allegro_shipping_option.dart
 lib/src/model/allegro_shop.dart
@@ -645,6 +647,7 @@ test/allegro_ratings_test.dart
 test/allegro_representative_offer_test.dart
 test/allegro_review_test.dart
 test/allegro_reviews_test.dart
+test/allegro_seller_reply_test.dart
 test/allegro_seller_summary_test.dart
 test/allegro_shipping_option_test.dart
 test/allegro_shop_tab_test.dart

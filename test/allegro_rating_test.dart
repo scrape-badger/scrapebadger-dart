@@ -7,6 +7,41 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(AllegroRating, () {
+    // String translatedComment (default value: '')
+    test('to test the property `translatedComment`', () async {
+      // TODO
+    });
+
+    // String translationLanguage (default value: '')
+    test('to test the property `translationLanguage`', () async {
+      // TODO
+    });
+
+    // AllegroSellerReply sellerReply
+    test('to test the property `sellerReply`', () async {
+      // TODO
+    });
+
+    // String editedAt
+    test('to test the property `editedAt`', () async {
+      // TODO
+    });
+
+    // num editedUtc
+    test('to test the property `editedUtc`', () async {
+      // TODO
+    });
+
+    // String exclusionCode (default value: '')
+    test('to test the property `exclusionCode`', () async {
+      // TODO
+    });
+
+    // String exclusionDescription (default value: '')
+    test('to test the property `exclusionDescription`', () async {
+      // TODO
+    });
+
     // String id
     test('to test the property `id`', () async {
       // TODO

@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:scrapebadger/src/model/allegro_rated_offer.dart';
 import 'package:built_collection/built_collection.dart';
+import 'package:scrapebadger/src/model/allegro_seller_reply.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -13,6 +14,13 @@ part 'allegro_rating.g.dart';
 /// AllegroRating
 ///
 /// Properties:
+/// * [translatedComment] 
+/// * [translationLanguage] 
+/// * [sellerReply] 
+/// * [editedAt] 
+/// * [editedUtc] 
+/// * [exclusionCode] 
+/// * [exclusionDescription] 
 /// * [id] 
 /// * [recommended] 
 /// * [comment] 
@@ -27,6 +35,27 @@ part 'allegro_rating.g.dart';
 /// * [updatedUtc] 
 @BuiltValue()
 abstract class AllegroRating implements Built<AllegroRating, AllegroRatingBuilder> {
+  @BuiltValueField(wireName: r'translated_comment')
+  String? get translatedComment;
+
+  @BuiltValueField(wireName: r'translation_language')
+  String? get translationLanguage;
+
+  @BuiltValueField(wireName: r'seller_reply')
+  AllegroSellerReply? get sellerReply;
+
+  @BuiltValueField(wireName: r'edited_at')
+  String? get editedAt;
+
+  @BuiltValueField(wireName: r'edited_utc')
+  num? get editedUtc;
+
+  @BuiltValueField(wireName: r'exclusion_code')
+  String? get exclusionCode;
+
+  @BuiltValueField(wireName: r'exclusion_description')
+  String? get exclusionDescription;
+
   @BuiltValueField(wireName: r'id')
   String get id;
 
@@ -68,7 +97,11 @@ abstract class AllegroRating implements Built<AllegroRating, AllegroRatingBuilde
   factory AllegroRating([void updates(AllegroRatingBuilder b)]) = _$AllegroRating;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(AllegroRatingBuilder b) => b;
+  static void _defaults(AllegroRatingBuilder b) => b
+      ..translatedComment = ''
+      ..translationLanguage = ''
+      ..exclusionCode = ''
+      ..exclusionDescription = '';
 
   @BuiltValueSerializer(custom: true)
   static Serializer<AllegroRating> get serializer => _$AllegroRatingSerializer();
@@ -86,6 +119,55 @@ class _$AllegroRatingSerializer implements PrimitiveSerializer<AllegroRating> {
     AllegroRating object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.translatedComment != null) {
+      yield r'translated_comment';
+      yield serializers.serialize(
+        object.translatedComment,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.translationLanguage != null) {
+      yield r'translation_language';
+      yield serializers.serialize(
+        object.translationLanguage,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.sellerReply != null) {
+      yield r'seller_reply';
+      yield serializers.serialize(
+        object.sellerReply,
+        specifiedType: const FullType.nullable(AllegroSellerReply),
+      );
+    }
+    if (object.editedAt != null) {
+      yield r'edited_at';
+      yield serializers.serialize(
+        object.editedAt,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
+    if (object.editedUtc != null) {
+      yield r'edited_utc';
+      yield serializers.serialize(
+        object.editedUtc,
+        specifiedType: const FullType.nullable(num),
+      );
+    }
+    if (object.exclusionCode != null) {
+      yield r'exclusion_code';
+      yield serializers.serialize(
+        object.exclusionCode,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.exclusionDescription != null) {
+      yield r'exclusion_description';
+      yield serializers.serialize(
+        object.exclusionDescription,
+        specifiedType: const FullType(String),
+      );
+    }
     yield r'id';
     yield serializers.serialize(
       object.id,
@@ -169,6 +251,58 @@ class _$AllegroRatingSerializer implements PrimitiveSerializer<AllegroRating> {
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'translated_comment':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.translatedComment = valueDes;
+          break;
+        case r'translation_language':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.translationLanguage = valueDes;
+          break;
+        case r'seller_reply':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(AllegroSellerReply),
+          ) as AllegroSellerReply?;
+          if (valueDes == null) continue;
+          result.sellerReply.replace(valueDes);
+          break;
+        case r'edited_at':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.editedAt = valueDes;
+          break;
+        case r'edited_utc':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
+          result.editedUtc = valueDes;
+          break;
+        case r'exclusion_code':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.exclusionCode = valueDes;
+          break;
+        case r'exclusion_description':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.exclusionDescription = valueDes;
+          break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,

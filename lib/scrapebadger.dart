@@ -92,6 +92,7 @@ export 'package:scrapebadger/src/model/allegro_ratings.dart';
 export 'package:scrapebadger/src/model/allegro_representative_offer.dart';
 export 'package:scrapebadger/src/model/allegro_review.dart';
 export 'package:scrapebadger/src/model/allegro_reviews.dart';
+export 'package:scrapebadger/src/model/allegro_seller_reply.dart';
 export 'package:scrapebadger/src/model/allegro_seller_summary.dart';
 export 'package:scrapebadger/src/model/allegro_shipping_option.dart';
 export 'package:scrapebadger/src/model/allegro_shop.dart';
