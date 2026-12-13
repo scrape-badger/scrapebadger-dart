@@ -160,6 +160,17 @@ Class | Method | HTTP request | Description
 [*AliExpressApi*](doc/AliExpressApi.md) | [**aliexpressGetStoreProducts**](doc/AliExpressApi.md#aliexpressgetstoreproducts) | **GET** /v1/aliexpress/stores/{store_id}/products | Get store products
 [*AliExpressApi*](doc/AliExpressApi.md) | [**aliexpressGetStoreProfile**](doc/AliExpressApi.md#aliexpressgetstoreprofile) | **GET** /v1/aliexpress/stores/{store_id} | Get store profile
 [*AliExpressApi*](doc/AliExpressApi.md) | [**aliexpressSearchProducts**](doc/AliExpressApi.md#aliexpresssearchproducts) | **GET** /v1/aliexpress/search | Search products
+[*AllegroApi*](doc/AllegroApi.md) | [**allegroBrowseCategory**](doc/AllegroApi.md#allegrobrowsecategory) | **GET** /v1/allegro/categories/{category} | Browse category
+[*AllegroApi*](doc/AllegroApi.md) | [**allegroGetOffer**](doc/AllegroApi.md#allegrogetoffer) | **GET** /v1/allegro/offers/{offer_id} | Get offer
+[*AllegroApi*](doc/AllegroApi.md) | [**allegroGetProductOffers**](doc/AllegroApi.md#allegrogetproductoffers) | **GET** /v1/allegro/products/{product}/offers | Get product offers
+[*AllegroApi*](doc/AllegroApi.md) | [**allegroGetProductReviews**](doc/AllegroApi.md#allegrogetproductreviews) | **GET** /v1/allegro/offers/{offer_id}/reviews | Get product reviews
+[*AllegroApi*](doc/AllegroApi.md) | [**allegroGetSellerOffers**](doc/AllegroApi.md#allegrogetselleroffers) | **GET** /v1/allegro/sellers/{login}/offers | Get seller offers
+[*AllegroApi*](doc/AllegroApi.md) | [**allegroGetSellerShop**](doc/AllegroApi.md#allegrogetsellershop) | **GET** /v1/allegro/sellers/{login}/shop | Get seller shop
+[*AllegroApi*](doc/AllegroApi.md) | [**allegroGetSellerSummary**](doc/AllegroApi.md#allegrogetsellersummary) | **GET** /v1/allegro/sellers/{login}/summary | Get seller summary
+[*AllegroApi*](doc/AllegroApi.md) | [**allegroGetSuggestions**](doc/AllegroApi.md#allegrogetsuggestions) | **GET** /v1/allegro/suggestions | Get suggestions
+[*AllegroApi*](doc/AllegroApi.md) | [**allegroListProductReviews**](doc/AllegroApi.md#allegrolistproductreviews) | **GET** /v1/allegro/products/{product_id}/reviews | List product reviews
+[*AllegroApi*](doc/AllegroApi.md) | [**allegroListSellerRatings**](doc/AllegroApi.md#allegrolistsellerratings) | **GET** /v1/allegro/sellers/{seller_id}/ratings | List seller ratings
+[*AllegroApi*](doc/AllegroApi.md) | [**allegroSearchOffers**](doc/AllegroApi.md#allegrosearchoffers) | **GET** /v1/allegro/search | Search offers
 [*AmazonApi*](doc/AmazonApi.md) | [**amazonAmazonScraperHealthCheck**](doc/AmazonApi.md#amazonamazonscraperhealthcheck) | **GET** /v1/amazon/health | Amazon scraper health check
 [*AmazonApi*](doc/AmazonApi.md) | [**amazonAmazonScraperHealthCheckHead**](doc/AmazonApi.md#amazonamazonscraperhealthcheckhead) | **HEAD** /v1/amazon/health | Amazon scraper health check
 [*AmazonApi*](doc/AmazonApi.md) | [**amazonBestsellersByCategory**](doc/AmazonApi.md#amazonbestsellersbycategory) | **GET** /v1/amazon/bestsellers | Bestsellers by category
@@ -805,6 +816,25 @@ Class | Method | HTTP request | Description
  - [Address](doc/Address.md)
  - [Age](doc/Age.md)
  - [AgentTrialInfo](doc/AgentTrialInfo.md)
+ - [AllegroBreadcrumb](doc/AllegroBreadcrumb.md)
+ - [AllegroDetail](doc/AllegroDetail.md)
+ - [AllegroFeature](doc/AllegroFeature.md)
+ - [AllegroItem](doc/AllegroItem.md)
+ - [AllegroOpinion](doc/AllegroOpinion.md)
+ - [AllegroOpinions](doc/AllegroOpinions.md)
+ - [AllegroPage](doc/AllegroPage.md)
+ - [AllegroRatedOffer](doc/AllegroRatedOffer.md)
+ - [AllegroRating](doc/AllegroRating.md)
+ - [AllegroRatingBucket](doc/AllegroRatingBucket.md)
+ - [AllegroRatings](doc/AllegroRatings.md)
+ - [AllegroReview](doc/AllegroReview.md)
+ - [AllegroReviews](doc/AllegroReviews.md)
+ - [AllegroSellerSummary](doc/AllegroSellerSummary.md)
+ - [AllegroShippingOption](doc/AllegroShippingOption.md)
+ - [AllegroShop](doc/AllegroShop.md)
+ - [AllegroShopTab](doc/AllegroShopTab.md)
+ - [AllegroSuggestion](doc/AllegroSuggestion.md)
+ - [AllegroSuggestions](doc/AllegroSuggestions.md)
  - [AppliedFilters](doc/AppliedFilters.md)
  - [Article](doc/Article.md)
  - [AsyncAccepted](doc/AsyncAccepted.md)

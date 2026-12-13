@@ -1,0 +1,202 @@
+//
+// AUTO-GENERATED FILE, DO NOT MODIFY!
+//
+
+// ignore_for_file: unused_element
+import 'package:built_value/built_value.dart';
+import 'package:built_value/serializer.dart';
+
+part 'allegro_suggestion.g.dart';
+
+/// AllegroSuggestion
+///
+/// Properties:
+/// * [groupType] 
+/// * [displayType] 
+/// * [query] 
+/// * [label] 
+/// * [image] 
+/// * [type] 
+/// * [url] 
+@BuiltValue()
+abstract class AllegroSuggestion implements Built<AllegroSuggestion, AllegroSuggestionBuilder> {
+  @BuiltValueField(wireName: r'group_type')
+  String get groupType;
+
+  @BuiltValueField(wireName: r'display_type')
+  String get displayType;
+
+  @BuiltValueField(wireName: r'query')
+  String get query;
+
+  @BuiltValueField(wireName: r'label')
+  String get label;
+
+  @BuiltValueField(wireName: r'image')
+  String get image;
+
+  @BuiltValueField(wireName: r'type')
+  String get type;
+
+  @BuiltValueField(wireName: r'url')
+  String get url;
+
+  AllegroSuggestion._();
+
+  factory AllegroSuggestion([void updates(AllegroSuggestionBuilder b)]) = _$AllegroSuggestion;
+
+  @BuiltValueHook(initializeBuilder: true)
+  static void _defaults(AllegroSuggestionBuilder b) => b;
+
+  @BuiltValueSerializer(custom: true)
+  static Serializer<AllegroSuggestion> get serializer => _$AllegroSuggestionSerializer();
+}
+
+class _$AllegroSuggestionSerializer implements PrimitiveSerializer<AllegroSuggestion> {
+  @override
+  final Iterable<Type> types = const [AllegroSuggestion, _$AllegroSuggestion];
+
+  @override
+  final String wireName = r'AllegroSuggestion';
+
+  Iterable<Object?> _serializeProperties(
+    Serializers serializers,
+    AllegroSuggestion object, {
+    FullType specifiedType = FullType.unspecified,
+  }) sync* {
+    yield r'group_type';
+    yield serializers.serialize(
+      object.groupType,
+      specifiedType: const FullType(String),
+    );
+    yield r'display_type';
+    yield serializers.serialize(
+      object.displayType,
+      specifiedType: const FullType(String),
+    );
+    yield r'query';
+    yield serializers.serialize(
+      object.query,
+      specifiedType: const FullType(String),
+    );
+    yield r'label';
+    yield serializers.serialize(
+      object.label,
+      specifiedType: const FullType(String),
+    );
+    yield r'image';
+    yield serializers.serialize(
+      object.image,
+      specifiedType: const FullType(String),
+    );
+    yield r'type';
+    yield serializers.serialize(
+      object.type,
+      specifiedType: const FullType(String),
+    );
+    yield r'url';
+    yield serializers.serialize(
+      object.url,
+      specifiedType: const FullType(String),
+    );
+  }
+
+  @override
+  Object serialize(
+    Serializers serializers,
+    AllegroSuggestion object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    return _serializeProperties(serializers, object, specifiedType: specifiedType).toList();
+  }
+
+  void _deserializeProperties(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+    required List<Object?> serializedList,
+    required AllegroSuggestionBuilder result,
+    required List<Object?> unhandled,
+  }) {
+    for (var i = 0; i < serializedList.length; i += 2) {
+      final key = serializedList[i] as String;
+      final value = serializedList[i + 1];
+      switch (key) {
+        case r'group_type':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.groupType = valueDes;
+          break;
+        case r'display_type':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.displayType = valueDes;
+          break;
+        case r'query':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.query = valueDes;
+          break;
+        case r'label':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.label = valueDes;
+          break;
+        case r'image':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.image = valueDes;
+          break;
+        case r'type':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.type = valueDes;
+          break;
+        case r'url':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.url = valueDes;
+          break;
+        default:
+          unhandled.add(key);
+          unhandled.add(value);
+          break;
+      }
+    }
+  }
+
+  @override
+  AllegroSuggestion deserialize(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = AllegroSuggestionBuilder();
+    final serializedList = (serialized as Iterable<Object?>).toList();
+    final unhandled = <Object?>[];
+    _deserializeProperties(
+      serializers,
+      serialized,
+      specifiedType: specifiedType,
+      serializedList: serializedList,
+      unhandled: unhandled,
+      result: result,
+    );
+    return result.build();
+  }
+}
+

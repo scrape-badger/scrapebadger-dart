@@ -20,6 +20,25 @@ import 'package:scrapebadger/src/model/account_webhook_deliveries403_response.da
 import 'package:scrapebadger/src/model/address.dart';
 import 'package:scrapebadger/src/model/age.dart';
 import 'package:scrapebadger/src/model/agent_trial_info.dart';
+import 'package:scrapebadger/src/model/allegro_breadcrumb.dart';
+import 'package:scrapebadger/src/model/allegro_detail.dart';
+import 'package:scrapebadger/src/model/allegro_feature.dart';
+import 'package:scrapebadger/src/model/allegro_item.dart';
+import 'package:scrapebadger/src/model/allegro_opinion.dart';
+import 'package:scrapebadger/src/model/allegro_opinions.dart';
+import 'package:scrapebadger/src/model/allegro_page.dart';
+import 'package:scrapebadger/src/model/allegro_rated_offer.dart';
+import 'package:scrapebadger/src/model/allegro_rating.dart';
+import 'package:scrapebadger/src/model/allegro_rating_bucket.dart';
+import 'package:scrapebadger/src/model/allegro_ratings.dart';
+import 'package:scrapebadger/src/model/allegro_review.dart';
+import 'package:scrapebadger/src/model/allegro_reviews.dart';
+import 'package:scrapebadger/src/model/allegro_seller_summary.dart';
+import 'package:scrapebadger/src/model/allegro_shipping_option.dart';
+import 'package:scrapebadger/src/model/allegro_shop.dart';
+import 'package:scrapebadger/src/model/allegro_shop_tab.dart';
+import 'package:scrapebadger/src/model/allegro_suggestion.dart';
+import 'package:scrapebadger/src/model/allegro_suggestions.dart';
 import 'package:scrapebadger/src/model/applied_filters.dart';
 import 'package:scrapebadger/src/model/article.dart';
 import 'package:scrapebadger/src/model/async_accepted.dart';
@@ -245,6 +264,25 @@ part 'serializers.g.dart';
   Address,
   Age,
   AgentTrialInfo,
+  AllegroBreadcrumb,
+  AllegroDetail,
+  AllegroFeature,
+  AllegroItem,
+  AllegroOpinion,
+  AllegroOpinions,
+  AllegroPage,
+  AllegroRatedOffer,
+  AllegroRating,
+  AllegroRatingBucket,
+  AllegroRatings,
+  AllegroReview,
+  AllegroReviews,
+  AllegroSellerSummary,
+  AllegroShippingOption,
+  AllegroShop,
+  AllegroShopTab,
+  AllegroSuggestion,
+  AllegroSuggestions,
   AppliedFilters,
   Article,
   AsyncAccepted,
