@@ -27,6 +27,11 @@ void main() {
       // TODO
     });
 
+    // BuiltList<AllegroFeatureMention> featureMentions
+    test('to test the property `featureMentions`', () async {
+      // TODO
+    });
+
     // num helpfulPercent
     test('to test the property `helpfulPercent`', () async {
       // TODO

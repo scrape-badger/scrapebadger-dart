@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:scrapebadger/src/model/allegro_feature_mention.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -16,6 +17,7 @@ part 'allegro_opinion.g.dart';
 /// * [body] 
 /// * [publishedAt] 
 /// * [publishedUtc] 
+/// * [featureMentions] 
 /// * [helpfulPercent] 
 /// * [unhelpfulPercent] 
 /// * [flags] 
@@ -44,6 +46,9 @@ abstract class AllegroOpinion implements Built<AllegroOpinion, AllegroOpinionBui
 
   @BuiltValueField(wireName: r'published_utc')
   num get publishedUtc;
+
+  @BuiltValueField(wireName: r'feature_mentions')
+  BuiltList<AllegroFeatureMention>? get featureMentions;
 
   @BuiltValueField(wireName: r'helpful_percent')
   num? get helpfulPercent;
@@ -133,6 +138,13 @@ class _$AllegroOpinionSerializer implements PrimitiveSerializer<AllegroOpinion> 
       object.publishedUtc,
       specifiedType: const FullType(num),
     );
+    if (object.featureMentions != null) {
+      yield r'feature_mentions';
+      yield serializers.serialize(
+        object.featureMentions,
+        specifiedType: const FullType(BuiltList, [FullType(AllegroFeatureMention)]),
+      );
+    }
     if (object.helpfulPercent != null) {
       yield r'helpful_percent';
       yield serializers.serialize(
@@ -262,6 +274,13 @@ class _$AllegroOpinionSerializer implements PrimitiveSerializer<AllegroOpinion> 
             specifiedType: const FullType(num),
           ) as num;
           result.publishedUtc = valueDes;
+          break;
+        case r'feature_mentions':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(BuiltList, [FullType(AllegroFeatureMention)]),
+          ) as BuiltList<AllegroFeatureMention>;
+          result.featureMentions.replace(valueDes);
           break;
         case r'helpful_percent':
           final valueDes = serializers.deserialize(

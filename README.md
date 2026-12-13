@@ -164,6 +164,7 @@ Class | Method | HTTP request | Description
 [*AllegroApi*](doc/AllegroApi.md) | [**allegroGetOffer**](doc/AllegroApi.md#allegrogetoffer) | **GET** /v1/allegro/offers/{offer_id} | Get offer
 [*AllegroApi*](doc/AllegroApi.md) | [**allegroGetProductOffers**](doc/AllegroApi.md#allegrogetproductoffers) | **GET** /v1/allegro/products/{product}/offers | Get product offers
 [*AllegroApi*](doc/AllegroApi.md) | [**allegroGetProductReviews**](doc/AllegroApi.md#allegrogetproductreviews) | **GET** /v1/allegro/offers/{offer_id}/reviews | Get product reviews
+[*AllegroApi*](doc/AllegroApi.md) | [**allegroGetRepresentativeOffer**](doc/AllegroApi.md#allegrogetrepresentativeoffer) | **GET** /v1/allegro/products/{product_id}/representative-offer | Get representative offer
 [*AllegroApi*](doc/AllegroApi.md) | [**allegroGetSellerOffers**](doc/AllegroApi.md#allegrogetselleroffers) | **GET** /v1/allegro/sellers/{login}/offers | Get seller offers
 [*AllegroApi*](doc/AllegroApi.md) | [**allegroGetSellerShop**](doc/AllegroApi.md#allegrogetsellershop) | **GET** /v1/allegro/sellers/{login}/shop | Get seller shop
 [*AllegroApi*](doc/AllegroApi.md) | [**allegroGetSellerSummary**](doc/AllegroApi.md#allegrogetsellersummary) | **GET** /v1/allegro/sellers/{login}/summary | Get seller summary
@@ -820,6 +821,7 @@ Class | Method | HTTP request | Description
  - [AllegroCategoryNode](doc/AllegroCategoryNode.md)
  - [AllegroDetail](doc/AllegroDetail.md)
  - [AllegroFeature](doc/AllegroFeature.md)
+ - [AllegroFeatureMention](doc/AllegroFeatureMention.md)
  - [AllegroGalleryImage](doc/AllegroGalleryImage.md)
  - [AllegroItem](doc/AllegroItem.md)
  - [AllegroOpinion](doc/AllegroOpinion.md)
@@ -829,6 +831,7 @@ Class | Method | HTTP request | Description
  - [AllegroRating](doc/AllegroRating.md)
  - [AllegroRatingBucket](doc/AllegroRatingBucket.md)
  - [AllegroRatings](doc/AllegroRatings.md)
+ - [AllegroRepresentativeOffer](doc/AllegroRepresentativeOffer.md)
  - [AllegroReview](doc/AllegroReview.md)
  - [AllegroReviews](doc/AllegroReviews.md)
  - [AllegroSellerSummary](doc/AllegroSellerSummary.md)

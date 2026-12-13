@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **body** | **String** |  | 
 **publishedAt** | **String** |  | 
 **publishedUtc** | **num** |  | 
+**featureMentions** | [**BuiltList&lt;AllegroFeatureMention&gt;**](AllegroFeatureMention.md) |  | [optional] 
 **helpfulPercent** | **num** |  | [optional] 
 **unhelpfulPercent** | **num** |  | [optional] 
 **flags** | **BuiltList&lt;String&gt;** |  | 

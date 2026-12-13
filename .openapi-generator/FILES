@@ -17,6 +17,7 @@ doc/AllegroBreadcrumb.md
 doc/AllegroCategoryNode.md
 doc/AllegroDetail.md
 doc/AllegroFeature.md
+doc/AllegroFeatureMention.md
 doc/AllegroGalleryImage.md
 doc/AllegroItem.md
 doc/AllegroOpinion.md
@@ -26,6 +27,7 @@ doc/AllegroRatedOffer.md
 doc/AllegroRating.md
 doc/AllegroRatingBucket.md
 doc/AllegroRatings.md
+doc/AllegroRepresentativeOffer.md
 doc/AllegroReview.md
 doc/AllegroReviews.md
 doc/AllegroSellerSummary.md
@@ -379,6 +381,7 @@ lib/src/model/allegro_breadcrumb.dart
 lib/src/model/allegro_category_node.dart
 lib/src/model/allegro_detail.dart
 lib/src/model/allegro_feature.dart
+lib/src/model/allegro_feature_mention.dart
 lib/src/model/allegro_gallery_image.dart
 lib/src/model/allegro_item.dart
 lib/src/model/allegro_opinion.dart
@@ -388,6 +391,7 @@ lib/src/model/allegro_rated_offer.dart
 lib/src/model/allegro_rating.dart
 lib/src/model/allegro_rating_bucket.dart
 lib/src/model/allegro_ratings.dart
+lib/src/model/allegro_representative_offer.dart
 lib/src/model/allegro_review.dart
 lib/src/model/allegro_reviews.dart
 lib/src/model/allegro_seller_summary.dart
@@ -627,6 +631,7 @@ test/allegro_api_test.dart
 test/allegro_breadcrumb_test.dart
 test/allegro_category_node_test.dart
 test/allegro_detail_test.dart
+test/allegro_feature_mention_test.dart
 test/allegro_feature_test.dart
 test/allegro_gallery_image_test.dart
 test/allegro_item_test.dart
@@ -637,6 +642,7 @@ test/allegro_rated_offer_test.dart
 test/allegro_rating_bucket_test.dart
 test/allegro_rating_test.dart
 test/allegro_ratings_test.dart
+test/allegro_representative_offer_test.dart
 test/allegro_review_test.dart
 test/allegro_reviews_test.dart
 test/allegro_seller_summary_test.dart

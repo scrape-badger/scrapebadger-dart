@@ -24,6 +24,7 @@ import 'package:scrapebadger/src/model/allegro_breadcrumb.dart';
 import 'package:scrapebadger/src/model/allegro_category_node.dart';
 import 'package:scrapebadger/src/model/allegro_detail.dart';
 import 'package:scrapebadger/src/model/allegro_feature.dart';
+import 'package:scrapebadger/src/model/allegro_feature_mention.dart';
 import 'package:scrapebadger/src/model/allegro_gallery_image.dart';
 import 'package:scrapebadger/src/model/allegro_item.dart';
 import 'package:scrapebadger/src/model/allegro_opinion.dart';
@@ -33,6 +34,7 @@ import 'package:scrapebadger/src/model/allegro_rated_offer.dart';
 import 'package:scrapebadger/src/model/allegro_rating.dart';
 import 'package:scrapebadger/src/model/allegro_rating_bucket.dart';
 import 'package:scrapebadger/src/model/allegro_ratings.dart';
+import 'package:scrapebadger/src/model/allegro_representative_offer.dart';
 import 'package:scrapebadger/src/model/allegro_review.dart';
 import 'package:scrapebadger/src/model/allegro_reviews.dart';
 import 'package:scrapebadger/src/model/allegro_seller_summary.dart';
@@ -270,6 +272,7 @@ part 'serializers.g.dart';
   AllegroCategoryNode,
   AllegroDetail,
   AllegroFeature,
+  AllegroFeatureMention,
   AllegroGalleryImage,
   AllegroItem,
   AllegroOpinion,
@@ -279,6 +282,7 @@ part 'serializers.g.dart';
   AllegroRating,
   AllegroRatingBucket,
   AllegroRatings,
+  AllegroRepresentativeOffer,
   AllegroReview,
   AllegroReviews,
   AllegroSellerSummary,

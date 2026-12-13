@@ -43,6 +43,15 @@ void main() {
       // TODO
     });
 
+    // Get representative offer
+    //
+    // Resolve the offer selected by Allegro for this product and market. 5 credits. A missing offer returns 404 at no charge.
+    //
+    //Future<AllegroRepresentativeOffer> allegroGetRepresentativeOffer(String productId, { String market, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test allegroGetRepresentativeOffer', () async {
+      // TODO
+    });
+
     // Get seller offers
     //
     // Browse the inventory of a seller by their Allegro login. 5 credits. Empty lists are free.
@@ -81,9 +90,9 @@ void main() {
 
     // List product reviews
     //
-    // Page through product reviews by UUID with star filters, pros, cons and feature sentiment. 5 credits. Empty lists are free.
+    // Page through product reviews by UUID. Filter by rating or feature and sentiment. Sort by newest or most helpful. 5 credits. Empty lists are free.
     //
-    //Future<AllegroOpinions> allegroListProductReviews(String productId, { String market, int page, int rating, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<AllegroOpinions> allegroListProductReviews(String productId, { String market, int page, int rating, String sort, String featureId, String sentiment, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test allegroListProductReviews', () async {
       // TODO
     });
