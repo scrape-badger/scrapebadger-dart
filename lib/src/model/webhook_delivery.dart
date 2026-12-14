@@ -13,7 +13,7 @@ part 'webhook_delivery.g.dart';
 ///
 /// Properties:
 /// * [requestId] 
-/// * [endpoint] - Path of the call, e.g. `/v1/perplexity/ask` (never its query).
+/// * [endpoint] - Path of the call, e.g. `/v1/chatgpt/ask` (never its query).
 /// * [state] - `pending`: the call is still running. `delivering`: an attempt is under way or the next retry is due at `next_attempt_at`. `delivered`: the endpoint answered 2xx. `failed`: every attempt failed, a final status (not 408/429/5xx) came back, or a gateway restart interrupted the delivery (`last_error` \"interrupted (gateway restart)\").
 /// * [attempts] 
 /// * [lastStatus] 
@@ -26,7 +26,7 @@ abstract class WebhookDelivery implements Built<WebhookDelivery, WebhookDelivery
   @BuiltValueField(wireName: r'request_id')
   String get requestId;
 
-  /// Path of the call, e.g. `/v1/perplexity/ask` (never its query).
+  /// Path of the call, e.g. `/v1/chatgpt/ask` (never its query).
   @BuiltValueField(wireName: r'endpoint')
   String get endpoint;
 

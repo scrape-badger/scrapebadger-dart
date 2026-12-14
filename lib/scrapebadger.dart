@@ -47,7 +47,6 @@ export 'package:scrapebadger/src/api/linked_in_api.dart';
 export 'package:scrapebadger/src/api/loop_net_api.dart';
 export 'package:scrapebadger/src/api/meta_ai_api.dart';
 export 'package:scrapebadger/src/api/naver_api.dart';
-export 'package:scrapebadger/src/api/perplexity_api.dart';
 export 'package:scrapebadger/src/api/quote_api.dart';
 export 'package:scrapebadger/src/api/realtor_api.dart';
 export 'package:scrapebadger/src/api/reddit_api.dart';

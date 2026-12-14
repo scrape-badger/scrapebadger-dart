@@ -9,7 +9,7 @@ import 'package:scrapebadger/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **requestId** | **String** |  | 
-**endpoint** | **String** | Path of the call, e.g. `/v1/perplexity/ask` (never its query). | 
+**endpoint** | **String** | Path of the call, e.g. `/v1/chatgpt/ask` (never its query). | 
 **state** | **String** | `pending`: the call is still running. `delivering`: an attempt is under way or the next retry is due at `next_attempt_at`. `delivered`: the endpoint answered 2xx. `failed`: every attempt failed, a final status (not 408/429/5xx) came back, or a gateway restart interrupted the delivery (`last_error` \"interrupted (gateway restart)\"). | 
 **attempts** | **int** |  | 
 **lastStatus** | **int** |  | [optional] 

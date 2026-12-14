@@ -12,7 +12,7 @@ void main() {
       // TODO
     });
 
-    // Path of the call, e.g. `/v1/perplexity/ask` (never its query).
+    // Path of the call, e.g. `/v1/chatgpt/ask` (never its query).
     // String endpoint
     test('to test the property `endpoint`', () async {
       // TODO

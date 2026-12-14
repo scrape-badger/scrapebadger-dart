@@ -194,7 +194,6 @@ doc/PageAge.md
 doc/PageFetched.md
 doc/PageFetchedAt.md
 doc/PageFetchedUtc.md
-doc/PerplexityApi.md
 doc/PortalApiRoutersV1AsosSearchResponse.md
 doc/PortalApiRoutersV1TrustpilotSearchResponse.md
 doc/PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse.md
@@ -344,7 +343,6 @@ lib/src/api/linked_in_api.dart
 lib/src/api/loop_net_api.dart
 lib/src/api/meta_ai_api.dart
 lib/src/api/naver_api.dart
-lib/src/api/perplexity_api.dart
 lib/src/api/quote_api.dart
 lib/src/api/realtor_api.dart
 lib/src/api/reddit_api.dart
@@ -812,7 +810,6 @@ test/page_age_test.dart
 test/page_fetched_at_test.dart
 test/page_fetched_test.dart
 test/page_fetched_utc_test.dart
-test/perplexity_api_test.dart
 test/portal_api_routers_v1_asos_search_response_test.dart
 test/portal_api_routers_v1_trustpilot_search_response_test.dart
 test/portal_api_routers_v1_twitter_filter_rules_filter_rule_pricing_response_test.dart
