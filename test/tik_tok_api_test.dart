@@ -74,7 +74,7 @@ void main() {
     //
     // Get videos tagged with a TikTok hashtag.
     //
-    //Future<JsonObject> tiktokGetHashtagVideos(String name, { String region, int count, String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> tiktokGetHashtagVideos(String name, { String region, int count, String cursor, String source_, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test tiktokGetHashtagVideos', () async {
       // TODO
     });
@@ -101,7 +101,7 @@ void main() {
     //
     // Get videos using a given TikTok sound.
     //
-    //Future<JsonObject> tiktokGetMusicVideos(String musicId, { String region, int count, String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> tiktokGetMusicVideos(String musicId, { String region, int count, String cursor, String source_, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test tiktokGetMusicVideos', () async {
       // TODO
     });

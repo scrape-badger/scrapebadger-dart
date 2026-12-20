@@ -198,7 +198,6 @@ import 'package:scrapebadger/src/model/review.dart';
 import 'package:scrapebadger/src/model/review1.dart';
 import 'package:scrapebadger/src/model/review_response.dart';
 import 'package:scrapebadger/src/model/reviews_response.dart';
-import 'package:scrapebadger/src/model/rufus_ask_request.dart';
 import 'package:scrapebadger/src/model/screenshot_request.dart';
 import 'package:scrapebadger/src/model/search_business.dart';
 import 'package:scrapebadger/src/model/searchterm.dart';
@@ -447,7 +446,6 @@ part 'serializers.g.dart';
   Review1,
   ReviewResponse,
   ReviewsResponse,
-  RufusAskRequest,
   ScreenshotRequest,
   SearchBusiness,
   Searchterm,

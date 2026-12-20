@@ -518,7 +518,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tiktokGetHashtagVideos**
-> JsonObject tiktokGetHashtagVideos(name, region, count, cursor, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2)
+> JsonObject tiktokGetHashtagVideos(name, region, count, cursor, source_, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2)
 
 Get hashtag videos
 
@@ -537,6 +537,7 @@ final String name = name_example; // String |
 final String region = region_example; // String | 
 final int count = 56; // int | 
 final String cursor = cursor_example; // String | Pagination cursor from a prior page's pagination.cursor
+final String source_ = source__example; // String | Video source. `auto` (default) returns the app feed: cookie-free downloadable media, newest videos only, without the web-only `anchors` (e.g. the CapCut template anchor) or `text_language`. `web` returns the web feed with those `anchors` and `text_language` and a broader ranked page, but withholds media URLs. Set it on the first page.
 final String prefer = respond-async, wait=25; // String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
 final String xCallbackURL = xCallbackURL_example; // String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
 final String idempotencyKey = idempotencyKey_example; // String | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -546,7 +547,7 @@ final String callbackUrl = callbackUrl_example; // String | Query form of `X-Cal
 final String idempotencyKey2 = idempotencyKey_example; // String | Query form of `Idempotency-Key`. Not sent to the scraper.
 
 try {
-    final response = api.tiktokGetHashtagVideos(name, region, count, cursor, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2);
+    final response = api.tiktokGetHashtagVideos(name, region, count, cursor, source_, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2);
     print(response);
 } catch on DioException (e) {
     print('Exception when calling TikTokApi->tiktokGetHashtagVideos: $e\n');
@@ -561,6 +562,7 @@ Name | Type | Description  | Notes
  **region** | **String**|  | [optional] [default to 'US']
  **count** | **int**|  | [optional] [default to 30]
  **cursor** | **String**| Pagination cursor from a prior page's pagination.cursor | [optional] 
+ **source_** | **String**| Video source. `auto` (default) returns the app feed: cookie-free downloadable media, newest videos only, without the web-only `anchors` (e.g. the CapCut template anchor) or `text_language`. `web` returns the web feed with those `anchors` and `text_language` and a broader ranked page, but withholds media URLs. Set it on the first page. | [optional] [default to 'auto']
  **prefer** | **String**| `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. | [optional] 
  **xCallbackURL** | **String**| An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. | [optional] 
  **idempotencyKey** | **String**| 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. | [optional] 
@@ -715,7 +717,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tiktokGetMusicVideos**
-> JsonObject tiktokGetMusicVideos(musicId, region, count, cursor, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2)
+> JsonObject tiktokGetMusicVideos(musicId, region, count, cursor, source_, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2)
 
 Get music videos
 
@@ -734,6 +736,7 @@ final String musicId = musicId_example; // String |
 final String region = region_example; // String | 
 final int count = 56; // int | 
 final String cursor = cursor_example; // String | Pagination cursor from a prior page's pagination.cursor
+final String source_ = source__example; // String | Video source. `auto` (default) returns the app feed: cookie-free downloadable media, newest videos only, without the web-only `anchors` or `text_language`. `web` returns the web feed with those `anchors` and `text_language` and a broader ranked page, but withholds media URLs. Set it on the first page.
 final String prefer = respond-async, wait=25; // String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
 final String xCallbackURL = xCallbackURL_example; // String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
 final String idempotencyKey = idempotencyKey_example; // String | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -743,7 +746,7 @@ final String callbackUrl = callbackUrl_example; // String | Query form of `X-Cal
 final String idempotencyKey2 = idempotencyKey_example; // String | Query form of `Idempotency-Key`. Not sent to the scraper.
 
 try {
-    final response = api.tiktokGetMusicVideos(musicId, region, count, cursor, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2);
+    final response = api.tiktokGetMusicVideos(musicId, region, count, cursor, source_, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2);
     print(response);
 } catch on DioException (e) {
     print('Exception when calling TikTokApi->tiktokGetMusicVideos: $e\n');
@@ -758,6 +761,7 @@ Name | Type | Description  | Notes
  **region** | **String**|  | [optional] [default to 'US']
  **count** | **int**|  | [optional] [default to 30]
  **cursor** | **String**| Pagination cursor from a prior page's pagination.cursor | [optional] 
+ **source_** | **String**| Video source. `auto` (default) returns the app feed: cookie-free downloadable media, newest videos only, without the web-only `anchors` or `text_language`. `web` returns the web feed with those `anchors` and `text_language` and a broader ranked page, but withholds media URLs. Set it on the first page. | [optional] [default to 'auto']
  **prefer** | **String**| `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. | [optional] 
  **xCallbackURL** | **String**| An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. | [optional] 
  **idempotencyKey** | **String**| 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. | [optional] 

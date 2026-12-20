@@ -229,8 +229,6 @@ doc/Review.md
 doc/Review1.md
 doc/ReviewResponse.md
 doc/ReviewsResponse.md
-doc/RufusApi.md
-doc/RufusAskRequest.md
 doc/ScreenshotRequest.md
 doc/SearchBusiness.md
 doc/Searchterm.md
@@ -349,7 +347,6 @@ lib/src/api/reddit_api.dart
 lib/src/api/redfin_api.dart
 lib/src/api/requests_api.dart
 lib/src/api/results_api.dart
-lib/src/api/rufus_api.dart
 lib/src/api/target_api.dart
 lib/src/api/tik_tok_api.dart
 lib/src/api/trustpilot_api.dart
@@ -555,7 +552,6 @@ lib/src/model/review.dart
 lib/src/model/review1.dart
 lib/src/model/review_response.dart
 lib/src/model/reviews_response.dart
-lib/src/model/rufus_ask_request.dart
 lib/src/model/screenshot_request.dart
 lib/src/model/search_business.dart
 lib/src/model/searchterm.dart
@@ -845,8 +841,6 @@ test/review1_test.dart
 test/review_response_test.dart
 test/review_test.dart
 test/reviews_response_test.dart
-test/rufus_api_test.dart
-test/rufus_ask_request_test.dart
 test/screenshot_request_test.dart
 test/search_business_test.dart
 test/searchterm_test.dart
