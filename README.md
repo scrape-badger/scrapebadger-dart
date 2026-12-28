@@ -597,6 +597,7 @@ Class | Method | HTTP request | Description
 [*TikTokApi*](doc/TikTokApi.md) | [**tiktokGetLikedVideos**](doc/TikTokApi.md#tiktokgetlikedvideos) | **GET** /v1/tiktok/users/{username}/liked | Get liked videos
 [*TikTokApi*](doc/TikTokApi.md) | [**tiktokGetMusicSoundDetail**](doc/TikTokApi.md#tiktokgetmusicsounddetail) | **GET** /v1/tiktok/music/{music_id} | Get music/sound detail
 [*TikTokApi*](doc/TikTokApi.md) | [**tiktokGetMusicVideos**](doc/TikTokApi.md#tiktokgetmusicvideos) | **GET** /v1/tiktok/music/{music_id}/videos | Get music videos
+[*TikTokApi*](doc/TikTokApi.md) | [**tiktokGetNewHashtagVideos**](doc/TikTokApi.md#tiktokgetnewhashtagvideos) | **GET** /v1/tiktok/hashtags/{name}/videos/new | Get new hashtag videos
 [*TikTokApi*](doc/TikTokApi.md) | [**tiktokGetOembedMetadata**](doc/TikTokApi.md#tiktokgetoembedmetadata) | **GET** /v1/tiktok/oembed | Get oEmbed metadata
 [*TikTokApi*](doc/TikTokApi.md) | [**tiktokGetRelatedVideos**](doc/TikTokApi.md#tiktokgetrelatedvideos) | **GET** /v1/tiktok/videos/{video_id}/related | Get related videos
 [*TikTokApi*](doc/TikTokApi.md) | [**tiktokGetReposts**](doc/TikTokApi.md#tiktokgetreposts) | **GET** /v1/tiktok/users/{username}/reposts | Get reposts
@@ -604,6 +605,7 @@ Class | Method | HTTP request | Description
 [*TikTokApi*](doc/TikTokApi.md) | [**tiktokGetTranscript**](doc/TikTokApi.md#tiktokgettranscript) | **GET** /v1/tiktok/videos/{video_id}/transcript | Get transcript
 [*TikTokApi*](doc/TikTokApi.md) | [**tiktokGetUserProfile**](doc/TikTokApi.md#tiktokgetuserprofile) | **GET** /v1/tiktok/users/{username} | Get user profile
 [*TikTokApi*](doc/TikTokApi.md) | [**tiktokGetUserVideos**](doc/TikTokApi.md#tiktokgetuservideos) | **GET** /v1/tiktok/users/{username}/videos | Get user videos
+[*TikTokApi*](doc/TikTokApi.md) | [**tiktokGetVideoByUrl**](doc/TikTokApi.md#tiktokgetvideobyurl) | **GET** /v1/tiktok/videos/by_url | Get video by URL
 [*TikTokApi*](doc/TikTokApi.md) | [**tiktokGetVideoDetail**](doc/TikTokApi.md#tiktokgetvideodetail) | **GET** /v1/tiktok/videos/{video_id} | Get video detail
 [*TikTokApi*](doc/TikTokApi.md) | [**tiktokHealthCheck**](doc/TikTokApi.md#tiktokhealthcheck) | **GET** /v1/tiktok/health | Health check
 [*TikTokApi*](doc/TikTokApi.md) | [**tiktokHealthCheckHead**](doc/TikTokApi.md#tiktokhealthcheckhead) | **HEAD** /v1/tiktok/health | Health check

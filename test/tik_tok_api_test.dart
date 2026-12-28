@@ -106,6 +106,15 @@ void main() {
       // TODO
     });
 
+    // Get new hashtag videos
+    //
+    // Poll a TikTok hashtag for new videos: those that its feed shows now and that your earlier polls did not return, newest first. Call it without a cursor first, then send the `next_cursor` of each answer with the next poll; it is always present, also when `videos` is empty. A poll that failed can be repeated with the same cursor. Each poll looks through up to 3 pages of the feed (about 60 videos, `scanned`). TikTok has no complete list of a hashtag by date, so this is a sample of its newest videos: poll busy hashtags more often.
+    //
+    //Future<JsonObject> tiktokGetNewHashtagVideos(String name, { String region, int withinHours, String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test tiktokGetNewHashtagVideos', () async {
+      // TODO
+    });
+
     // Get oEmbed metadata
     //
     // Get cheap unauthenticated oEmbed metadata for a TikTok URL.
@@ -166,6 +175,15 @@ void main() {
     //
     //Future<JsonObject> tiktokGetUserVideos(String username, { String region, int count, String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test tiktokGetUserVideos', () async {
+      // TODO
+    });
+
+    // Get video by URL
+    //
+    // Get full metadata for a TikTok video from its link, short share links included. The answer is that of `GET /v1/tiktok/videos/{video_id}`. A link that is not a TikTok video link is a 422; a short link that no longer leads to a video is a 404.
+    //
+    //Future<JsonObject> tiktokGetVideoByUrl(String url, { String region, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test tiktokGetVideoByUrl', () async {
       // TODO
     });
 
