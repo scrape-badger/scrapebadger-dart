@@ -8,10 +8,10 @@ import 'package:scrapebadger/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**rating** | **num** |  | 
+**rating** | **double** |  | 
 **body** | **String** |  | 
 **publishedAt** | **String** |  | 
-**publishedUtc** | **num** |  | 
+**publishedUtc** | **double** |  | 
 **id** | **String** |  | 
 **source_** | **String** |  | 
 **seller** | **String** |  | 

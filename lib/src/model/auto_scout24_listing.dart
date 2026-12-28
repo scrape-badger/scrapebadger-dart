@@ -44,7 +44,7 @@ part 'auto_scout24_listing.g.dart';
 /// * [fuelType] 
 /// * [transmission] 
 /// * [mileageKm] 
-/// * [firstRegistration] 
+/// * [firstRegistration] - Month precision, YYYY-MM; no invented day.
 /// * [registrationYear] 
 /// * [registrationMonth] 
 /// * [powerKw] 
@@ -100,7 +100,7 @@ abstract class AutoScout24Listing implements Built<AutoScout24Listing, AutoScout
   BuiltList<String>? get onlinePurchaseImages;
 
   @BuiltValueField(wireName: r'price')
-  num? get price;
+  double? get price;
 
   @BuiltValueField(wireName: r'currency')
   String? get currency;
@@ -171,6 +171,7 @@ abstract class AutoScout24Listing implements Built<AutoScout24Listing, AutoScout
   @BuiltValueField(wireName: r'mileage_km')
   int? get mileageKm;
 
+  /// Month precision, YYYY-MM; no invented day.
   @BuiltValueField(wireName: r'first_registration')
   String? get firstRegistration;
 
@@ -181,10 +182,10 @@ abstract class AutoScout24Listing implements Built<AutoScout24Listing, AutoScout
   int? get registrationMonth;
 
   @BuiltValueField(wireName: r'power_kw')
-  num? get powerKw;
+  double? get powerKw;
 
   @BuiltValueField(wireName: r'power_hp')
-  num? get powerHp;
+  double? get powerHp;
 
   @BuiltValueField(wireName: r'displacement_cc')
   int? get displacementCc;
@@ -199,7 +200,7 @@ abstract class AutoScout24Listing implements Built<AutoScout24Listing, AutoScout
   String? get availableAt;
 
   @BuiltValueField(wireName: r'available_utc')
-  num? get availableUtc;
+  double? get availableUtc;
 
   @BuiltValueField(wireName: r'availability_in_days')
   int? get availabilityInDays;
@@ -211,7 +212,7 @@ abstract class AutoScout24Listing implements Built<AutoScout24Listing, AutoScout
   BuiltMap<String, JsonObject?>? get seller;
 
   @BuiltValueField(wireName: r'rating')
-  num? get rating;
+  double? get rating;
 
   @BuiltValueField(wireName: r'rating_count')
   int? get ratingCount;
@@ -223,7 +224,7 @@ abstract class AutoScout24Listing implements Built<AutoScout24Listing, AutoScout
   BuiltMap<String, JsonObject?>? get leasing;
 
   @BuiltValueField(wireName: r'seals')
-  BuiltList<BuiltMap<String, JsonObject?>?>? get seals;
+  BuiltList<BuiltMap<String, JsonObject?>>? get seals;
 
   @BuiltValueField(wireName: r'online_purchase')
   BuiltMap<String, JsonObject?>? get onlinePurchase;
@@ -259,7 +260,7 @@ abstract class AutoScout24Listing implements Built<AutoScout24Listing, AutoScout
   BuiltList<JsonObject?>? get specialConditions;
 
   @BuiltValueField(wireName: r'vehicle_details')
-  BuiltList<BuiltMap<String, JsonObject?>?>? get vehicleDetails;
+  BuiltList<BuiltMap<String, JsonObject?>>? get vehicleDetails;
 
   @BuiltValueField(wireName: r'wltp_values')
   BuiltList<String>? get wltpValues;
@@ -337,7 +338,7 @@ class _$AutoScout24ListingSerializer implements PrimitiveSerializer<AutoScout24L
       yield r'price';
       yield serializers.serialize(
         object.price,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.currency != null) {
@@ -526,14 +527,14 @@ class _$AutoScout24ListingSerializer implements PrimitiveSerializer<AutoScout24L
       yield r'power_kw';
       yield serializers.serialize(
         object.powerKw,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.powerHp != null) {
       yield r'power_hp';
       yield serializers.serialize(
         object.powerHp,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.displacementCc != null) {
@@ -568,7 +569,7 @@ class _$AutoScout24ListingSerializer implements PrimitiveSerializer<AutoScout24L
       yield r'available_utc';
       yield serializers.serialize(
         object.availableUtc,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.availabilityInDays != null) {
@@ -596,7 +597,7 @@ class _$AutoScout24ListingSerializer implements PrimitiveSerializer<AutoScout24L
       yield r'rating';
       yield serializers.serialize(
         object.rating,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.ratingCount != null) {
@@ -624,7 +625,7 @@ class _$AutoScout24ListingSerializer implements PrimitiveSerializer<AutoScout24L
       yield r'seals';
       yield serializers.serialize(
         object.seals,
-        specifiedType: const FullType(BuiltList, [FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+        specifiedType: const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
       );
     }
     if (object.onlinePurchase != null) {
@@ -708,7 +709,7 @@ class _$AutoScout24ListingSerializer implements PrimitiveSerializer<AutoScout24L
       yield r'vehicle_details';
       yield serializers.serialize(
         object.vehicleDetails,
-        specifiedType: const FullType(BuiltList, [FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+        specifiedType: const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
       );
     }
     if (object.wltpValues != null) {
@@ -801,8 +802,8 @@ class _$AutoScout24ListingSerializer implements PrimitiveSerializer<AutoScout24L
         case r'price':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.price = valueDes;
           break;
@@ -1015,16 +1016,16 @@ class _$AutoScout24ListingSerializer implements PrimitiveSerializer<AutoScout24L
         case r'power_kw':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.powerKw = valueDes;
           break;
         case r'power_hp':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.powerHp = valueDes;
           break;
@@ -1063,8 +1064,8 @@ class _$AutoScout24ListingSerializer implements PrimitiveSerializer<AutoScout24L
         case r'available_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.availableUtc = valueDes;
           break;
@@ -1093,8 +1094,8 @@ class _$AutoScout24ListingSerializer implements PrimitiveSerializer<AutoScout24L
         case r'rating':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.rating = valueDes;
           break;
@@ -1125,8 +1126,8 @@ class _$AutoScout24ListingSerializer implements PrimitiveSerializer<AutoScout24L
         case r'seals':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
-          ) as BuiltList<BuiltMap<String, JsonObject?>?>;
+            specifiedType: const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+          ) as BuiltList<BuiltMap<String, JsonObject?>>;
           result.seals.replace(valueDes);
           break;
         case r'online_purchase':
@@ -1219,8 +1220,8 @@ class _$AutoScout24ListingSerializer implements PrimitiveSerializer<AutoScout24L
         case r'vehicle_details':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
-          ) as BuiltList<BuiltMap<String, JsonObject?>?>;
+            specifiedType: const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+          ) as BuiltList<BuiltMap<String, JsonObject?>>;
           result.vehicleDetails.replace(valueDes);
           break;
         case r'wltp_values':

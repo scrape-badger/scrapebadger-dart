@@ -17,7 +17,7 @@ void main() {
       // TODO
     });
 
-    // BuiltMap<String, BatchItemQueryValue> query
+    // BuiltMap<String, JsonObject> query
     test('to test the property `query`', () async {
       // TODO
     });

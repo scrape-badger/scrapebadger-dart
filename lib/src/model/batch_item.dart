@@ -4,7 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
-import 'package:scrapebadger/src/model/batch_item_query_value.dart';
+import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -26,7 +26,7 @@ abstract class BatchItem implements Built<BatchItem, BatchItemBuilder> {
   String get path;
 
   @BuiltValueField(wireName: r'query')
-  BuiltMap<String, BatchItemQueryValue>? get query;
+  BuiltMap<String, JsonObject?>? get query;
 
   BatchItem._();
 
@@ -68,7 +68,7 @@ class _$BatchItemSerializer implements PrimitiveSerializer<BatchItem> {
       yield r'query';
       yield serializers.serialize(
         object.query,
-        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType(BatchItemQueryValue)]),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
   }
@@ -111,8 +111,8 @@ class _$BatchItemSerializer implements PrimitiveSerializer<BatchItem> {
         case r'query':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType(BatchItemQueryValue)]),
-          ) as BuiltMap<String, BatchItemQueryValue>?;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
           if (valueDes == null) continue;
           result.query.replace(valueDes);
           break;

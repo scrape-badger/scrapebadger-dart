@@ -11,13 +11,13 @@ Name | Type | Description | Notes
 **id** | **String** |  | 
 **tag** | **String** |  | 
 **query** | **String** |  | 
-**intervalSeconds** | **num** |  | 
+**intervalSeconds** | **double** |  | 
 **maxResultsPerPoll** | **int** |  | 
 **status** | **String** |  | 
 **statusReason** | **String** |  | 
 **webhookUrl** | **String** |  | 
 **webhookSecretSet** | **bool** |  | 
-**totalCreditsBurned** | **num** |  | 
+**totalCreditsBurned** | **double** |  | 
 **createdAt** | [**DateTime**](DateTime.md) |  | 
 **updatedAt** | [**DateTime**](DateTime.md) |  | 
 

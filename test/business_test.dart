@@ -39,12 +39,14 @@ void main() {
       // TODO
     });
 
-    // num trustScore
+    // TrustScore, 1.0-5.0.
+    // double trustScore
     test('to test the property `trustScore`', () async {
       // TODO
     });
 
-    // num stars
+    // Star rating shown, in half stars.
+    // double stars
     test('to test the property `stars`', () async {
       // TODO
     });

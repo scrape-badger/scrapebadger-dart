@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **currency** | **String** |  | [optional] 
 **isMarkedDown** | **bool** |  | [optional] [default to false]
 **isOutletPrice** | **bool** |  | [optional] [default to false]
-**discountPercentage** | **num** |  | [optional] 
+**discountPercentage** | **double** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

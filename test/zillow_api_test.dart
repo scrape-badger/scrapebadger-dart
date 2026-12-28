@@ -65,7 +65,7 @@ void main() {
     //
     // Search Zillow for for-sale / for-rent / recently-sold properties.
     //
-    //Future<JsonObject> zillowSearchProperties(String location, { String status, int page, String sort, int priceMin, int priceMax, int bedsMin, num bathsMin, String homeType, int sqftMin, int sqftMax, int lotMin, int lotMax, int yearBuiltMin, int yearBuiltMax, int hoaMax, String keywords, String daysOn, num north, num south, num east, num west, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> zillowSearchProperties(String location, { String status, int page, String sort, int priceMin, int priceMax, int bedsMin, double bathsMin, String homeType, int sqftMin, int sqftMax, int lotMin, int lotMax, int yearBuiltMin, int yearBuiltMax, int hoaMax, String keywords, String daysOn, double north, double south, double east, double west, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test zillowSearchProperties', () async {
       // TODO
     });

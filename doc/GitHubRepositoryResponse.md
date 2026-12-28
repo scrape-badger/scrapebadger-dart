@@ -16,11 +16,11 @@ Name | Type | Description | Notes
 **latestRelease** | [**GitHubRepositoryRelease**](GitHubRepositoryRelease.md) |  | [optional] 
 **contributors** | [**BuiltList&lt;GitHubRepositoryAccount&gt;**](GitHubRepositoryAccount.md) |  | [optional] 
 **contributorsTruncated** | **bool** |  | [optional] 
-**dependents** | [**BuiltList&lt;GitHubRepositoryAccount&gt;**](GitHubRepositoryAccount.md) |  | [optional] 
+**dependents** | [**BuiltList&lt;GitHubRepositoryAccount&gt;**](GitHubRepositoryAccount.md) | Dependent owner account preview; not a repository or dependency tree. | [optional] 
 **dependentsTruncated** | **bool** |  | [optional] 
 **funding** | [**GitHubRepositoryFunding**](GitHubRepositoryFunding.md) |  | [optional] 
 **communityFiles** | [**BuiltList&lt;GitHubCommunityFile&gt;**](GitHubCommunityFile.md) |  | [optional] 
-**metadataAvailable** | **bool** |  | [optional] 
+**metadataAvailable** | **bool** | Whether supplemental public REST metadata was available. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

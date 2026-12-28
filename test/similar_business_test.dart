@@ -27,12 +27,12 @@ void main() {
       // TODO
     });
 
-    // num trustScore
+    // double trustScore
     test('to test the property `trustScore`', () async {
       // TODO
     });
 
-    // num stars
+    // double stars
     test('to test the property `stars`', () async {
       // TODO
     });

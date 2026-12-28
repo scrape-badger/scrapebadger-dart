@@ -32,7 +32,7 @@ void main() {
       // TODO
     });
 
-    // num feedbackReputation (default value: 0.0)
+    // double feedbackReputation (default value: 0.0)
     test('to test the property `feedbackReputation`', () async {
       // TODO
     });

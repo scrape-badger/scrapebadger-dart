@@ -23,21 +23,25 @@ void main() {
       // TODO
     });
 
+    // HTTP status of the last attempt.
     // int lastStatus
     test('to test the property `lastStatus`', () async {
       // TODO
     });
 
+    // Short error class of the last attempt, e.g. `HTTP 503`, `timeout`.
     // String lastError
     test('to test the property `lastError`', () async {
       // TODO
     });
 
+    // Unix time of the next retry.
     // int nextAttemptAt
     test('to test the property `nextAttemptAt`', () async {
       // TODO
     });
 
+    // Unix time.
     // int deliveredAt
     test('to test the property `deliveredAt`', () async {
       // TODO

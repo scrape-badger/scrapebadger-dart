@@ -16,7 +16,7 @@ part 'git_hub_pagination.g.dart';
 /// * [hasNext] 
 /// * [page] 
 /// * [nextPage] 
-/// * [nextPageToken] 
+/// * [nextPageToken] - Opaque cursor for the stars tab only.
 /// * [total] 
 /// * [pageCount] 
 @BuiltValue()
@@ -30,6 +30,7 @@ abstract class GitHubPagination implements Built<GitHubPagination, GitHubPaginat
   @BuiltValueField(wireName: r'next_page')
   int? get nextPage;
 
+  /// Opaque cursor for the stars tab only.
   @BuiltValueField(wireName: r'next_page_token')
   String? get nextPageToken;
 

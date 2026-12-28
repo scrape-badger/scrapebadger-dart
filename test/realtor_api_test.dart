@@ -56,7 +56,7 @@ void main() {
     //
     // Search for-sale/for-rent/sold listings with rich filters.
     //
-    //Future<JsonObject> realtorSearchPropertyListings({ String location, String market, String status, num priceMin, num priceMax, int bedsMin, int bathsMin, int sqftMin, int sqftMax, String propertyType, String sort, int page, int limit, num latMin, num latMax, num lngMin, num lngMax, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> realtorSearchPropertyListings({ String location, String market, String status, double priceMin, double priceMax, int bedsMin, int bathsMin, int sqftMin, int sqftMax, String propertyType, String sort, int page, int limit, double latMin, double latMax, double lngMin, double lngMax, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test realtorSearchPropertyListings', () async {
       // TODO
     });

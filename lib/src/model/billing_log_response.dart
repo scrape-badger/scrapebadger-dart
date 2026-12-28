@@ -37,13 +37,13 @@ abstract class BillingLogResponse implements Built<BillingLogResponse, BillingLo
   int get numAccounts;
 
   @BuiltValueField(wireName: r'credits_deducted')
-  num get creditsDeducted;
+  double get creditsDeducted;
 
   @BuiltValueField(wireName: r'tier_label')
   String get tierLabel;
 
   @BuiltValueField(wireName: r'rate_applied')
-  num get rateApplied;
+  double get rateApplied;
 
   BillingLogResponse._();
 
@@ -96,7 +96,7 @@ class _$BillingLogResponseSerializer implements PrimitiveSerializer<BillingLogRe
     yield r'credits_deducted';
     yield serializers.serialize(
       object.creditsDeducted,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
     yield r'tier_label';
     yield serializers.serialize(
@@ -106,7 +106,7 @@ class _$BillingLogResponseSerializer implements PrimitiveSerializer<BillingLogRe
     yield r'rate_applied';
     yield serializers.serialize(
       object.rateApplied,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
   }
 
@@ -169,8 +169,8 @@ class _$BillingLogResponseSerializer implements PrimitiveSerializer<BillingLogRe
         case r'credits_deducted':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.creditsDeducted = valueDes;
           break;
         case r'tier_label':
@@ -183,8 +183,8 @@ class _$BillingLogResponseSerializer implements PrimitiveSerializer<BillingLogRe
         case r'rate_applied':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.rateApplied = valueDes;
           break;
         default:

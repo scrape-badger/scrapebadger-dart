@@ -16,8 +16,8 @@ Name | Type | Description | Notes
 **webhookUrl** | **String** |  | 
 **webhookSecretSet** | **bool** |  | 
 **filterTypes** | **BuiltList&lt;String&gt;** |  | 
-**creditsPerAccountPerDay** | **num** |  | 
-**estimatedCreditsPerDay** | **num** |  | 
+**creditsPerAccountPerDay** | **double** |  | 
+**estimatedCreditsPerDay** | **double** |  | 
 **pricingTier** | **String** |  | 
 **createdAt** | [**DateTime**](DateTime.md) |  | 
 **updatedAt** | [**DateTime**](DateTime.md) |  | 

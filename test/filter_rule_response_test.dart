@@ -22,7 +22,7 @@ void main() {
       // TODO
     });
 
-    // num intervalSeconds
+    // double intervalSeconds
     test('to test the property `intervalSeconds`', () async {
       // TODO
     });
@@ -52,7 +52,7 @@ void main() {
       // TODO
     });
 
-    // num totalCreditsBurned
+    // double totalCreditsBurned
     test('to test the property `totalCreditsBurned`', () async {
       // TODO
     });

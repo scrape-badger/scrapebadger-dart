@@ -4,7 +4,6 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
-import 'package:scrapebadger/src/model/extract_request_extract_rules_value.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -15,12 +14,12 @@ part 'extract_request.g.dart';
 ///
 /// Properties:
 /// * [url] - The page to fetch.
-/// * [waitFor] 
-/// * [country] 
+/// * [waitFor] - CSS selector to wait for before capturing (browser render).
+/// * [country] - Proxy exit country (ISO code).
 /// * [proxyTier] - Proxy pool: simple, premium or ultra.
-/// * [extractRules] 
-/// * [aiExtractRules] 
-/// * [aiQuery] 
+/// * [extractRules] - Field -> CSS/XPath selector, e.g. {\"title\": \"h1\", \"links\": {\"selector\": \"a::attr(href)\", \"all\": true}}. A selector starting with \"/\" or \"(\" is XPath.
+/// * [aiExtractRules] - Field -> description for the AI, e.g. {\"price\": \"product price\"}.
+/// * [aiQuery] - Freeform question about the page.
 /// * [renderJs] - Render the page in a browser first.
 @BuiltValue()
 abstract class ExtractRequest implements Built<ExtractRequest, ExtractRequestBuilder> {
@@ -28,9 +27,11 @@ abstract class ExtractRequest implements Built<ExtractRequest, ExtractRequestBui
   @BuiltValueField(wireName: r'url')
   String get url;
 
+  /// CSS selector to wait for before capturing (browser render).
   @BuiltValueField(wireName: r'wait_for')
   String? get waitFor;
 
+  /// Proxy exit country (ISO code).
   @BuiltValueField(wireName: r'country')
   String? get country;
 
@@ -39,12 +40,15 @@ abstract class ExtractRequest implements Built<ExtractRequest, ExtractRequestBui
   ExtractRequestProxyTierEnum? get proxyTier;
   // enum proxyTierEnum {  simple,  premium,  ultra,  };
 
+  /// Field -> CSS/XPath selector, e.g. {\"title\": \"h1\", \"links\": {\"selector\": \"a::attr(href)\", \"all\": true}}. A selector starting with \"/\" or \"(\" is XPath.
   @BuiltValueField(wireName: r'extract_rules')
-  BuiltMap<String, ExtractRequestExtractRulesValue>? get extractRules;
+  BuiltMap<String, JsonObject?>? get extractRules;
 
+  /// Field -> description for the AI, e.g. {\"price\": \"product price\"}.
   @BuiltValueField(wireName: r'ai_extract_rules')
   BuiltMap<String, String>? get aiExtractRules;
 
+  /// Freeform question about the page.
   @BuiltValueField(wireName: r'ai_query')
   String? get aiQuery;
 
@@ -107,7 +111,7 @@ class _$ExtractRequestSerializer implements PrimitiveSerializer<ExtractRequest> 
       yield r'extract_rules';
       yield serializers.serialize(
         object.extractRules,
-        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType(ExtractRequestExtractRulesValue)]),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
     if (object.aiExtractRules != null) {
@@ -187,8 +191,8 @@ class _$ExtractRequestSerializer implements PrimitiveSerializer<ExtractRequest> 
         case r'extract_rules':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType(ExtractRequestExtractRulesValue)]),
-          ) as BuiltMap<String, ExtractRequestExtractRulesValue>?;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
           if (valueDes == null) continue;
           result.extractRules.replace(valueDes);
           break;

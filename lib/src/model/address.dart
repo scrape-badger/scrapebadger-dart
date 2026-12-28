@@ -34,10 +34,10 @@ abstract class Address implements Built<Address, AddressBuilder> {
   String? get country;
 
   @BuiltValueField(wireName: r'latitude')
-  num? get latitude;
+  double? get latitude;
 
   @BuiltValueField(wireName: r'longitude')
-  num? get longitude;
+  double? get longitude;
 
   Address._();
 
@@ -94,14 +94,14 @@ class _$AddressSerializer implements PrimitiveSerializer<Address> {
       yield r'latitude';
       yield serializers.serialize(
         object.latitude,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.longitude != null) {
       yield r'longitude';
       yield serializers.serialize(
         object.longitude,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
   }
@@ -162,16 +162,16 @@ class _$AddressSerializer implements PrimitiveSerializer<Address> {
         case r'latitude':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.latitude = valueDes;
           break;
         case r'longitude':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.longitude = valueDes;
           break;

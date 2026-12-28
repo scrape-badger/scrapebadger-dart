@@ -34,7 +34,7 @@ part 'git_hub_profile_response.g.dart';
 /// * [additionalSponsoringCount] 
 /// * [achievements] 
 /// * [highlights] 
-/// * [contributions] 
+/// * [contributions] - Public user overview only; omitted for organizations and other tabs.
 /// * [repositories] 
 /// * [starredRepositories] 
 /// * [starLists] 
@@ -78,6 +78,7 @@ abstract class GitHubProfileResponse implements Built<GitHubProfileResponse, Git
   @BuiltValueField(wireName: r'highlights')
   BuiltList<GitHubTextLink>? get highlights;
 
+  /// Public user overview only; omitted for organizations and other tabs.
   @BuiltValueField(wireName: r'contributions')
   GitHubContributions? get contributions;
 

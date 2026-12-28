@@ -12,8 +12,8 @@ Name | Type | Description | Notes
 **city** | **String** |  | [optional] 
 **zipCode** | **String** |  | [optional] 
 **country** | **String** |  | [optional] 
-**latitude** | **num** |  | [optional] 
-**longitude** | **num** |  | [optional] 
+**latitude** | **double** |  | [optional] 
+**longitude** | **double** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

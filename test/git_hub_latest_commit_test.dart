@@ -37,22 +37,22 @@ void main() {
       // TODO
     });
 
-    // String committedAt
+    // DateTime committedAt
     test('to test the property `committedAt`', () async {
       // TODO
     });
 
-    // num committedUtc
+    // double committedUtc
     test('to test the property `committedUtc`', () async {
       // TODO
     });
 
-    // String pushedAt
+    // DateTime pushedAt
     test('to test the property `pushedAt`', () async {
       // TODO
     });
 
-    // num pushedUtc
+    // double pushedUtc
     test('to test the property `pushedUtc`', () async {
       // TODO
     });

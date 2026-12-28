@@ -122,14 +122,14 @@ import 'package:scrapebadger/api.dart';
 final api = Scrapebadger().getBookingApi();
 final String countryCode = countryCode_example; // String | Two-letter country code, e.g. 'it'
 final String slug = slug_example; // String | Booking page name, e.g. 'hotel-artemide'
-final int photos = 56; // int | Gallery photos to return
-final int questions = 56; // int | Guest Q&A pairs to return
+final int photos = 789; // int | Gallery photos to return
+final int questions = 789; // int | Guest Q&A pairs to return
 final String language = language_example; // String | Locale, e.g. en-us, fr
 final String prefer = respond-async, wait=25; // String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
 final String xCallbackURL = xCallbackURL_example; // String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
 final String idempotencyKey = idempotencyKey_example; // String | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
 final bool async_ = true; // bool | Query form of `Prefer: respond-async`: `true` or `1` (also `yes`, `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25 s unless `async_wait` is given. Not sent to the scraper.
-final int asyncWait = 56; // int | Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper.
+final int asyncWait = 789; // int | Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper.
 final String callbackUrl = callbackUrl_example; // String | Query form of `X-Callback-URL` (URL-encode it). Implies async; on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
 final String idempotencyKey2 = idempotencyKey_example; // String | Query form of `Idempotency-Key`. Not sent to the scraper.
 
@@ -191,8 +191,8 @@ import 'package:scrapebadger/api.dart';
 final api = Scrapebadger().getBookingApi();
 final String countryCode = countryCode_example; // String | Two-letter country code, e.g. 'it'
 final String slug = slug_example; // String | Booking page name, e.g. 'hotel-artemide'
-final int limit = 56; // int | 
-final int offset = 56; // int | 
+final int limit = 789; // int | 
+final int offset = 789; // int | 
 final String sort = sort_example; // String | MOST_RELEVANT | NEWEST_FIRST | OLDEST_FIRST | SCORE_DESC | SCORE_ASC
 final String reviewLanguage = reviewLanguage_example; // String | Only reviews written in this language, e.g. 'fr'
 final String guestType = guestType_example; // String | FAMILIES | COUPLES | GROUP_OF_FRIENDS | SOLO_TRAVELLERS | BUSINESS_TRAVELLERS
@@ -201,7 +201,7 @@ final String prefer = respond-async, wait=25; // String | `respond-async[, wait=
 final String xCallbackURL = xCallbackURL_example; // String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
 final String idempotencyKey = idempotencyKey_example; // String | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
 final bool async_ = true; // bool | Query form of `Prefer: respond-async`: `true` or `1` (also `yes`, `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25 s unless `async_wait` is given. Not sent to the scraper.
-final int asyncWait = 56; // int | Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper.
+final int asyncWait = 789; // int | Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper.
 final String callbackUrl = callbackUrl_example; // String | Query form of `X-Callback-URL` (URL-encode it). Implies async; on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
 final String idempotencyKey2 = idempotencyKey_example; // String | Query form of `Idempotency-Key`. Not sent to the scraper.
 
@@ -268,16 +268,16 @@ final String countryCode = countryCode_example; // String | Two-letter country c
 final String slug = slug_example; // String | Booking page name, e.g. 'hotel-artemide'
 final String checkin = checkin_example; // String | Check-in date YYYY-MM-DD
 final String checkout = checkout_example; // String | Check-out date YYYY-MM-DD
-final int adults = 56; // int | 
+final int adults = 789; // int | 
 final String children = children_example; // String | Comma-separated children ages, e.g. '4,9'
-final int rooms = 56; // int | 
+final int rooms = 789; // int | 
 final String currency = currency_example; // String | ISO currency, e.g. EUR, USD, GBP
 final String language = language_example; // String | Locale, e.g. en-us, fr, de
 final String prefer = respond-async, wait=25; // String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
 final String xCallbackURL = xCallbackURL_example; // String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
 final String idempotencyKey = idempotencyKey_example; // String | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
 final bool async_ = true; // bool | Query form of `Prefer: respond-async`: `true` or `1` (also `yes`, `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25 s unless `async_wait` is given. Not sent to the scraper.
-final int asyncWait = 56; // int | Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper.
+final int asyncWait = 789; // int | Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper.
 final String callbackUrl = callbackUrl_example; // String | Query form of `X-Callback-URL` (URL-encode it). Implies async; on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
 final String idempotencyKey2 = idempotencyKey_example; // String | Query form of `Idempotency-Key`. Not sent to the scraper.
 
@@ -342,13 +342,13 @@ import 'package:scrapebadger/api.dart';
 
 final api = Scrapebadger().getBookingApi();
 final String query = query_example; // String | Free-text place, e.g. 'amsterd'
-final int limit = 56; // int | 
+final int limit = 789; // int | 
 final String language = language_example; // String | Locale, e.g. en-us, fr
 final String prefer = respond-async, wait=25; // String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
 final String xCallbackURL = xCallbackURL_example; // String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
 final String idempotencyKey = idempotencyKey_example; // String | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
 final bool async_ = true; // bool | Query form of `Prefer: respond-async`: `true` or `1` (also `yes`, `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25 s unless `async_wait` is given. Not sent to the scraper.
-final int asyncWait = 56; // int | Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper.
+final int asyncWait = 789; // int | Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper.
 final String callbackUrl = callbackUrl_example; // String | Query form of `X-Callback-URL` (URL-encode it). Implies async; on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
 final String idempotencyKey2 = idempotencyKey_example; // String | Query form of `Idempotency-Key`. Not sent to the scraper.
 
@@ -407,15 +407,15 @@ import 'package:scrapebadger/api.dart';
 
 final api = Scrapebadger().getBookingApi();
 final String location = location_example; // String | Free-text destination, e.g. 'Rome'
-final int destId = 56; // int | Exact destination id (ufi) from /destinations
+final int destId = 789; // int | Exact destination id (ufi) from /destinations
 final String destType = destType_example; // String | Destination type, e.g. CITY
 final String checkin = checkin_example; // String | Check-in date YYYY-MM-DD
 final String checkout = checkout_example; // String | Check-out date YYYY-MM-DD
-final int adults = 56; // int | 
+final int adults = 789; // int | 
 final String children = children_example; // String | Comma-separated children ages, e.g. '4,9'
-final int rooms = 56; // int | 
-final int offset = 56; // int | Result offset for pagination, 0 to 1000. Booking serves a search's first 1,000 results plus one page; a larger offset is a 400
-final int limit = 56; // int | 
+final int rooms = 789; // int | 
+final int offset = 789; // int | Result offset for pagination, 0 to 1000. Booking serves a search's first 1,000 results plus one page; a larger offset is a 400
+final int limit = 789; // int | 
 final String sort = sort_example; // String | popularity | price | class_descending | class_ascending | distance_from_search | bayesian_review_score | review_score_and_price | upsort_bh
 final String filters = filters_example; // String | Semicolon-separated Booking filter ids, e.g. 'class=4;mealplan=1'. A filter Booking does not apply is a 400, never an unfiltered result. class takes 1 to 5: Booking has no unrated filter (unrated properties have a null star_rating)
 final String currency = currency_example; // String | ISO currency, e.g. EUR, USD, GBP
@@ -424,7 +424,7 @@ final String prefer = respond-async, wait=25; // String | `respond-async[, wait=
 final String xCallbackURL = xCallbackURL_example; // String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
 final String idempotencyKey = idempotencyKey_example; // String | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
 final bool async_ = true; // bool | Query form of `Prefer: respond-async`: `true` or `1` (also `yes`, `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25 s unless `async_wait` is given. Not sent to the scraper.
-final int asyncWait = 56; // int | Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper.
+final int asyncWait = 789; // int | Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper.
 final String callbackUrl = callbackUrl_example; // String | Query form of `X-Callback-URL` (URL-encode it). Implies async; on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
 final String idempotencyKey2 = idempotencyKey_example; // String | Query form of `Idempotency-Key`. Not sent to the scraper.
 

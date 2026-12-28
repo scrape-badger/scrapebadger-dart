@@ -9,12 +9,12 @@ import 'package:scrapebadger/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **market** | **String** |  | 
-**searchTerm** | [**Searchterm**](Searchterm.md) |  | [optional] 
-**categoryName** | [**Categoryname**](Categoryname.md) |  | [optional] 
+**searchTerm** | **String** |  | [optional] 
+**categoryName** | **String** |  | [optional] 
 **totalResults** | **int** |  | 
 **offset** | **int** |  | 
 **limit** | **int** |  | 
-**nextOffset** | [**NextOffset**](NextOffset.md) |  | [optional] 
+**nextOffset** | **int** |  | [optional] 
 **products** | [**BuiltList&lt;Product&gt;**](Product.md) |  | 
 **facets** | [**BuiltList&lt;BuiltMap&lt;String, JsonObject&gt;&gt;**](BuiltMap.md) |  | [optional] 
 

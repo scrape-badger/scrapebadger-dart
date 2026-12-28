@@ -26,7 +26,7 @@ abstract class FilterRuleCreate implements Built<FilterRuleCreate, FilterRuleCre
   String get query;
 
   @BuiltValueField(wireName: r'interval_seconds')
-  num get intervalSeconds;
+  double get intervalSeconds;
 
   @BuiltValueField(wireName: r'max_results_per_poll')
   int? get maxResultsPerPoll;
@@ -74,7 +74,7 @@ class _$FilterRuleCreateSerializer implements PrimitiveSerializer<FilterRuleCrea
     yield r'interval_seconds';
     yield serializers.serialize(
       object.intervalSeconds,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
     if (object.maxResultsPerPoll != null) {
       yield r'max_results_per_poll';
@@ -137,8 +137,8 @@ class _$FilterRuleCreateSerializer implements PrimitiveSerializer<FilterRuleCrea
         case r'interval_seconds':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.intervalSeconds = valueDes;
           break;
         case r'max_results_per_poll':

@@ -54,7 +54,7 @@ void main() {
       // TODO
     });
 
-    // num fetchedUtc
+    // double fetchedUtc
     test('to test the property `fetchedUtc`', () async {
       // TODO
     });

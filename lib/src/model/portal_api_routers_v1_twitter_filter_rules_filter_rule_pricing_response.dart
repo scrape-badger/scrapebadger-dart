@@ -16,10 +16,10 @@ part 'portal_api_routers_v1_twitter_filter_rules_filter_rule_pricing_response.g.
 @BuiltValue()
 abstract class PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse implements Built<PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse, PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponseBuilder> {
   @BuiltValueField(wireName: r'credits_per_empty_call')
-  num get creditsPerEmptyCall;
+  double get creditsPerEmptyCall;
 
   @BuiltValueField(wireName: r'credits_per_tweet_returned')
-  num get creditsPerTweetReturned;
+  double get creditsPerTweetReturned;
 
   PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse._();
 
@@ -47,12 +47,12 @@ class _$PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponseSerializer 
     yield r'credits_per_empty_call';
     yield serializers.serialize(
       object.creditsPerEmptyCall,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
     yield r'credits_per_tweet_returned';
     yield serializers.serialize(
       object.creditsPerTweetReturned,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
   }
 
@@ -80,15 +80,15 @@ class _$PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponseSerializer 
         case r'credits_per_empty_call':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.creditsPerEmptyCall = valueDes;
           break;
         case r'credits_per_tweet_returned':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.creditsPerTweetReturned = valueDes;
           break;
         default:

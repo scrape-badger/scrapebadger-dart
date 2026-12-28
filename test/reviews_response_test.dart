@@ -39,7 +39,6 @@ void main() {
       // TODO
     });
 
-    // The filters Trustpilot applied.
     // AppliedFilters filters
     test('to test the property `filters`', () async {
       // TODO

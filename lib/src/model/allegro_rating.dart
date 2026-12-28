@@ -48,7 +48,7 @@ abstract class AllegroRating implements Built<AllegroRating, AllegroRatingBuilde
   String? get editedAt;
 
   @BuiltValueField(wireName: r'edited_utc')
-  num? get editedUtc;
+  double? get editedUtc;
 
   @BuiltValueField(wireName: r'exclusion_code')
   String? get exclusionCode;
@@ -84,13 +84,13 @@ abstract class AllegroRating implements Built<AllegroRating, AllegroRatingBuilde
   String get createdAt;
 
   @BuiltValueField(wireName: r'created_utc')
-  num get createdUtc;
+  double get createdUtc;
 
   @BuiltValueField(wireName: r'updated_at')
   String? get updatedAt;
 
   @BuiltValueField(wireName: r'updated_utc')
-  num? get updatedUtc;
+  double? get updatedUtc;
 
   AllegroRating._();
 
@@ -151,7 +151,7 @@ class _$AllegroRatingSerializer implements PrimitiveSerializer<AllegroRating> {
       yield r'edited_utc';
       yield serializers.serialize(
         object.editedUtc,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.exclusionCode != null) {
@@ -216,7 +216,7 @@ class _$AllegroRatingSerializer implements PrimitiveSerializer<AllegroRating> {
     yield r'created_utc';
     yield serializers.serialize(
       object.createdUtc,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
     yield r'updated_at';
     yield object.updatedAt == null ? null : serializers.serialize(
@@ -226,7 +226,7 @@ class _$AllegroRatingSerializer implements PrimitiveSerializer<AllegroRating> {
     yield r'updated_utc';
     yield object.updatedUtc == null ? null : serializers.serialize(
       object.updatedUtc,
-      specifiedType: const FullType.nullable(num),
+      specifiedType: const FullType.nullable(double),
     );
   }
 
@@ -284,8 +284,8 @@ class _$AllegroRatingSerializer implements PrimitiveSerializer<AllegroRating> {
         case r'edited_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.editedUtc = valueDes;
           break;
@@ -371,8 +371,8 @@ class _$AllegroRatingSerializer implements PrimitiveSerializer<AllegroRating> {
         case r'created_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.createdUtc = valueDes;
           break;
         case r'updated_at':
@@ -386,8 +386,8 @@ class _$AllegroRatingSerializer implements PrimitiveSerializer<AllegroRating> {
         case r'updated_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.updatedUtc = valueDes;
           break;

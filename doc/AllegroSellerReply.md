@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **translatedText** | **String** |  | 
 **translationLanguage** | **String** |  | 
 **createdAt** | **String** |  | 
-**createdUtc** | **num** |  | 
+**createdUtc** | **double** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

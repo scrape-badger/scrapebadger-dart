@@ -8,7 +8,7 @@ import 'package:scrapebadger/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**loc** | [**BuiltList&lt;ValidationErrorLocInner&gt;**](ValidationErrorLocInner.md) |  | 
+**loc** | [**BuiltList&lt;JsonObject&gt;**](JsonObject.md) |  | 
 **msg** | **String** |  | 
 **type** | **String** |  | 
 

@@ -142,6 +142,7 @@ void main() {
       // TODO
     });
 
+    // Actual subscribers, not REST watchers_count's star alias.
     // int watchers
     test('to test the property `watchers`', () async {
       // TODO
@@ -157,6 +158,7 @@ void main() {
       // TODO
     });
 
+    // Website issue badge, excluding pull requests.
     // int openIssuesCount
     test('to test the property `openIssuesCount`', () async {
       // TODO
@@ -197,6 +199,7 @@ void main() {
       // TODO
     });
 
+    // Combined public REST count, when available.
     // int openIssuesAndPullRequestsCount
     test('to test the property `openIssuesAndPullRequestsCount`', () async {
       // TODO
@@ -262,6 +265,7 @@ void main() {
       // TODO
     });
 
+    // Root entries, including directories; not a recursive file count.
     // int filesCount
     test('to test the property `filesCount`', () async {
       // TODO
@@ -377,32 +381,32 @@ void main() {
       // TODO
     });
 
-    // String createdAt
+    // DateTime createdAt
     test('to test the property `createdAt`', () async {
       // TODO
     });
 
-    // num createdUtc
+    // double createdUtc
     test('to test the property `createdUtc`', () async {
       // TODO
     });
 
-    // String updatedAt
+    // DateTime updatedAt
     test('to test the property `updatedAt`', () async {
       // TODO
     });
 
-    // num updatedUtc
+    // double updatedUtc
     test('to test the property `updatedUtc`', () async {
       // TODO
     });
 
-    // String pushedAt
+    // DateTime pushedAt
     test('to test the property `pushedAt`', () async {
       // TODO
     });
 
-    // num pushedUtc
+    // double pushedUtc
     test('to test the property `pushedUtc`', () async {
       // TODO
     });

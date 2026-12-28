@@ -128,7 +128,7 @@ abstract class AllegroDetail implements Built<AllegroDetail, AllegroDetailBuilde
   bool? get superSeller;
 
   @BuiltValueField(wireName: r'rating')
-  num? get rating;
+  double? get rating;
 
   @BuiltValueField(wireName: r'rating_count')
   int? get ratingCount;
@@ -200,28 +200,28 @@ abstract class AllegroDetail implements Built<AllegroDetail, AllegroDetailBuilde
   int? get sellerNegativeCountLastYear;
 
   @BuiltValueField(wireName: r'seller_positive_percent_last_year')
-  num? get sellerPositivePercentLastYear;
+  double? get sellerPositivePercentLastYear;
 
   @BuiltValueField(wireName: r'seller_negative_percent_last_year')
-  num? get sellerNegativePercentLastYear;
+  double? get sellerNegativePercentLastYear;
 
   @BuiltValueField(wireName: r'started_at')
   String? get startedAt;
 
   @BuiltValueField(wireName: r'started_utc')
-  num? get startedUtc;
+  double? get startedUtc;
 
   @BuiltValueField(wireName: r'ending_at')
   String? get endingAt;
 
   @BuiltValueField(wireName: r'ending_utc')
-  num? get endingUtc;
+  double? get endingUtc;
 
   @BuiltValueField(wireName: r'ended_at')
   String? get endedAt;
 
   @BuiltValueField(wireName: r'ended_utc')
-  num? get endedUtc;
+  double? get endedUtc;
 
   @BuiltValueField(wireName: r'product_name')
   String? get productName;
@@ -429,7 +429,7 @@ class _$AllegroDetailSerializer implements PrimitiveSerializer<AllegroDetail> {
     yield r'rating';
     yield object.rating == null ? null : serializers.serialize(
       object.rating,
-      specifiedType: const FullType.nullable(num),
+      specifiedType: const FullType.nullable(double),
     );
     yield r'rating_count';
     yield object.ratingCount == null ? null : serializers.serialize(
@@ -592,14 +592,14 @@ class _$AllegroDetailSerializer implements PrimitiveSerializer<AllegroDetail> {
       yield r'seller_positive_percent_last_year';
       yield serializers.serialize(
         object.sellerPositivePercentLastYear,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.sellerNegativePercentLastYear != null) {
       yield r'seller_negative_percent_last_year';
       yield serializers.serialize(
         object.sellerNegativePercentLastYear,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.startedAt != null) {
@@ -613,7 +613,7 @@ class _$AllegroDetailSerializer implements PrimitiveSerializer<AllegroDetail> {
       yield r'started_utc';
       yield serializers.serialize(
         object.startedUtc,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.endingAt != null) {
@@ -627,7 +627,7 @@ class _$AllegroDetailSerializer implements PrimitiveSerializer<AllegroDetail> {
       yield r'ending_utc';
       yield serializers.serialize(
         object.endingUtc,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.endedAt != null) {
@@ -641,7 +641,7 @@ class _$AllegroDetailSerializer implements PrimitiveSerializer<AllegroDetail> {
       yield r'ended_utc';
       yield serializers.serialize(
         object.endedUtc,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.productName != null) {
@@ -945,8 +945,8 @@ class _$AllegroDetailSerializer implements PrimitiveSerializer<AllegroDetail> {
         case r'rating':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.rating = valueDes;
           break;
@@ -1123,16 +1123,16 @@ class _$AllegroDetailSerializer implements PrimitiveSerializer<AllegroDetail> {
         case r'seller_positive_percent_last_year':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.sellerPositivePercentLastYear = valueDes;
           break;
         case r'seller_negative_percent_last_year':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.sellerNegativePercentLastYear = valueDes;
           break;
@@ -1147,8 +1147,8 @@ class _$AllegroDetailSerializer implements PrimitiveSerializer<AllegroDetail> {
         case r'started_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.startedUtc = valueDes;
           break;
@@ -1163,8 +1163,8 @@ class _$AllegroDetailSerializer implements PrimitiveSerializer<AllegroDetail> {
         case r'ending_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.endingUtc = valueDes;
           break;
@@ -1179,8 +1179,8 @@ class _$AllegroDetailSerializer implements PrimitiveSerializer<AllegroDetail> {
         case r'ended_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.endedUtc = valueDes;
           break;

@@ -16,10 +16,10 @@ part 'account_webhook_deliveries403_response.g.dart';
 @BuiltValue()
 abstract class AccountWebhookDeliveries403Response implements Built<AccountWebhookDeliveries403Response, AccountWebhookDeliveries403ResponseBuilder> {
   @BuiltValueField(wireName: r'error')
-  String? get error;
+  String get error;
 
   @BuiltValueField(wireName: r'detail')
-  String? get detail;
+  String get detail;
 
   AccountWebhookDeliveries403Response._();
 
@@ -45,14 +45,14 @@ class _$AccountWebhookDeliveries403ResponseSerializer implements PrimitiveSerial
     FullType specifiedType = FullType.unspecified,
   }) sync* {
     yield r'error';
-    yield object.error == null ? null : serializers.serialize(
+    yield serializers.serialize(
       object.error,
-      specifiedType: const FullType.nullable(String),
+      specifiedType: const FullType(String),
     );
     yield r'detail';
-    yield object.detail == null ? null : serializers.serialize(
+    yield serializers.serialize(
       object.detail,
-      specifiedType: const FullType.nullable(String),
+      specifiedType: const FullType(String),
     );
   }
 
@@ -80,17 +80,15 @@ class _$AccountWebhookDeliveries403ResponseSerializer implements PrimitiveSerial
         case r'error':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.error = valueDes;
           break;
         case r'detail':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.detail = valueDes;
           break;
         default:

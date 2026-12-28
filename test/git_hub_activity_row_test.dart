@@ -42,12 +42,12 @@ void main() {
       // TODO
     });
 
-    // String createdAt
+    // DateTime createdAt
     test('to test the property `createdAt`', () async {
       // TODO
     });
 
-    // num createdUtc
+    // double createdUtc
     test('to test the property `createdUtc`', () async {
       // TODO
     });

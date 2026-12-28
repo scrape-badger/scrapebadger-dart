@@ -42,7 +42,7 @@ void main() {
       // TODO
     });
 
-    // num price
+    // double price
     test('to test the property `price`', () async {
       // TODO
     });
@@ -52,12 +52,12 @@ void main() {
       // TODO
     });
 
-    // num netPrice
+    // double netPrice
     test('to test the property `netPrice`', () async {
       // TODO
     });
 
-    // num vatRate
+    // double vatRate
     test('to test the property `vatRate`', () async {
       // TODO
     });
@@ -82,7 +82,7 @@ void main() {
       // TODO
     });
 
-    // num medianPrice
+    // double medianPrice
     test('to test the property `medianPrice`', () async {
       // TODO
     });
@@ -132,6 +132,7 @@ void main() {
       // TODO
     });
 
+    // Month precision, YYYY-MM; no invented day or timestamp.
     // String firstRegistration
     test('to test the property `firstRegistration`', () async {
       // TODO
@@ -147,12 +148,12 @@ void main() {
       // TODO
     });
 
-    // num powerKw
+    // double powerKw
     test('to test the property `powerKw`', () async {
       // TODO
     });
 
-    // num powerHp
+    // double powerHp
     test('to test the property `powerHp`', () async {
       // TODO
     });
@@ -223,7 +224,7 @@ void main() {
       // TODO
     });
 
-    // num coverImageAttractiveness
+    // double coverImageAttractiveness
     test('to test the property `coverImageAttractiveness`', () async {
       // TODO
     });
@@ -273,7 +274,7 @@ void main() {
       // TODO
     });
 
-    // num rating
+    // double rating
     test('to test the property `rating`', () async {
       // TODO
     });
@@ -283,7 +284,7 @@ void main() {
       // TODO
     });
 
-    // num recommendPercentage
+    // double recommendPercentage
     test('to test the property `recommendPercentage`', () async {
       // TODO
     });
@@ -328,7 +329,7 @@ void main() {
       // TODO
     });
 
-    // num availableUtc
+    // double availableUtc
     test('to test the property `availableUtc`', () async {
       // TODO
     });
@@ -338,7 +339,7 @@ void main() {
       // TODO
     });
 
-    // num createdUtc
+    // double createdUtc
     test('to test the property `createdUtc`', () async {
       // TODO
     });
@@ -363,11 +364,13 @@ void main() {
       // TODO
     });
 
+    // Summary of the financing, insurance and leasing offers shown on the listing (no tracking links).
     // JsonObject financingAndInsurance
     test('to test the property `financingAndInsurance`', () async {
       // TODO
     });
 
+    // Online-purchase (smyle) details; null for ordinary dealer listings.
     // JsonObject onlinePurchase
     test('to test the property `onlinePurchase`', () async {
       // TODO

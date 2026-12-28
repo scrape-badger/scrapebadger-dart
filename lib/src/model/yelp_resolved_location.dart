@@ -16,7 +16,7 @@ part 'yelp_resolved_location.g.dart';
 /// * [city] 
 /// * [state] 
 /// * [country] 
-/// * [latitude] 
+/// * [latitude] - Search centre, not a business.
 /// * [longitude] 
 @BuiltValue()
 abstract class YelpResolvedLocation implements Built<YelpResolvedLocation, YelpResolvedLocationBuilder> {
@@ -29,11 +29,12 @@ abstract class YelpResolvedLocation implements Built<YelpResolvedLocation, YelpR
   @BuiltValueField(wireName: r'country')
   String? get country;
 
+  /// Search centre, not a business.
   @BuiltValueField(wireName: r'latitude')
-  num? get latitude;
+  double? get latitude;
 
   @BuiltValueField(wireName: r'longitude')
-  num? get longitude;
+  double? get longitude;
 
   YelpResolvedLocation._();
 
@@ -83,14 +84,14 @@ class _$YelpResolvedLocationSerializer implements PrimitiveSerializer<YelpResolv
       yield r'latitude';
       yield serializers.serialize(
         object.latitude,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.longitude != null) {
       yield r'longitude';
       yield serializers.serialize(
         object.longitude,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
   }
@@ -143,16 +144,16 @@ class _$YelpResolvedLocationSerializer implements PrimitiveSerializer<YelpResolv
         case r'latitude':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.latitude = valueDes;
           break;
         case r'longitude':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.longitude = valueDes;
           break;

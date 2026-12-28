@@ -13,9 +13,9 @@ Name | Type | Description | Notes
 **monitorName** | **String** |  | 
 **billedAt** | [**DateTime**](DateTime.md) |  | 
 **numAccounts** | **int** |  | 
-**creditsDeducted** | **num** |  | 
+**creditsDeducted** | **double** |  | 
 **tierLabel** | **String** |  | 
-**rateApplied** | **num** |  | 
+**rateApplied** | **double** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

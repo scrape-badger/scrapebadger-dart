@@ -15,7 +15,7 @@ part 'git_hub_named_link.g.dart';
 /// Properties:
 /// * [name] 
 /// * [link] 
-/// * [repositoryCount] 
+/// * [repositoryCount] - Star lists only: how many repositories the list holds.
 @BuiltValue()
 abstract class GitHubNamedLink implements Built<GitHubNamedLink, GitHubNamedLinkBuilder> {
   @BuiltValueField(wireName: r'name')
@@ -24,6 +24,7 @@ abstract class GitHubNamedLink implements Built<GitHubNamedLink, GitHubNamedLink
   @BuiltValueField(wireName: r'link')
   String get link;
 
+  /// Star lists only: how many repositories the list holds.
   @BuiltValueField(wireName: r'repository_count')
   int? get repositoryCount;
 

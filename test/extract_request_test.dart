@@ -13,11 +13,13 @@ void main() {
       // TODO
     });
 
+    // CSS selector to wait for before capturing (browser render).
     // String waitFor
     test('to test the property `waitFor`', () async {
       // TODO
     });
 
+    // Proxy exit country (ISO code).
     // String country
     test('to test the property `country`', () async {
       // TODO
@@ -29,16 +31,19 @@ void main() {
       // TODO
     });
 
-    // BuiltMap<String, ExtractRequestExtractRulesValue> extractRules
+    // Field -> CSS/XPath selector, e.g. {\"title\": \"h1\", \"links\": {\"selector\": \"a::attr(href)\", \"all\": true}}. A selector starting with \"/\" or \"(\" is XPath.
+    // BuiltMap<String, JsonObject> extractRules
     test('to test the property `extractRules`', () async {
       // TODO
     });
 
+    // Field -> description for the AI, e.g. {\"price\": \"product price\"}.
     // BuiltMap<String, String> aiExtractRules
     test('to test the property `aiExtractRules`', () async {
       // TODO
     });
 
+    // Freeform question about the page.
     // String aiQuery
     test('to test the property `aiQuery`', () async {
       // TODO

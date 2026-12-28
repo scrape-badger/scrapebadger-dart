@@ -59,7 +59,7 @@ abstract class AllegroSellerSummary implements Built<AllegroSellerSummary, Alleg
   int get uniqueNotRecommended;
 
   @BuiltValueField(wireName: r'recommended_percent')
-  num? get recommendedPercent;
+  double? get recommendedPercent;
 
   @BuiltValueField(wireName: r'received')
   int get received;
@@ -83,7 +83,7 @@ abstract class AllegroSellerSummary implements Built<AllegroSellerSummary, Alleg
   String? get createdAt;
 
   @BuiltValueField(wireName: r'created_utc')
-  num? get createdUtc;
+  double? get createdUtc;
 
   AllegroSellerSummary._();
 
@@ -156,7 +156,7 @@ class _$AllegroSellerSummarySerializer implements PrimitiveSerializer<AllegroSel
     yield r'recommended_percent';
     yield object.recommendedPercent == null ? null : serializers.serialize(
       object.recommendedPercent,
-      specifiedType: const FullType.nullable(num),
+      specifiedType: const FullType.nullable(double),
     );
     yield r'received';
     yield serializers.serialize(
@@ -196,7 +196,7 @@ class _$AllegroSellerSummarySerializer implements PrimitiveSerializer<AllegroSel
     yield r'created_utc';
     yield object.createdUtc == null ? null : serializers.serialize(
       object.createdUtc,
-      specifiedType: const FullType.nullable(num),
+      specifiedType: const FullType.nullable(double),
     );
   }
 
@@ -289,8 +289,8 @@ class _$AllegroSellerSummarySerializer implements PrimitiveSerializer<AllegroSel
         case r'recommended_percent':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.recommendedPercent = valueDes;
           break;
@@ -350,8 +350,8 @@ class _$AllegroSellerSummarySerializer implements PrimitiveSerializer<AllegroSel
         case r'created_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.createdUtc = valueDes;
           break;

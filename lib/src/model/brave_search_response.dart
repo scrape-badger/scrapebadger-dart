@@ -5,7 +5,6 @@
 // ignore_for_file: unused_element
 import 'package:scrapebadger/src/model/brave_result.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:scrapebadger/src/model/next_page.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -67,7 +66,7 @@ abstract class BraveSearchResponse implements Built<BraveSearchResponse, BraveSe
   String get fetchedAt;
 
   @BuiltValueField(wireName: r'fetched_utc')
-  num get fetchedUtc;
+  double get fetchedUtc;
 
   @BuiltValueField(wireName: r'page')
   int get page;
@@ -76,10 +75,10 @@ abstract class BraveSearchResponse implements Built<BraveSearchResponse, BraveSe
   bool get hasNext;
 
   @BuiltValueField(wireName: r'next_page')
-  NextPage? get nextPage;
+  int? get nextPage;
 
   @BuiltValueField(wireName: r'faq')
-  BuiltList<BuiltMap<String, JsonObject?>?>? get faq;
+  BuiltList<BuiltMap<String, JsonObject?>>? get faq;
 
   @BuiltValueField(wireName: r'discussions')
   BuiltList<BraveResult>? get discussions;
@@ -170,7 +169,7 @@ class _$BraveSearchResponseSerializer implements PrimitiveSerializer<BraveSearch
     yield r'fetched_utc';
     yield serializers.serialize(
       object.fetchedUtc,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
     yield r'page';
     yield serializers.serialize(
@@ -186,14 +185,14 @@ class _$BraveSearchResponseSerializer implements PrimitiveSerializer<BraveSearch
       yield r'next_page';
       yield serializers.serialize(
         object.nextPage,
-        specifiedType: const FullType.nullable(NextPage),
+        specifiedType: const FullType.nullable(int),
       );
     }
     if (object.faq != null) {
       yield r'faq';
       yield serializers.serialize(
         object.faq,
-        specifiedType: const FullType(BuiltList, [FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+        specifiedType: const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
       );
     }
     if (object.discussions != null) {
@@ -327,8 +326,8 @@ class _$BraveSearchResponseSerializer implements PrimitiveSerializer<BraveSearch
         case r'fetched_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.fetchedUtc = valueDes;
           break;
         case r'page':
@@ -348,16 +347,16 @@ class _$BraveSearchResponseSerializer implements PrimitiveSerializer<BraveSearch
         case r'next_page':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(NextPage),
-          ) as NextPage?;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
           if (valueDes == null) continue;
-          result.nextPage.replace(valueDes);
+          result.nextPage = valueDes;
           break;
         case r'faq':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
-          ) as BuiltList<BuiltMap<String, JsonObject?>?>;
+            specifiedType: const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+          ) as BuiltList<BuiltMap<String, JsonObject?>>;
           result.faq.replace(valueDes);
           break;
         case r'discussions':

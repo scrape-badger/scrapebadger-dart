@@ -12,7 +12,7 @@ void main() {
       // TODO
     });
 
-    // num percentage
+    // double percentage
     test('to test the property `percentage`', () async {
       // TODO
     });

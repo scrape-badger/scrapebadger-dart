@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **additionalSponsoringCount** | **int** |  | [optional] 
 **achievements** | [**BuiltList&lt;GitHubAchievement&gt;**](GitHubAchievement.md) |  | [optional] 
 **highlights** | [**BuiltList&lt;GitHubTextLink&gt;**](GitHubTextLink.md) |  | [optional] 
-**contributions** | [**GitHubContributions**](GitHubContributions.md) |  | [optional] 
+**contributions** | [**GitHubContributions**](GitHubContributions.md) | Public user overview only; omitted for organizations and other tabs. | [optional] 
 **repositories** | [**BuiltList&lt;GitHubRepository&gt;**](GitHubRepository.md) |  | [optional] 
 **starredRepositories** | [**BuiltList&lt;GitHubRepository&gt;**](GitHubRepository.md) |  | [optional] 
 **starLists** | [**BuiltList&lt;GitHubNamedLink&gt;**](GitHubNamedLink.md) |  | [optional] 

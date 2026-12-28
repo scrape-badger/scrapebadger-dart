@@ -137,7 +137,7 @@ void main() {
     //
     // Resolve a town, postcode or coordinates to a Facebook Marketplace place id.  Facebook keys Marketplace by place, not coordinates, and only a place slug or numeric place id works as ``location``. Pass the returned ``place_id`` as ``location`` on Marketplace search/category to centre results anywhere, not just the preset catalogue. Postcodes resolve exactly; a bare town name in an ambiguous country is best paired with ``country`` (e.g. ``gb``).
     //
-    //Future<JsonObject> facebookResolveATownPostcodeToAMarketplaceLocation({ String query, num latitude, num longitude, String country, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> facebookResolveATownPostcodeToAMarketplaceLocation({ String query, double latitude, double longitude, String country, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test facebookResolveATownPostcodeToAMarketplaceLocation', () async {
       // TODO
     });

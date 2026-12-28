@@ -7,7 +7,7 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(AllegroOpinion, () {
-    // num rating
+    // double rating
     test('to test the property `rating`', () async {
       // TODO
     });
@@ -22,7 +22,7 @@ void main() {
       // TODO
     });
 
-    // num publishedUtc
+    // double publishedUtc
     test('to test the property `publishedUtc`', () async {
       // TODO
     });
@@ -32,12 +32,12 @@ void main() {
       // TODO
     });
 
-    // num helpfulPercent
+    // double helpfulPercent
     test('to test the property `helpfulPercent`', () async {
       // TODO
     });
 
-    // num unhelpfulPercent
+    // double unhelpfulPercent
     test('to test the property `unhelpfulPercent`', () async {
       // TODO
     });

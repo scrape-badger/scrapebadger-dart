@@ -95,7 +95,7 @@ abstract class YelpSearchResponse implements Built<YelpSearchResponse, YelpSearc
   String get fetchedAt;
 
   @BuiltValueField(wireName: r'fetched_utc')
-  num get fetchedUtc;
+  double get fetchedUtc;
 
   YelpSearchResponse._();
 
@@ -217,7 +217,7 @@ class _$YelpSearchResponseSerializer implements PrimitiveSerializer<YelpSearchRe
     yield r'fetched_utc';
     yield serializers.serialize(
       object.fetchedUtc,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
   }
 
@@ -374,8 +374,8 @@ class _$YelpSearchResponseSerializer implements PrimitiveSerializer<YelpSearchRe
         case r'fetched_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.fetchedUtc = valueDes;
           break;
         default:

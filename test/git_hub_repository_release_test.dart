@@ -22,12 +22,12 @@ void main() {
       // TODO
     });
 
-    // String publishedAt
+    // DateTime publishedAt
     test('to test the property `publishedAt`', () async {
       // TODO
     });
 
-    // num publishedUtc
+    // double publishedUtc
     test('to test the property `publishedUtc`', () async {
       // TODO
     });

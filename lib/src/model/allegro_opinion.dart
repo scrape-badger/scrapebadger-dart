@@ -36,7 +36,7 @@ part 'allegro_opinion.g.dart';
 @BuiltValue()
 abstract class AllegroOpinion implements Built<AllegroOpinion, AllegroOpinionBuilder> {
   @BuiltValueField(wireName: r'rating')
-  num get rating;
+  double get rating;
 
   @BuiltValueField(wireName: r'body')
   String get body;
@@ -45,16 +45,16 @@ abstract class AllegroOpinion implements Built<AllegroOpinion, AllegroOpinionBui
   String get publishedAt;
 
   @BuiltValueField(wireName: r'published_utc')
-  num get publishedUtc;
+  double get publishedUtc;
 
   @BuiltValueField(wireName: r'feature_mentions')
   BuiltList<AllegroFeatureMention>? get featureMentions;
 
   @BuiltValueField(wireName: r'helpful_percent')
-  num? get helpfulPercent;
+  double? get helpfulPercent;
 
   @BuiltValueField(wireName: r'unhelpful_percent')
-  num? get unhelpfulPercent;
+  double? get unhelpfulPercent;
 
   @BuiltValueField(wireName: r'flags')
   BuiltList<String> get flags;
@@ -121,7 +121,7 @@ class _$AllegroOpinionSerializer implements PrimitiveSerializer<AllegroOpinion> 
     yield r'rating';
     yield serializers.serialize(
       object.rating,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
     yield r'body';
     yield serializers.serialize(
@@ -136,7 +136,7 @@ class _$AllegroOpinionSerializer implements PrimitiveSerializer<AllegroOpinion> 
     yield r'published_utc';
     yield serializers.serialize(
       object.publishedUtc,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
     if (object.featureMentions != null) {
       yield r'feature_mentions';
@@ -149,14 +149,14 @@ class _$AllegroOpinionSerializer implements PrimitiveSerializer<AllegroOpinion> 
       yield r'helpful_percent';
       yield serializers.serialize(
         object.helpfulPercent,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.unhelpfulPercent != null) {
       yield r'unhelpful_percent';
       yield serializers.serialize(
         object.unhelpfulPercent,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     yield r'flags';
@@ -250,8 +250,8 @@ class _$AllegroOpinionSerializer implements PrimitiveSerializer<AllegroOpinion> 
         case r'rating':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.rating = valueDes;
           break;
         case r'body':
@@ -271,8 +271,8 @@ class _$AllegroOpinionSerializer implements PrimitiveSerializer<AllegroOpinion> 
         case r'published_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.publishedUtc = valueDes;
           break;
         case r'feature_mentions':
@@ -285,16 +285,16 @@ class _$AllegroOpinionSerializer implements PrimitiveSerializer<AllegroOpinion> 
         case r'helpful_percent':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.helpfulPercent = valueDes;
           break;
         case r'unhelpful_percent':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.unhelpfulPercent = valueDes;
           break;

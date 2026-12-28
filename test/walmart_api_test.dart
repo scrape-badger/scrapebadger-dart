@@ -11,7 +11,7 @@ void main() {
     //
     // Browse a Walmart category. Same result shape as search.  No `sort`: Walmart's browse pages ignore it. Sort on `/search` instead.
     //
-    //Future<JsonObject> walmartBrowseACategory(String path, { int page, num minPrice, num maxPrice, String facet, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> walmartBrowseACategory(String path, { int page, double minPrice, double maxPrice, String facet, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test walmartBrowseACategory', () async {
       // TODO
     });
@@ -20,7 +20,7 @@ void main() {
     //
     // Walmart's current deals, rollbacks and clearance.
     //
-    //Future<JsonObject> walmartDealsRollbacksAndClearance({ int page, num minPrice, num maxPrice, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> walmartDealsRollbacksAndClearance({ int page, double minPrice, double maxPrice, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test walmartDealsRollbacksAndClearance', () async {
       // TODO
     });
@@ -83,7 +83,7 @@ void main() {
     //
     // Search walmart.com. ~40-60 organic products per page; ad tiles are dropped.
     //
-    //Future<JsonObject> walmartSearchProducts(String query, { int page, String sort, num minPrice, num maxPrice, String facet, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> walmartSearchProducts(String query, { int page, String sort, double minPrice, double maxPrice, String facet, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test walmartSearchProducts', () async {
       // TODO
     });

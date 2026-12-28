@@ -4,7 +4,6 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
-import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -14,21 +13,23 @@ part 'screenshot_request.g.dart';
 ///
 /// Properties:
 /// * [url] - The page to fetch.
-/// * [waitFor] 
-/// * [country] 
+/// * [waitFor] - CSS selector to wait for before capturing (browser render).
+/// * [country] - Proxy exit country (ISO code).
 /// * [proxyTier] - Proxy pool: simple, premium or ultra.
 /// * [fullPage] - Capture the whole scrollable page instead of the viewport.
-/// * [width] 
-/// * [height] 
+/// * [width] - Viewport width in pixels.
+/// * [height] - Viewport height in pixels.
 @BuiltValue()
 abstract class ScreenshotRequest implements Built<ScreenshotRequest, ScreenshotRequestBuilder> {
   /// The page to fetch.
   @BuiltValueField(wireName: r'url')
   String get url;
 
+  /// CSS selector to wait for before capturing (browser render).
   @BuiltValueField(wireName: r'wait_for')
   String? get waitFor;
 
+  /// Proxy exit country (ISO code).
   @BuiltValueField(wireName: r'country')
   String? get country;
 
@@ -41,9 +42,11 @@ abstract class ScreenshotRequest implements Built<ScreenshotRequest, ScreenshotR
   @BuiltValueField(wireName: r'full_page')
   bool? get fullPage;
 
+  /// Viewport width in pixels.
   @BuiltValueField(wireName: r'width')
   int? get width;
 
+  /// Viewport height in pixels.
   @BuiltValueField(wireName: r'height')
   int? get height;
 

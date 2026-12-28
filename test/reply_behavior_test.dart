@@ -8,12 +8,12 @@ void main() {
 
   group(ReplyBehavior, () {
     // Share of negative reviews replied to, 0-100.
-    // num replyPercentage
+    // double replyPercentage
     test('to test the property `replyPercentage`', () async {
       // TODO
     });
 
-    // num averageDaysToReply
+    // double averageDaysToReply
     test('to test the property `averageDaysToReply`', () async {
       // TODO
     });

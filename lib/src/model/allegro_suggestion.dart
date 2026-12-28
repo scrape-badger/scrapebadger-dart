@@ -30,7 +30,7 @@ abstract class AllegroSuggestion implements Built<AllegroSuggestion, AllegroSugg
   String? get imageSize;
 
   @BuiltValueField(wireName: r'image_aspect')
-  num? get imageAspect;
+  double? get imageAspect;
 
   @BuiltValueField(wireName: r'group_type')
   String get groupType;
@@ -96,7 +96,7 @@ class _$AllegroSuggestionSerializer implements PrimitiveSerializer<AllegroSugges
       yield r'image_aspect';
       yield serializers.serialize(
         object.imageAspect,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     yield r'group_type';
@@ -174,8 +174,8 @@ class _$AllegroSuggestionSerializer implements PrimitiveSerializer<AllegroSugges
         case r'image_aspect':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.imageAspect = valueDes;
           break;

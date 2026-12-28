@@ -22,7 +22,7 @@ part 'reviews_response.g.dart';
 /// * [totalPages] - Pages reachable, at most 10.
 /// * [totalReviews] - Reviews matching the filters.
 /// * [hasMore] 
-/// * [filters] - The filters Trustpilot applied.
+/// * [filters] 
 @BuiltValue()
 abstract class ReviewsResponse implements Built<ReviewsResponse, ReviewsResponseBuilder> {
   @BuiltValueField(wireName: r'business')
@@ -45,7 +45,6 @@ abstract class ReviewsResponse implements Built<ReviewsResponse, ReviewsResponse
   @BuiltValueField(wireName: r'has_more')
   bool get hasMore;
 
-  /// The filters Trustpilot applied.
   @BuiltValueField(wireName: r'filters')
   AppliedFilters get filters;
 

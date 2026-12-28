@@ -17,10 +17,10 @@ Name | Type | Description | Notes
 **queryInfo** | [**BuiltMap&lt;String, JsonObject&gt;**](JsonObject.md) | How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`. | 
 **sourceUrl** | **String** | The Brave Search results page for the same request. | 
 **fetchedAt** | **String** |  | 
-**fetchedUtc** | **num** |  | 
+**fetchedUtc** | **double** |  | 
 **page** | **int** |  | 
 **hasNext** | **bool** |  | 
-**nextPage** | [**NextPage**](NextPage.md) |  | [optional] 
+**nextPage** | **int** |  | [optional] 
 **faq** | [**BuiltList&lt;BuiltMap&lt;String, JsonObject&gt;&gt;**](BuiltMap.md) |  | [optional] 
 **discussions** | [**BuiltList&lt;BraveResult&gt;**](BraveResult.md) |  | [optional] 
 **videos** | [**BuiltList&lt;BraveResult&gt;**](BraveResult.md) |  | [optional] 

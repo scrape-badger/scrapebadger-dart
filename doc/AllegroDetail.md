@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **seller** | **String** |  | 
 **sellerId** | **String** |  | 
 **superSeller** | **bool** |  | 
-**rating** | **num** |  | 
+**rating** | **double** |  | 
 **ratingCount** | **int** |  | 
 **parameters** | [**BuiltMap&lt;String, BuiltList&lt;String&gt;&gt;**](BuiltList.md) |  | 
 **offerStatus** | **String** |  | [optional] [default to '']
@@ -41,14 +41,14 @@ Name | Type | Description | Notes
 **sellerCompanyVerified** | **bool** |  | [optional] 
 **sellerPositiveCountLastYear** | **int** |  | [optional] 
 **sellerNegativeCountLastYear** | **int** |  | [optional] 
-**sellerPositivePercentLastYear** | **num** |  | [optional] 
-**sellerNegativePercentLastYear** | **num** |  | [optional] 
+**sellerPositivePercentLastYear** | **double** |  | [optional] 
+**sellerNegativePercentLastYear** | **double** |  | [optional] 
 **startedAt** | **String** |  | [optional] 
-**startedUtc** | **num** |  | [optional] 
+**startedUtc** | **double** |  | [optional] 
 **endingAt** | **String** |  | [optional] 
-**endingUtc** | **num** |  | [optional] 
+**endingUtc** | **double** |  | [optional] 
 **endedAt** | **String** |  | [optional] 
-**endedUtc** | **num** |  | [optional] 
+**endedUtc** | **double** |  | [optional] 
 **productName** | **String** |  | [optional] [default to '']
 **sellerLogo** | **String** |  | [optional] [default to '']
 **pharmacy** | **bool** |  | [optional] 

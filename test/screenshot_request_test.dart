@@ -13,11 +13,13 @@ void main() {
       // TODO
     });
 
+    // CSS selector to wait for before capturing (browser render).
     // String waitFor
     test('to test the property `waitFor`', () async {
       // TODO
     });
 
+    // Proxy exit country (ISO code).
     // String country
     test('to test the property `country`', () async {
       // TODO
@@ -35,11 +37,13 @@ void main() {
       // TODO
     });
 
+    // Viewport width in pixels.
     // int width
     test('to test the property `width`', () async {
       // TODO
     });
 
+    // Viewport height in pixels.
     // int height
     test('to test the property `height`', () async {
       // TODO

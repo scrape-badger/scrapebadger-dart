@@ -15,13 +15,13 @@ part 'webhook_event.g.dart';
 /// Properties:
 /// * [event] 
 /// * [requestId] 
-/// * [batchId] 
+/// * [batchId] - Set for an item of `POST /v1/batch`.
 /// * [status] - The call's own HTTP status.
 /// * [headers] - The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms).
 /// * [resultUrl] 
 /// * [resultExpiresAt] - Unix time.
 /// * [bodySize] 
-/// * [body] 
+/// * [body] - The call's body: parsed JSON for a JSON response, else text; null when omitted.
 /// * [bodyOmitted] - Present (true) when the body was over 1 MB: fetch `result_url`.
 /// * [attempt] 
 /// * [sentAt] - Unix time of this attempt.
@@ -32,8 +32,9 @@ abstract class WebhookEvent implements Built<WebhookEvent, WebhookEventBuilder> 
   // enum eventEnum {  request.completed,  };
 
   @BuiltValueField(wireName: r'request_id')
-  String? get requestId;
+  String get requestId;
 
+  /// Set for an item of `POST /v1/batch`.
   @BuiltValueField(wireName: r'batch_id')
   String? get batchId;
 
@@ -43,18 +44,19 @@ abstract class WebhookEvent implements Built<WebhookEvent, WebhookEventBuilder> 
 
   /// The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms).
   @BuiltValueField(wireName: r'headers')
-  BuiltMap<String, String?> get headers;
+  BuiltMap<String, String> get headers;
 
   @BuiltValueField(wireName: r'result_url')
-  String? get resultUrl;
+  String get resultUrl;
 
   /// Unix time.
   @BuiltValueField(wireName: r'result_expires_at')
   int get resultExpiresAt;
 
   @BuiltValueField(wireName: r'body_size')
-  int? get bodySize;
+  int get bodySize;
 
+  /// The call's body: parsed JSON for a JSON response, else text; null when omitted.
   @BuiltValueField(wireName: r'body')
   JsonObject? get body;
 
@@ -63,7 +65,7 @@ abstract class WebhookEvent implements Built<WebhookEvent, WebhookEventBuilder> 
   bool? get bodyOmitted;
 
   @BuiltValueField(wireName: r'attempt')
-  int? get attempt;
+  int get attempt;
 
   /// Unix time of this attempt.
   @BuiltValueField(wireName: r'sent_at')
@@ -98,9 +100,9 @@ class _$WebhookEventSerializer implements PrimitiveSerializer<WebhookEvent> {
       specifiedType: const FullType(WebhookEventEventEnum),
     );
     yield r'request_id';
-    yield object.requestId == null ? null : serializers.serialize(
+    yield serializers.serialize(
       object.requestId,
-      specifiedType: const FullType.nullable(String),
+      specifiedType: const FullType(String),
     );
     yield r'batch_id';
     yield object.batchId == null ? null : serializers.serialize(
@@ -115,12 +117,12 @@ class _$WebhookEventSerializer implements PrimitiveSerializer<WebhookEvent> {
     yield r'headers';
     yield serializers.serialize(
       object.headers,
-      specifiedType: const FullType(BuiltMap, [FullType(String), FullType.nullable(String)]),
+      specifiedType: const FullType(BuiltMap, [FullType(String), FullType(String)]),
     );
     yield r'result_url';
-    yield object.resultUrl == null ? null : serializers.serialize(
+    yield serializers.serialize(
       object.resultUrl,
-      specifiedType: const FullType.nullable(String),
+      specifiedType: const FullType(String),
     );
     yield r'result_expires_at';
     yield serializers.serialize(
@@ -128,9 +130,9 @@ class _$WebhookEventSerializer implements PrimitiveSerializer<WebhookEvent> {
       specifiedType: const FullType(int),
     );
     yield r'body_size';
-    yield object.bodySize == null ? null : serializers.serialize(
+    yield serializers.serialize(
       object.bodySize,
-      specifiedType: const FullType.nullable(int),
+      specifiedType: const FullType(int),
     );
     yield r'body';
     yield object.body == null ? null : serializers.serialize(
@@ -145,9 +147,9 @@ class _$WebhookEventSerializer implements PrimitiveSerializer<WebhookEvent> {
       );
     }
     yield r'attempt';
-    yield object.attempt == null ? null : serializers.serialize(
+    yield serializers.serialize(
       object.attempt,
-      specifiedType: const FullType.nullable(int),
+      specifiedType: const FullType(int),
     );
     yield r'sent_at';
     yield serializers.serialize(
@@ -187,9 +189,8 @@ class _$WebhookEventSerializer implements PrimitiveSerializer<WebhookEvent> {
         case r'request_id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.requestId = valueDes;
           break;
         case r'batch_id':
@@ -210,16 +211,15 @@ class _$WebhookEventSerializer implements PrimitiveSerializer<WebhookEvent> {
         case r'headers':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltMap, [FullType(String), FullType.nullable(String)]),
-          ) as BuiltMap<String, String?>;
+            specifiedType: const FullType(BuiltMap, [FullType(String), FullType(String)]),
+          ) as BuiltMap<String, String>;
           result.headers.replace(valueDes);
           break;
         case r'result_url':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.resultUrl = valueDes;
           break;
         case r'result_expires_at':
@@ -232,9 +232,8 @@ class _$WebhookEventSerializer implements PrimitiveSerializer<WebhookEvent> {
         case r'body_size':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(int),
-          ) as int?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(int),
+          ) as int;
           result.bodySize = valueDes;
           break;
         case r'body':
@@ -255,9 +254,8 @@ class _$WebhookEventSerializer implements PrimitiveSerializer<WebhookEvent> {
         case r'attempt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(int),
-          ) as int?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(int),
+          ) as int;
           result.attempt = valueDes;
           break;
         case r'sent_at':

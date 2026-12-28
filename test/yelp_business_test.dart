@@ -40,7 +40,7 @@ void main() {
       // TODO
     });
 
-    // num rating
+    // double rating
     test('to test the property `rating`', () async {
       // TODO
     });
@@ -50,6 +50,7 @@ void main() {
       // TODO
     });
 
+    // Price symbols as shown, e.g. $$.
     // String price
     test('to test the property `price`', () async {
       // TODO
@@ -70,6 +71,7 @@ void main() {
       // TODO
     });
 
+    // Street line as shown on the card.
     // String address
     test('to test the property `address`', () async {
       // TODO
@@ -80,6 +82,7 @@ void main() {
       // TODO
     });
 
+    // Shown on sponsored cards only.
     // String phone
     test('to test the property `phone`', () async {
       // TODO
@@ -95,6 +98,7 @@ void main() {
       // TODO
     });
 
+    // Short excerpt, not a full review.
     // String snippet
     test('to test the property `snippet`', () async {
       // TODO
@@ -140,6 +144,7 @@ void main() {
       // TODO
     });
 
+    // Ads only: Yelp's ad slot.
     // String adPlacement
     test('to test the property `adPlacement`', () async {
       // TODO

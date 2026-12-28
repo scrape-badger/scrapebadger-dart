@@ -42,6 +42,7 @@ void main() {
       // TODO
     });
 
+    // Date of the experience.
     // String experiencedAt
     test('to test the property `experiencedAt`', () async {
       // TODO
@@ -57,6 +58,7 @@ void main() {
       // TODO
     });
 
+    // How the review was collected, e.g. Organic, Invitation.
     // String source_
     test('to test the property `source_`', () async {
       // TODO
@@ -82,6 +84,7 @@ void main() {
       // TODO
     });
 
+    // The business's public reply.
     // Reply reply
     test('to test the property `reply`', () async {
       // TODO

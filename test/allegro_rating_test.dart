@@ -27,7 +27,7 @@ void main() {
       // TODO
     });
 
-    // num editedUtc
+    // double editedUtc
     test('to test the property `editedUtc`', () async {
       // TODO
     });
@@ -87,7 +87,7 @@ void main() {
       // TODO
     });
 
-    // num createdUtc
+    // double createdUtc
     test('to test the property `createdUtc`', () async {
       // TODO
     });
@@ -97,7 +97,7 @@ void main() {
       // TODO
     });
 
-    // num updatedUtc
+    // double updatedUtc
     test('to test the property `updatedUtc`', () async {
       // TODO
     });

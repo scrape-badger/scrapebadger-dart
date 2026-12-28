@@ -47,12 +47,12 @@ void main() {
       // TODO
     });
 
-    // num creditsPerAccountPerDay
+    // double creditsPerAccountPerDay
     test('to test the property `creditsPerAccountPerDay`', () async {
       // TODO
     });
 
-    // num estimatedCreditsPerDay
+    // double estimatedCreditsPerDay
     test('to test the property `estimatedCreditsPerDay`', () async {
       // TODO
     });

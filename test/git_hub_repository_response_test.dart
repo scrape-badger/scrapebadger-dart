@@ -47,6 +47,7 @@ void main() {
       // TODO
     });
 
+    // Dependent owner account preview; not a repository or dependency tree.
     // BuiltList<GitHubRepositoryAccount> dependents
     test('to test the property `dependents`', () async {
       // TODO
@@ -67,6 +68,7 @@ void main() {
       // TODO
     });
 
+    // Whether supplemental public REST metadata was available.
     // bool metadataAvailable
     test('to test the property `metadataAvailable`', () async {
       // TODO

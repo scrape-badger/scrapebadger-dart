@@ -15,15 +15,15 @@ Name | Type | Description | Notes
 **rating** | **int** |  | 
 **language** | **String** |  | [optional] 
 **publishedAt** | **String** |  | [optional] 
-**experiencedAt** | **String** |  | [optional] 
+**experiencedAt** | **String** | Date of the experience. | [optional] 
 **updatedAt** | **String** |  | [optional] 
 **likes** | **int** |  | 
-**source_** | **String** |  | [optional] 
+**source_** | **String** | How the review was collected, e.g. Organic, Invitation. | [optional] 
 **isVerified** | **bool** |  | 
 **verificationLevel** | **String** |  | [optional] 
 **verificationSource** | **String** |  | [optional] 
 **consumer** | [**Consumer**](Consumer.md) |  | 
-**reply** | [**Reply**](Reply.md) |  | [optional] 
+**reply** | [**Reply**](Reply.md) | The business's public reply. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

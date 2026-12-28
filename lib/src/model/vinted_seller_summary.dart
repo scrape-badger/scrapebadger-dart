@@ -40,7 +40,7 @@ abstract class VintedSellerSummary implements Built<VintedSellerSummary, VintedS
   int? get feedbackCount;
 
   @BuiltValueField(wireName: r'feedback_reputation')
-  num? get feedbackReputation;
+  double? get feedbackReputation;
 
   @BuiltValueField(wireName: r'item_count')
   int? get itemCount;
@@ -119,7 +119,7 @@ class _$VintedSellerSummarySerializer implements PrimitiveSerializer<VintedSelle
       yield r'feedback_reputation';
       yield serializers.serialize(
         object.feedbackReputation,
-        specifiedType: const FullType(num),
+        specifiedType: const FullType(double),
       );
     }
     if (object.itemCount != null) {
@@ -212,8 +212,8 @@ class _$VintedSellerSummarySerializer implements PrimitiveSerializer<VintedSelle
         case r'feedback_reputation':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.feedbackReputation = valueDes;
           break;
         case r'item_count':

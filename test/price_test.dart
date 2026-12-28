@@ -37,7 +37,7 @@ void main() {
       // TODO
     });
 
-    // num discountPercentage
+    // double discountPercentage
     test('to test the property `discountPercentage`', () async {
       // TODO
     });

@@ -8,8 +8,8 @@ import 'package:scrapebadger/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**replyPercentage** | **num** | Share of negative reviews replied to, 0-100. | 
-**averageDaysToReply** | **num** |  | 
+**replyPercentage** | **double** | Share of negative reviews replied to, 0-100. | 
+**averageDaysToReply** | **double** |  | 
 **negativeReviewsCount** | **int** |  | 
 **negativeReviewsWithRepliesCount** | **int** |  | 
 **lastReplyToNegativeReviewAt** | **String** |  | [optional] 

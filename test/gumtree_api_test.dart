@@ -92,7 +92,7 @@ void main() {
     //
     // Search Gumtree listings in the UK, Australia or South Africa.  Up to 50 pages. Page size: uk 25, au 24 (plus up to 6 featured top ads), za 20.
     //
-    //Future<JsonObject> gumtreeSearchListings({ String query, String category, String location, num distance, int minPrice, int maxPrice, String sort, String sellerType, bool urgentOnly, bool withPhotos, String filters, int page, String market, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> gumtreeSearchListings({ String query, String category, String location, double distance, int minPrice, int maxPrice, String sort, String sellerType, bool urgentOnly, bool withPhotos, String filters, int page, String market, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test gumtreeSearchListings', () async {
       // TODO
     });

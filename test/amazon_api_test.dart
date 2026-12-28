@@ -137,7 +137,7 @@ void main() {
     //
     // Search the Amazon catalog with filters and sorting.
     //
-    //Future<JsonObject> amazonSearchAmazonProducts(String query, { String domain, int page, String sortBy, String category, num minPrice, num maxPrice, String zip, String language, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> amazonSearchAmazonProducts(String query, { String domain, int page, String sortBy, String category, double minPrice, double maxPrice, String zip, String language, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test amazonSearchAmazonProducts', () async {
       // TODO
     });

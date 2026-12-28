@@ -77,7 +77,8 @@ void main() {
       // TODO
     });
 
-    // num utcOffset
+    // Public profile UTC offset in hours.
+    // double utcOffset
     test('to test the property `utcOffset`', () async {
       // TODO
     });
@@ -122,6 +123,7 @@ void main() {
       // TODO
     });
 
+    // Exact when public metadata is available.
     // int followers
     test('to test the property `followers`', () async {
       // TODO
@@ -242,32 +244,32 @@ void main() {
       // TODO
     });
 
-    // String createdAt
+    // DateTime createdAt
     test('to test the property `createdAt`', () async {
       // TODO
     });
 
-    // num createdUtc
+    // double createdUtc
     test('to test the property `createdUtc`', () async {
       // TODO
     });
 
-    // String updatedAt
+    // DateTime updatedAt
     test('to test the property `updatedAt`', () async {
       // TODO
     });
 
-    // num updatedUtc
+    // double updatedUtc
     test('to test the property `updatedUtc`', () async {
       // TODO
     });
 
-    // String archivedAt
+    // DateTime archivedAt
     test('to test the property `archivedAt`', () async {
       // TODO
     });
 
-    // num archivedUtc
+    // double archivedUtc
     test('to test the property `archivedUtc`', () async {
       // TODO
     });

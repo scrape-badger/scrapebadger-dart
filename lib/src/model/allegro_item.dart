@@ -92,7 +92,7 @@ abstract class AllegroItem implements Built<AllegroItem, AllegroItemBuilder> {
   bool? get superSeller;
 
   @BuiltValueField(wireName: r'rating')
-  num? get rating;
+  double? get rating;
 
   @BuiltValueField(wireName: r'rating_count')
   int? get ratingCount;
@@ -167,7 +167,7 @@ abstract class AllegroItem implements Built<AllegroItem, AllegroItemBuilder> {
   String get sellerUrl;
 
   @BuiltValueField(wireName: r'positive_feedback_percent')
-  num? get positiveFeedbackPercent;
+  double? get positiveFeedbackPercent;
 
   @BuiltValueField(wireName: r'category_id')
   String get categoryId;
@@ -289,7 +289,7 @@ class _$AllegroItemSerializer implements PrimitiveSerializer<AllegroItem> {
     yield r'rating';
     yield object.rating == null ? null : serializers.serialize(
       object.rating,
-      specifiedType: const FullType.nullable(num),
+      specifiedType: const FullType.nullable(double),
     );
     yield r'rating_count';
     yield object.ratingCount == null ? null : serializers.serialize(
@@ -428,7 +428,7 @@ class _$AllegroItemSerializer implements PrimitiveSerializer<AllegroItem> {
     yield r'positive_feedback_percent';
     yield object.positiveFeedbackPercent == null ? null : serializers.serialize(
       object.positiveFeedbackPercent,
-      specifiedType: const FullType.nullable(num),
+      specifiedType: const FullType.nullable(double),
     );
     yield r'category_id';
     yield serializers.serialize(
@@ -595,8 +595,8 @@ class _$AllegroItemSerializer implements PrimitiveSerializer<AllegroItem> {
         case r'rating':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.rating = valueDes;
           break;
@@ -774,8 +774,8 @@ class _$AllegroItemSerializer implements PrimitiveSerializer<AllegroItem> {
         case r'positive_feedback_percent':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.positiveFeedbackPercent = valueDes;
           break;

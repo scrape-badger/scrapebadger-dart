@@ -23,16 +23,16 @@ part 'yelp_business.g.dart';
 /// * [url] 
 /// * [rating] 
 /// * [reviewCount] 
-/// * [price] 
+/// * [price] - Price symbols as shown, e.g. $$.
 /// * [priceLevel] 
 /// * [categories] 
 /// * [neighborhoods] 
-/// * [address] 
+/// * [address] - Street line as shown on the card.
 /// * [city] 
-/// * [phone] 
+/// * [phone] - Shown on sponsored cards only.
 /// * [timezone] 
 /// * [openingHours] 
-/// * [snippet] 
+/// * [snippet] - Short excerpt, not a full review.
 /// * [snippetType] 
 /// * [highlights] 
 /// * [tags] 
@@ -41,7 +41,7 @@ part 'yelp_business.g.dart';
 /// * [isServiceAreaBusiness] 
 /// * [isYelpGuaranteed] 
 /// * [hasVerifiedLicense] 
-/// * [adPlacement] 
+/// * [adPlacement] - Ads only: Yelp's ad slot.
 @BuiltValue()
 abstract class YelpBusiness implements Built<YelpBusiness, YelpBusinessBuilder> {
   /// 1-based place in Yelp's organic order across pages (page 2 starts at 11): Yelp's own number where it numbers the results; services searches are unnumbered and keep Yelp's order. For ads, the slot order.
@@ -66,11 +66,12 @@ abstract class YelpBusiness implements Built<YelpBusiness, YelpBusinessBuilder> 
   String get url;
 
   @BuiltValueField(wireName: r'rating')
-  num? get rating;
+  double? get rating;
 
   @BuiltValueField(wireName: r'review_count')
   int? get reviewCount;
 
+  /// Price symbols as shown, e.g. $$.
   @BuiltValueField(wireName: r'price')
   String? get price;
 
@@ -83,12 +84,14 @@ abstract class YelpBusiness implements Built<YelpBusiness, YelpBusinessBuilder> 
   @BuiltValueField(wireName: r'neighborhoods')
   BuiltList<String>? get neighborhoods;
 
+  /// Street line as shown on the card.
   @BuiltValueField(wireName: r'address')
   String? get address;
 
   @BuiltValueField(wireName: r'city')
   String? get city;
 
+  /// Shown on sponsored cards only.
   @BuiltValueField(wireName: r'phone')
   String? get phone;
 
@@ -98,6 +101,7 @@ abstract class YelpBusiness implements Built<YelpBusiness, YelpBusinessBuilder> 
   @BuiltValueField(wireName: r'opening_hours')
   BuiltList<YelpHours>? get openingHours;
 
+  /// Short excerpt, not a full review.
   @BuiltValueField(wireName: r'snippet')
   String? get snippet;
 
@@ -125,6 +129,7 @@ abstract class YelpBusiness implements Built<YelpBusiness, YelpBusinessBuilder> 
   @BuiltValueField(wireName: r'has_verified_license')
   bool? get hasVerifiedLicense;
 
+  /// Ads only: Yelp's ad slot.
   @BuiltValueField(wireName: r'ad_placement')
   String? get adPlacement;
 
@@ -185,7 +190,7 @@ class _$YelpBusinessSerializer implements PrimitiveSerializer<YelpBusiness> {
       yield r'rating';
       yield serializers.serialize(
         object.rating,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.reviewCount != null) {
@@ -396,8 +401,8 @@ class _$YelpBusinessSerializer implements PrimitiveSerializer<YelpBusiness> {
         case r'rating':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.rating = valueDes;
           break;

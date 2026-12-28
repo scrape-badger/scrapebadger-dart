@@ -11,7 +11,7 @@ void main() {
     //
     // List active listings within an eBay category.
     //
-    //Future<JsonObject> ebayBrowseACategory(String categoryId, { String domain, int page, int perPage, String sortBy, num minPrice, num maxPrice, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> ebayBrowseACategory(String categoryId, { String domain, int page, int perPage, String sortBy, double minPrice, double maxPrice, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test ebayBrowseACategory', () async {
       // TODO
     });
@@ -20,7 +20,7 @@ void main() {
     //
     // Search completed/sold listings — eBay's sold-price history.  Pass ``query``, ``seller`` or both. ``seller`` alone returns everything that seller sold, page by page, with no keyword needed.  eBay pads a short result set with \"results matching fewer words\" and counts only the exact ones in ``pagination.total_results``. Results come back in eBay's own ranking order with the exact matches first, and each one carries ``exact_match`` (true/false) so a price series can be built without parsing titles. An empty ``results`` with ``total_results: 0`` is eBay's own answer and costs 0 credits — a fetch failure is never a 200.  ``price`` is what the listing sold for, including the market's buyer-protection fee, as a local buyer sees it. It is ``null`` on one shape: an auction that also accepted offers (``bids`` set). eBay's sold index answers those with either the listing's start/Buy-It-Now price or the price it sold at, varying between identical requests with nothing to say which, so no number there is trustworthy — ``/v1/ebay/items/{item_id}`` carries the winning bid for them (before the fee). A listing that closed purely on an accepted Best Offer prices normally: eBay's sold index carries the listed price for it, not the accepted amount, so ``price`` is the listed one. ``/v1/ebay/items/{item_id}`` carries the accepted amount where eBay's item page publishes it (``best_offer_accepted``, ``price``, ``original_price``).
     //
-    //Future<JsonObject> ebayCompletedSoldListings({ String query, String seller, String domain, String categoryId, int page, int perPage, String sortBy, String condition, num minPrice, num maxPrice, String location, String language, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> ebayCompletedSoldListings({ String query, String seller, String domain, String categoryId, int page, int perPage, String sortBy, String condition, double minPrice, double maxPrice, String location, String language, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test ebayCompletedSoldListings', () async {
       // TODO
     });
@@ -128,7 +128,7 @@ void main() {
     //
     // Search an eBay marketplace for active listings.
     //
-    //Future<JsonObject> ebaySearchListings(String query, { String domain, String categoryId, int page, int perPage, String sortBy, String condition, String buyingFormat, num minPrice, num maxPrice, bool freeShipping, String location, String language, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> ebaySearchListings(String query, { String domain, String categoryId, int page, int perPage, String sortBy, String condition, String buyingFormat, double minPrice, double maxPrice, bool freeShipping, String location, String language, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test ebaySearchListings', () async {
       // TODO
     });

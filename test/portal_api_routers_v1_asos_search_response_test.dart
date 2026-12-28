@@ -12,12 +12,12 @@ void main() {
       // TODO
     });
 
-    // Searchterm searchTerm
+    // String searchTerm
     test('to test the property `searchTerm`', () async {
       // TODO
     });
 
-    // Categoryname categoryName
+    // String categoryName
     test('to test the property `categoryName`', () async {
       // TODO
     });
@@ -37,7 +37,7 @@ void main() {
       // TODO
     });
 
-    // NextOffset nextOffset
+    // int nextOffset
     test('to test the property `nextOffset`', () async {
       // TODO
     });

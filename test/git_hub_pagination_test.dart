@@ -22,6 +22,7 @@ void main() {
       // TODO
     });
 
+    // Opaque cursor for the stars tab only.
     // String nextPageToken
     test('to test the property `nextPageToken`', () async {
       // TODO

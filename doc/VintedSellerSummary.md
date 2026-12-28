@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **photoUrl** | **String** |  | [optional] 
 **business** | **bool** |  | [optional] [default to false]
 **feedbackCount** | **int** |  | [optional] [default to 0]
-**feedbackReputation** | **num** |  | [optional] [default to 0.0]
+**feedbackReputation** | **double** |  | [optional] [default to 0.0]
 **itemCount** | **int** |  | [optional] [default to 0]
 **location** | **String** |  | [optional] 
 **lastSeen** | **String** |  | [optional] 

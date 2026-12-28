@@ -25,8 +25,8 @@ part 'business.g.dart';
 /// * [trustpilotUrl] 
 /// * [websiteUrl] 
 /// * [logoUrl] 
-/// * [trustScore] 
-/// * [stars] 
+/// * [trustScore] - TrustScore, 1.0-5.0.
+/// * [stars] - Star rating shown, in half stars.
 /// * [reviewCount] 
 /// * [reviewCountLast12Months] 
 /// * [ratingDistribution] 
@@ -63,11 +63,13 @@ abstract class Business implements Built<Business, BusinessBuilder> {
   @BuiltValueField(wireName: r'logo_url')
   String? get logoUrl;
 
+  /// TrustScore, 1.0-5.0.
   @BuiltValueField(wireName: r'trust_score')
-  num? get trustScore;
+  double? get trustScore;
 
+  /// Star rating shown, in half stars.
   @BuiltValueField(wireName: r'stars')
-  num? get stars;
+  double? get stars;
 
   @BuiltValueField(wireName: r'review_count')
   int get reviewCount;
@@ -173,14 +175,14 @@ class _$BusinessSerializer implements PrimitiveSerializer<Business> {
       yield r'trust_score';
       yield serializers.serialize(
         object.trustScore,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.stars != null) {
       yield r'stars';
       yield serializers.serialize(
         object.stars,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     yield r'review_count';
@@ -333,16 +335,16 @@ class _$BusinessSerializer implements PrimitiveSerializer<Business> {
         case r'trust_score':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.trustScore = valueDes;
           break;
         case r'stars':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.stars = valueDes;
           break;

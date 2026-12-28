@@ -38,7 +38,7 @@ part 'auto_scout24_listing_detail.g.dart';
 /// * [variant] 
 /// * [version] 
 /// * [mileageKm] 
-/// * [firstRegistration] 
+/// * [firstRegistration] - Month precision, YYYY-MM; no invented day or timestamp.
 /// * [registrationYear] 
 /// * [registrationMonth] 
 /// * [powerKw] 
@@ -84,8 +84,8 @@ part 'auto_scout24_listing_detail.g.dart';
 /// * [warranty] 
 /// * [hasWarranty] 
 /// * [financingFlags] 
-/// * [financingAndInsurance] 
-/// * [onlinePurchase] 
+/// * [financingAndInsurance] - Summary of the financing, insurance and leasing offers shown on the listing (no tracking links).
+/// * [onlinePurchase] - Online-purchase (smyle) details; null for ordinary dealer listings.
 /// * [seals] 
 /// * [specialConditions] 
 /// * [searchResultType] 
@@ -120,16 +120,16 @@ abstract class AutoScout24ListingDetail implements Built<AutoScout24ListingDetai
   String? get currency;
 
   @BuiltValueField(wireName: r'price')
-  num? get price;
+  double? get price;
 
   @BuiltValueField(wireName: r'price_formatted')
   String? get priceFormatted;
 
   @BuiltValueField(wireName: r'net_price')
-  num? get netPrice;
+  double? get netPrice;
 
   @BuiltValueField(wireName: r'vat_rate')
-  num? get vatRate;
+  double? get vatRate;
 
   @BuiltValueField(wireName: r'is_vat_deductible')
   bool? get isVatDeductible;
@@ -144,7 +144,7 @@ abstract class AutoScout24ListingDetail implements Built<AutoScout24ListingDetai
   bool? get isFinalPrice;
 
   @BuiltValueField(wireName: r'median_price')
-  num? get medianPrice;
+  double? get medianPrice;
 
   @BuiltValueField(wireName: r'price_evaluation')
   int? get priceEvaluation;
@@ -173,6 +173,7 @@ abstract class AutoScout24ListingDetail implements Built<AutoScout24ListingDetai
   @BuiltValueField(wireName: r'mileage_km')
   int? get mileageKm;
 
+  /// Month precision, YYYY-MM; no invented day or timestamp.
   @BuiltValueField(wireName: r'first_registration')
   String? get firstRegistration;
 
@@ -183,10 +184,10 @@ abstract class AutoScout24ListingDetail implements Built<AutoScout24ListingDetai
   int? get registrationMonth;
 
   @BuiltValueField(wireName: r'power_kw')
-  num? get powerKw;
+  double? get powerKw;
 
   @BuiltValueField(wireName: r'power_hp')
-  num? get powerHp;
+  double? get powerHp;
 
   @BuiltValueField(wireName: r'displacement_cc')
   int? get displacementCc;
@@ -229,7 +230,7 @@ abstract class AutoScout24ListingDetail implements Built<AutoScout24ListingDetai
   bool? get isCoverImagePlaceholder;
 
   @BuiltValueField(wireName: r'cover_image_attractiveness')
-  num? get coverImageAttractiveness;
+  double? get coverImageAttractiveness;
 
   @BuiltValueField(wireName: r'youtube_link')
   String? get youtubeLink;
@@ -247,7 +248,7 @@ abstract class AutoScout24ListingDetail implements Built<AutoScout24ListingDetai
   JsonObject? get vehicleReport;
 
   @BuiltValueField(wireName: r'partner_integrations')
-  BuiltList<BuiltMap<String, JsonObject?>?>? get partnerIntegrations;
+  BuiltList<BuiltMap<String, JsonObject?>>? get partnerIntegrations;
 
   @BuiltValueField(wireName: r'seller')
   BuiltMap<String, JsonObject?>? get seller;
@@ -259,13 +260,13 @@ abstract class AutoScout24ListingDetail implements Built<AutoScout24ListingDetai
   BuiltMap<String, JsonObject?>? get ratings;
 
   @BuiltValueField(wireName: r'rating')
-  num? get rating;
+  double? get rating;
 
   @BuiltValueField(wireName: r'rating_count')
   int? get ratingCount;
 
   @BuiltValueField(wireName: r'recommend_percentage')
-  num? get recommendPercentage;
+  double? get recommendPercentage;
 
   @BuiltValueField(wireName: r'whatsapp_number')
   String? get whatsappNumber;
@@ -292,13 +293,13 @@ abstract class AutoScout24ListingDetail implements Built<AutoScout24ListingDetai
   String? get availableAt;
 
   @BuiltValueField(wireName: r'available_utc')
-  num? get availableUtc;
+  double? get availableUtc;
 
   @BuiltValueField(wireName: r'created_at')
   String? get createdAt;
 
   @BuiltValueField(wireName: r'created_utc')
-  num? get createdUtc;
+  double? get createdUtc;
 
   @BuiltValueField(wireName: r'leasing_details')
   JsonObject? get leasingDetails;
@@ -312,9 +313,11 @@ abstract class AutoScout24ListingDetail implements Built<AutoScout24ListingDetai
   @BuiltValueField(wireName: r'financing_flags')
   JsonObject? get financingFlags;
 
+  /// Summary of the financing, insurance and leasing offers shown on the listing (no tracking links).
   @BuiltValueField(wireName: r'financing_and_insurance')
   JsonObject? get financingAndInsurance;
 
+  /// Online-purchase (smyle) details; null for ordinary dealer listings.
   @BuiltValueField(wireName: r'online_purchase')
   JsonObject? get onlinePurchase;
 
@@ -419,7 +422,7 @@ class _$AutoScout24ListingDetailSerializer implements PrimitiveSerializer<AutoSc
       yield r'price';
       yield serializers.serialize(
         object.price,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.priceFormatted != null) {
@@ -433,14 +436,14 @@ class _$AutoScout24ListingDetailSerializer implements PrimitiveSerializer<AutoSc
       yield r'net_price';
       yield serializers.serialize(
         object.netPrice,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.vatRate != null) {
       yield r'vat_rate';
       yield serializers.serialize(
         object.vatRate,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.isVatDeductible != null) {
@@ -475,7 +478,7 @@ class _$AutoScout24ListingDetailSerializer implements PrimitiveSerializer<AutoSc
       yield r'median_price';
       yield serializers.serialize(
         object.medianPrice,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.priceEvaluation != null) {
@@ -566,14 +569,14 @@ class _$AutoScout24ListingDetailSerializer implements PrimitiveSerializer<AutoSc
       yield r'power_kw';
       yield serializers.serialize(
         object.powerKw,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.powerHp != null) {
       yield r'power_hp';
       yield serializers.serialize(
         object.powerHp,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.displacementCc != null) {
@@ -671,7 +674,7 @@ class _$AutoScout24ListingDetailSerializer implements PrimitiveSerializer<AutoSc
       yield r'cover_image_attractiveness';
       yield serializers.serialize(
         object.coverImageAttractiveness,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.youtubeLink != null) {
@@ -713,7 +716,7 @@ class _$AutoScout24ListingDetailSerializer implements PrimitiveSerializer<AutoSc
       yield r'partner_integrations';
       yield serializers.serialize(
         object.partnerIntegrations,
-        specifiedType: const FullType(BuiltList, [FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+        specifiedType: const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
       );
     }
     if (object.seller != null) {
@@ -741,7 +744,7 @@ class _$AutoScout24ListingDetailSerializer implements PrimitiveSerializer<AutoSc
       yield r'rating';
       yield serializers.serialize(
         object.rating,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.ratingCount != null) {
@@ -755,7 +758,7 @@ class _$AutoScout24ListingDetailSerializer implements PrimitiveSerializer<AutoSc
       yield r'recommend_percentage';
       yield serializers.serialize(
         object.recommendPercentage,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.whatsappNumber != null) {
@@ -818,7 +821,7 @@ class _$AutoScout24ListingDetailSerializer implements PrimitiveSerializer<AutoSc
       yield r'available_utc';
       yield serializers.serialize(
         object.availableUtc,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.createdAt != null) {
@@ -832,7 +835,7 @@ class _$AutoScout24ListingDetailSerializer implements PrimitiveSerializer<AutoSc
       yield r'created_utc';
       yield serializers.serialize(
         object.createdUtc,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.leasingDetails != null) {
@@ -1025,8 +1028,8 @@ class _$AutoScout24ListingDetailSerializer implements PrimitiveSerializer<AutoSc
         case r'price':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.price = valueDes;
           break;
@@ -1041,16 +1044,16 @@ class _$AutoScout24ListingDetailSerializer implements PrimitiveSerializer<AutoSc
         case r'net_price':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.netPrice = valueDes;
           break;
         case r'vat_rate':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.vatRate = valueDes;
           break;
@@ -1089,8 +1092,8 @@ class _$AutoScout24ListingDetailSerializer implements PrimitiveSerializer<AutoSc
         case r'median_price':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.medianPrice = valueDes;
           break;
@@ -1190,16 +1193,16 @@ class _$AutoScout24ListingDetailSerializer implements PrimitiveSerializer<AutoSc
         case r'power_kw':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.powerKw = valueDes;
           break;
         case r'power_hp':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.powerHp = valueDes;
           break;
@@ -1307,8 +1310,8 @@ class _$AutoScout24ListingDetailSerializer implements PrimitiveSerializer<AutoSc
         case r'cover_image_attractiveness':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.coverImageAttractiveness = valueDes;
           break;
@@ -1355,8 +1358,8 @@ class _$AutoScout24ListingDetailSerializer implements PrimitiveSerializer<AutoSc
         case r'partner_integrations':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
-          ) as BuiltList<BuiltMap<String, JsonObject?>?>;
+            specifiedType: const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+          ) as BuiltList<BuiltMap<String, JsonObject?>>;
           result.partnerIntegrations.replace(valueDes);
           break;
         case r'seller':
@@ -1383,8 +1386,8 @@ class _$AutoScout24ListingDetailSerializer implements PrimitiveSerializer<AutoSc
         case r'rating':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.rating = valueDes;
           break;
@@ -1399,8 +1402,8 @@ class _$AutoScout24ListingDetailSerializer implements PrimitiveSerializer<AutoSc
         case r'recommend_percentage':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.recommendPercentage = valueDes;
           break;
@@ -1469,8 +1472,8 @@ class _$AutoScout24ListingDetailSerializer implements PrimitiveSerializer<AutoSc
         case r'available_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.availableUtc = valueDes;
           break;
@@ -1485,8 +1488,8 @@ class _$AutoScout24ListingDetailSerializer implements PrimitiveSerializer<AutoSc
         case r'created_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.createdUtc = valueDes;
           break;

@@ -12,21 +12,23 @@ part 'webhook_test_response.g.dart';
 ///
 /// Properties:
 /// * [success] 
-/// * [statusCode] 
+/// * [statusCode] - HTTP status code from the webhook URL
 /// * [responseTimeMs] - Round-trip time in milliseconds
-/// * [error] 
+/// * [error] - Error message if delivery failed
 @BuiltValue()
 abstract class WebhookTestResponse implements Built<WebhookTestResponse, WebhookTestResponseBuilder> {
   @BuiltValueField(wireName: r'success')
   bool get success;
 
+  /// HTTP status code from the webhook URL
   @BuiltValueField(wireName: r'status_code')
   int? get statusCode;
 
   /// Round-trip time in milliseconds
   @BuiltValueField(wireName: r'response_time_ms')
-  num get responseTimeMs;
+  double get responseTimeMs;
 
+  /// Error message if delivery failed
   @BuiltValueField(wireName: r'error')
   String? get error;
 
@@ -68,7 +70,7 @@ class _$WebhookTestResponseSerializer implements PrimitiveSerializer<WebhookTest
     yield r'response_time_ms';
     yield serializers.serialize(
       object.responseTimeMs,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
     if (object.error != null) {
       yield r'error';
@@ -118,8 +120,8 @@ class _$WebhookTestResponseSerializer implements PrimitiveSerializer<WebhookTest
         case r'response_time_ms':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.responseTimeMs = valueDes;
           break;
         case r'error':

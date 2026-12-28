@@ -1,5 +1,5 @@
 name: scrapebadger
-version: 0.1.1
+version: 0.2.0
 description: Official Dart SDK for ScrapeBadger - unified web scraping API
 homepage: https://github.com/scrape-badger/scrapebadger-dart
 

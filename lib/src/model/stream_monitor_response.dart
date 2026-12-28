@@ -52,10 +52,10 @@ abstract class StreamMonitorResponse implements Built<StreamMonitorResponse, Str
   BuiltList<String>? get filterTypes;
 
   @BuiltValueField(wireName: r'credits_per_account_per_day')
-  num get creditsPerAccountPerDay;
+  double get creditsPerAccountPerDay;
 
   @BuiltValueField(wireName: r'estimated_credits_per_day')
-  num get estimatedCreditsPerDay;
+  double get estimatedCreditsPerDay;
 
   @BuiltValueField(wireName: r'pricing_tier')
   String get pricingTier;
@@ -132,12 +132,12 @@ class _$StreamMonitorResponseSerializer implements PrimitiveSerializer<StreamMon
     yield r'credits_per_account_per_day';
     yield serializers.serialize(
       object.creditsPerAccountPerDay,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
     yield r'estimated_credits_per_day';
     yield serializers.serialize(
       object.estimatedCreditsPerDay,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
     yield r'pricing_tier';
     yield serializers.serialize(
@@ -239,15 +239,15 @@ class _$StreamMonitorResponseSerializer implements PrimitiveSerializer<StreamMon
         case r'credits_per_account_per_day':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.creditsPerAccountPerDay = valueDes;
           break;
         case r'estimated_credits_per_day':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.estimatedCreditsPerDay = valueDes;
           break;
         case r'pricing_tier':

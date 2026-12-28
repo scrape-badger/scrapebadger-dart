@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **seller** | **String** |  | 
 **sellerId** | **String** |  | 
 **superSeller** | **bool** |  | 
-**rating** | **num** |  | 
+**rating** | **double** |  | 
 **ratingCount** | **int** |  | 
 **parameters** | [**BuiltMap&lt;String, BuiltList&lt;String&gt;&gt;**](BuiltList.md) |  | 
 **largeImage** | **String** |  | [optional] [default to '']
@@ -42,7 +42,7 @@ Name | Type | Description | Notes
 **images** | **BuiltList&lt;String&gt;** |  | 
 **company** | **bool** |  | 
 **sellerUrl** | **String** |  | 
-**positiveFeedbackPercent** | **num** |  | 
+**positiveFeedbackPercent** | **double** |  | 
 **categoryId** | **String** |  | 
 **categoryPath** | **BuiltList&lt;String&gt;** |  | 
 **navigationCategoryId** | **String** |  | 

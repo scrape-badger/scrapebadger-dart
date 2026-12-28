@@ -14,13 +14,14 @@ part 'google_resolve_response.g.dart';
 ///
 /// Properties:
 /// * [results] - One row for each result sent, in the order sent.
-/// * [retryAfterSeconds] 
+/// * [retryAfterSeconds] - The smallest `retry_after_seconds` among the rows that are not ready. Null when every row is resolved or failed.
 @BuiltValue()
 abstract class GoogleResolveResponse implements Built<GoogleResolveResponse, GoogleResolveResponseBuilder> {
   /// One row for each result sent, in the order sent.
   @BuiltValueField(wireName: r'results')
   BuiltList<GoogleResolveRow> get results;
 
+  /// The smallest `retry_after_seconds` among the rows that are not ready. Null when every row is resolved or failed.
   @BuiltValueField(wireName: r'retry_after_seconds')
   int? get retryAfterSeconds;
 

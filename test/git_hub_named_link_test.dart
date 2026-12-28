@@ -17,6 +17,7 @@ void main() {
       // TODO
     });
 
+    // Star lists only: how many repositories the list holds.
     // int repositoryCount
     test('to test the property `repositoryCount`', () async {
       // TODO

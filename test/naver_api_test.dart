@@ -308,7 +308,7 @@ void main() {
     //
     // Naver Place/Local search — places with category, road and lot-number addresses, phone, rating, review counts, opening status, coordinates and badges, plus the total match count.
     //
-    //Future<JsonObject> naverNaverPlaceLocalSearch(String query, { int start, int display, num x, num y, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> naverNaverPlaceLocalSearch(String query, { int start, int display, double x, double y, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test naverNaverPlaceLocalSearch', () async {
       // TODO
     });

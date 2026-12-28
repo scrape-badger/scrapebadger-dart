@@ -14,8 +14,8 @@ Name | Type | Description | Notes
 **trustpilotUrl** | **String** |  | 
 **websiteUrl** | **String** |  | [optional] 
 **logoUrl** | **String** |  | [optional] 
-**trustScore** | **num** |  | [optional] 
-**stars** | **num** |  | [optional] 
+**trustScore** | **double** |  | [optional] 
+**stars** | **double** |  | [optional] 
 **reviewCount** | **int** |  | 
 **countryCode** | **String** |  | [optional] 
 **isVerified** | **bool** |  | 

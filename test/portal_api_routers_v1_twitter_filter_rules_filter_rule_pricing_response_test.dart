@@ -7,12 +7,12 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse, () {
-    // num creditsPerEmptyCall
+    // double creditsPerEmptyCall
     test('to test the property `creditsPerEmptyCall`', () async {
       // TODO
     });
 
-    // num creditsPerTweetReturned
+    // double creditsPerTweetReturned
     test('to test the property `creditsPerTweetReturned`', () async {
       // TODO
     });

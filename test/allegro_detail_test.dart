@@ -52,7 +52,7 @@ void main() {
       // TODO
     });
 
-    // num rating
+    // double rating
     test('to test the property `rating`', () async {
       // TODO
     });
@@ -172,12 +172,12 @@ void main() {
       // TODO
     });
 
-    // num sellerPositivePercentLastYear
+    // double sellerPositivePercentLastYear
     test('to test the property `sellerPositivePercentLastYear`', () async {
       // TODO
     });
 
-    // num sellerNegativePercentLastYear
+    // double sellerNegativePercentLastYear
     test('to test the property `sellerNegativePercentLastYear`', () async {
       // TODO
     });
@@ -187,7 +187,7 @@ void main() {
       // TODO
     });
 
-    // num startedUtc
+    // double startedUtc
     test('to test the property `startedUtc`', () async {
       // TODO
     });
@@ -197,7 +197,7 @@ void main() {
       // TODO
     });
 
-    // num endingUtc
+    // double endingUtc
     test('to test the property `endingUtc`', () async {
       // TODO
     });
@@ -207,7 +207,7 @@ void main() {
       // TODO
     });
 
-    // num endedUtc
+    // double endedUtc
     test('to test the property `endedUtc`', () async {
       // TODO
     });

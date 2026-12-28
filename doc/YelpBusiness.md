@@ -14,18 +14,18 @@ Name | Type | Description | Notes
 **alias** | **String** | Business slug used in /biz/<alias>. | 
 **name** | **String** |  | 
 **url** | **String** |  | 
-**rating** | **num** |  | [optional] 
+**rating** | **double** |  | [optional] 
 **reviewCount** | **int** |  | [optional] 
-**price** | **String** |  | [optional] 
+**price** | **String** | Price symbols as shown, e.g. $$. | [optional] 
 **priceLevel** | **int** |  | [optional] 
 **categories** | [**BuiltList&lt;YelpCategory&gt;**](YelpCategory.md) |  | [optional] 
 **neighborhoods** | **BuiltList&lt;String&gt;** |  | [optional] 
-**address** | **String** |  | [optional] 
+**address** | **String** | Street line as shown on the card. | [optional] 
 **city** | **String** |  | [optional] 
-**phone** | **String** |  | [optional] 
+**phone** | **String** | Shown on sponsored cards only. | [optional] 
 **timezone** | **String** |  | [optional] 
 **openingHours** | [**BuiltList&lt;YelpHours&gt;**](YelpHours.md) |  | [optional] 
-**snippet** | **String** |  | [optional] 
+**snippet** | **String** | Short excerpt, not a full review. | [optional] 
 **snippetType** | **String** |  | [optional] 
 **highlights** | **BuiltList&lt;String&gt;** |  | [optional] 
 **tags** | **BuiltList&lt;String&gt;** |  | [optional] 
@@ -34,7 +34,7 @@ Name | Type | Description | Notes
 **isServiceAreaBusiness** | **bool** |  | [optional] 
 **isYelpGuaranteed** | **bool** |  | [optional] 
 **hasVerifiedLicense** | **bool** |  | [optional] 
-**adPlacement** | **String** |  | [optional] 
+**adPlacement** | **String** | Ads only: Yelp's ad slot. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

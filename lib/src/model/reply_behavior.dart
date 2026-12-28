@@ -22,10 +22,10 @@ part 'reply_behavior.g.dart';
 abstract class ReplyBehavior implements Built<ReplyBehavior, ReplyBehaviorBuilder> {
   /// Share of negative reviews replied to, 0-100.
   @BuiltValueField(wireName: r'reply_percentage')
-  num get replyPercentage;
+  double get replyPercentage;
 
   @BuiltValueField(wireName: r'average_days_to_reply')
-  num get averageDaysToReply;
+  double get averageDaysToReply;
 
   @BuiltValueField(wireName: r'negative_reviews_count')
   int get negativeReviewsCount;
@@ -62,12 +62,12 @@ class _$ReplyBehaviorSerializer implements PrimitiveSerializer<ReplyBehavior> {
     yield r'reply_percentage';
     yield serializers.serialize(
       object.replyPercentage,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
     yield r'average_days_to_reply';
     yield serializers.serialize(
       object.averageDaysToReply,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
     yield r'negative_reviews_count';
     yield serializers.serialize(
@@ -112,15 +112,15 @@ class _$ReplyBehaviorSerializer implements PrimitiveSerializer<ReplyBehavior> {
         case r'reply_percentage':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.replyPercentage = valueDes;
           break;
         case r'average_days_to_reply':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.averageDaysToReply = valueDes;
           break;
         case r'negative_reviews_count':

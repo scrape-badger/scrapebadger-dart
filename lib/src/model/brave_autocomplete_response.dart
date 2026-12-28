@@ -41,7 +41,7 @@ abstract class BraveAutocompleteResponse implements Built<BraveAutocompleteRespo
   String get fetchedAt;
 
   @BuiltValueField(wireName: r'fetched_utc')
-  num get fetchedUtc;
+  double get fetchedUtc;
 
   BraveAutocompleteResponse._();
 
@@ -99,7 +99,7 @@ class _$BraveAutocompleteResponseSerializer implements PrimitiveSerializer<Brave
     yield r'fetched_utc';
     yield serializers.serialize(
       object.fetchedUtc,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
   }
 
@@ -169,8 +169,8 @@ class _$BraveAutocompleteResponseSerializer implements PrimitiveSerializer<Brave
         case r'fetched_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.fetchedUtc = valueDes;
           break;
         default:

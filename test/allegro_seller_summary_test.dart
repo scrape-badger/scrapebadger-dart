@@ -52,7 +52,7 @@ void main() {
       // TODO
     });
 
-    // num recommendedPercent
+    // double recommendedPercent
     test('to test the property `recommendedPercent`', () async {
       // TODO
     });
@@ -92,7 +92,7 @@ void main() {
       // TODO
     });
 
-    // num createdUtc
+    // double createdUtc
     test('to test the property `createdUtc`', () async {
       // TODO
     });

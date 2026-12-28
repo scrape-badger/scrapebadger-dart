@@ -5,7 +5,6 @@
 // ignore_for_file: unused_element
 import 'package:scrapebadger/src/model/brave_result.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:scrapebadger/src/model/next_page.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -60,7 +59,7 @@ abstract class BravePagedResponse implements Built<BravePagedResponse, BravePage
   String get fetchedAt;
 
   @BuiltValueField(wireName: r'fetched_utc')
-  num get fetchedUtc;
+  double get fetchedUtc;
 
   @BuiltValueField(wireName: r'page')
   int get page;
@@ -69,7 +68,7 @@ abstract class BravePagedResponse implements Built<BravePagedResponse, BravePage
   bool get hasNext;
 
   @BuiltValueField(wireName: r'next_page')
-  NextPage? get nextPage;
+  int? get nextPage;
 
   BravePagedResponse._();
 
@@ -142,7 +141,7 @@ class _$BravePagedResponseSerializer implements PrimitiveSerializer<BravePagedRe
     yield r'fetched_utc';
     yield serializers.serialize(
       object.fetchedUtc,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
     yield r'page';
     yield serializers.serialize(
@@ -158,7 +157,7 @@ class _$BravePagedResponseSerializer implements PrimitiveSerializer<BravePagedRe
       yield r'next_page';
       yield serializers.serialize(
         object.nextPage,
-        specifiedType: const FullType.nullable(NextPage),
+        specifiedType: const FullType.nullable(int),
       );
     }
   }
@@ -250,8 +249,8 @@ class _$BravePagedResponseSerializer implements PrimitiveSerializer<BravePagedRe
         case r'fetched_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.fetchedUtc = valueDes;
           break;
         case r'page':
@@ -271,10 +270,10 @@ class _$BravePagedResponseSerializer implements PrimitiveSerializer<BravePagedRe
         case r'next_page':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(NextPage),
-          ) as NextPage?;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
           if (valueDes == null) continue;
-          result.nextPage.replace(valueDes);
+          result.nextPage = valueDes;
           break;
         default:
           unhandled.add(key);

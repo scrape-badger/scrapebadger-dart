@@ -9,7 +9,7 @@ import 'package:scrapebadger/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **selector** | **String** | CSS or XPath selector. | 
-**type** | **String** |  | [optional] 
+**type** | **String** | Selector language; inferred from the selector when unset. | [optional] 
 **all** | **bool** | Return every match as a list, not just the first. | [optional] [default to false]
 **output** | **String** | An element's text content, or its outer HTML. | [optional] [default to 'text']
 

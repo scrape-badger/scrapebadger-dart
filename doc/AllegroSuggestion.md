@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **completionText** | **String** |  | [optional] [default to '']
 **imageSize** | **String** |  | [optional] [default to '']
-**imageAspect** | **num** |  | [optional] 
+**imageAspect** | **double** |  | [optional] 
 **groupType** | **String** |  | 
 **displayType** | **String** |  | 
 **query** | **String** |  | 

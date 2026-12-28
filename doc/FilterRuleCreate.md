@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **tag** | **String** |  | 
 **query** | **String** |  | 
-**intervalSeconds** | **num** |  | 
+**intervalSeconds** | **double** |  | 
 **maxResultsPerPoll** | **int** |  | [optional] [default to 20]
 **webhookUrl** | **String** |  | [optional] 
 **webhookSecret** | **String** |  | [optional] 

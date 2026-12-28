@@ -44,10 +44,10 @@ part 'git_hub_repository_identity.g.dart';
 /// * [license] 
 /// * [topics] 
 /// * [stars] 
-/// * [watchers] 
+/// * [watchers] - Actual subscribers, not REST watchers_count's star alias.
 /// * [forks] 
 /// * [networkCount] 
-/// * [openIssuesCount] 
+/// * [openIssuesCount] - Website issue badge, excluding pull requests.
 /// * [openPullRequestsCount] 
 /// * [openIssuesCountApproximate] 
 /// * [openPullRequestsCountApproximate] 
@@ -55,7 +55,7 @@ part 'git_hub_repository_identity.g.dart';
 /// * [openPullRequestsDisplay] 
 /// * [isOpenIssuesCountCapped] 
 /// * [isOpenPullRequestsCountCapped] 
-/// * [openIssuesAndPullRequestsCount] 
+/// * [openIssuesAndPullRequestsCount] - Combined public REST count, when available.
 /// * [commitsCount] 
 /// * [commitsDisplay] 
 /// * [commitsCountApproximate] 
@@ -68,7 +68,7 @@ part 'git_hub_repository_identity.g.dart';
 /// * [usedByCount] 
 /// * [usedByCountApproximate] 
 /// * [securityAdvisoriesCount] 
-/// * [filesCount] 
+/// * [filesCount] - Root entries, including directories; not a recursive file count.
 /// * [filesTruncated] 
 /// * [hasIssues] 
 /// * [hasPullRequests] 
@@ -180,6 +180,7 @@ abstract class GitHubRepositoryIdentity implements Built<GitHubRepositoryIdentit
   @BuiltValueField(wireName: r'stars')
   int? get stars;
 
+  /// Actual subscribers, not REST watchers_count's star alias.
   @BuiltValueField(wireName: r'watchers')
   int? get watchers;
 
@@ -189,6 +190,7 @@ abstract class GitHubRepositoryIdentity implements Built<GitHubRepositoryIdentit
   @BuiltValueField(wireName: r'network_count')
   int? get networkCount;
 
+  /// Website issue badge, excluding pull requests.
   @BuiltValueField(wireName: r'open_issues_count')
   int? get openIssuesCount;
 
@@ -213,6 +215,7 @@ abstract class GitHubRepositoryIdentity implements Built<GitHubRepositoryIdentit
   @BuiltValueField(wireName: r'is_open_pull_requests_count_capped')
   bool? get isOpenPullRequestsCountCapped;
 
+  /// Combined public REST count, when available.
   @BuiltValueField(wireName: r'open_issues_and_pull_requests_count')
   int? get openIssuesAndPullRequestsCount;
 
@@ -252,6 +255,7 @@ abstract class GitHubRepositoryIdentity implements Built<GitHubRepositoryIdentit
   @BuiltValueField(wireName: r'security_advisories_count')
   int? get securityAdvisoriesCount;
 
+  /// Root entries, including directories; not a recursive file count.
   @BuiltValueField(wireName: r'files_count')
   int? get filesCount;
 
@@ -322,22 +326,22 @@ abstract class GitHubRepositoryIdentity implements Built<GitHubRepositoryIdentit
   String? get mirrorUrl;
 
   @BuiltValueField(wireName: r'created_at')
-  String? get createdAt;
+  DateTime? get createdAt;
 
   @BuiltValueField(wireName: r'created_utc')
-  num? get createdUtc;
+  double? get createdUtc;
 
   @BuiltValueField(wireName: r'updated_at')
-  String? get updatedAt;
+  DateTime? get updatedAt;
 
   @BuiltValueField(wireName: r'updated_utc')
-  num? get updatedUtc;
+  double? get updatedUtc;
 
   @BuiltValueField(wireName: r'pushed_at')
-  String? get pushedAt;
+  DateTime? get pushedAt;
 
   @BuiltValueField(wireName: r'pushed_utc')
-  num? get pushedUtc;
+  double? get pushedUtc;
 
   GitHubRepositoryIdentity._();
 
@@ -874,42 +878,42 @@ class _$GitHubRepositoryIdentitySerializer implements PrimitiveSerializer<GitHub
       yield r'created_at';
       yield serializers.serialize(
         object.createdAt,
-        specifiedType: const FullType.nullable(String),
+        specifiedType: const FullType.nullable(DateTime),
       );
     }
     if (object.createdUtc != null) {
       yield r'created_utc';
       yield serializers.serialize(
         object.createdUtc,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.updatedAt != null) {
       yield r'updated_at';
       yield serializers.serialize(
         object.updatedAt,
-        specifiedType: const FullType.nullable(String),
+        specifiedType: const FullType.nullable(DateTime),
       );
     }
     if (object.updatedUtc != null) {
       yield r'updated_utc';
       yield serializers.serialize(
         object.updatedUtc,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.pushedAt != null) {
       yield r'pushed_at';
       yield serializers.serialize(
         object.pushedAt,
-        specifiedType: const FullType.nullable(String),
+        specifiedType: const FullType.nullable(DateTime),
       );
     }
     if (object.pushedUtc != null) {
       yield r'pushed_utc';
       yield serializers.serialize(
         object.pushedUtc,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
   }
@@ -1525,48 +1529,48 @@ class _$GitHubRepositoryIdentitySerializer implements PrimitiveSerializer<GitHub
         case r'created_at':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
           if (valueDes == null) continue;
           result.createdAt = valueDes;
           break;
         case r'created_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.createdUtc = valueDes;
           break;
         case r'updated_at':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
           if (valueDes == null) continue;
           result.updatedAt = valueDes;
           break;
         case r'updated_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.updatedUtc = valueDes;
           break;
         case r'pushed_at':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
           if (valueDes == null) continue;
           result.pushedAt = valueDes;
           break;
         case r'pushed_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.pushedUtc = valueDes;
           break;

@@ -52,7 +52,7 @@ void main() {
       // TODO
     });
 
-    // num rating
+    // double rating
     test('to test the property `rating`', () async {
       // TODO
     });
@@ -177,7 +177,7 @@ void main() {
       // TODO
     });
 
-    // num positiveFeedbackPercent
+    // double positiveFeedbackPercent
     test('to test the property `positiveFeedbackPercent`', () async {
       // TODO
     });

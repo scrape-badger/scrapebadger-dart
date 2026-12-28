@@ -13,21 +13,25 @@ part 'google_resolve_row.g.dart';
 /// One row of the answer: resolved, not ready or failed. Fields sent on the row are returned too.
 ///
 /// Properties:
-/// * [link] 
-/// * [linkToken] 
-/// * [retryAfterSeconds] 
-/// * [error] 
+/// * [link] - On a resolved row: the result's own URL. On any other row: the `link` that was sent, if any.
+/// * [linkToken] - Absent on a resolved row. On a row that is not ready: the token to send next time. It can differ from the one sent, so keep the latest. On a failed row: the token that was sent.
+/// * [retryAfterSeconds] - Set on a row that is not ready: how many seconds to wait before sending its `link_token` again. At least 1.
+/// * [error] - Set on a failed row: why the link will not resolve. Do not send this `link_token` again.
 @BuiltValue()
 abstract class GoogleResolveRow implements Built<GoogleResolveRow, GoogleResolveRowBuilder> {
+  /// On a resolved row: the result's own URL. On any other row: the `link` that was sent, if any.
   @BuiltValueField(wireName: r'link')
   String? get link;
 
+  /// Absent on a resolved row. On a row that is not ready: the token to send next time. It can differ from the one sent, so keep the latest. On a failed row: the token that was sent.
   @BuiltValueField(wireName: r'link_token')
   String? get linkToken;
 
+  /// Set on a row that is not ready: how many seconds to wait before sending its `link_token` again. At least 1.
   @BuiltValueField(wireName: r'retry_after_seconds')
   int? get retryAfterSeconds;
 
+  /// Set on a failed row: why the link will not resolve. Do not send this `link_token` again.
   @BuiltValueField(wireName: r'error')
   String? get error;
 

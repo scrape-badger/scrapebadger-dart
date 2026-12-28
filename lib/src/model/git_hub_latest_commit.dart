@@ -51,16 +51,16 @@ abstract class GitHubLatestCommit implements Built<GitHubLatestCommit, GitHubLat
   String? get bodyHtml;
 
   @BuiltValueField(wireName: r'committed_at')
-  String? get committedAt;
+  DateTime? get committedAt;
 
   @BuiltValueField(wireName: r'committed_utc')
-  num? get committedUtc;
+  double? get committedUtc;
 
   @BuiltValueField(wireName: r'pushed_at')
-  String? get pushedAt;
+  DateTime? get pushedAt;
 
   @BuiltValueField(wireName: r'pushed_utc')
-  num? get pushedUtc;
+  double? get pushedUtc;
 
   @BuiltValueField(wireName: r'authors')
   BuiltList<GitHubCommitActor>? get authors;
@@ -140,28 +140,28 @@ class _$GitHubLatestCommitSerializer implements PrimitiveSerializer<GitHubLatest
       yield r'committed_at';
       yield serializers.serialize(
         object.committedAt,
-        specifiedType: const FullType.nullable(String),
+        specifiedType: const FullType.nullable(DateTime),
       );
     }
     if (object.committedUtc != null) {
       yield r'committed_utc';
       yield serializers.serialize(
         object.committedUtc,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.pushedAt != null) {
       yield r'pushed_at';
       yield serializers.serialize(
         object.pushedAt,
-        specifiedType: const FullType.nullable(String),
+        specifiedType: const FullType.nullable(DateTime),
       );
     }
     if (object.pushedUtc != null) {
       yield r'pushed_utc';
       yield serializers.serialize(
         object.pushedUtc,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.authors != null) {
@@ -270,32 +270,32 @@ class _$GitHubLatestCommitSerializer implements PrimitiveSerializer<GitHubLatest
         case r'committed_at':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
           if (valueDes == null) continue;
           result.committedAt = valueDes;
           break;
         case r'committed_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.committedUtc = valueDes;
           break;
         case r'pushed_at':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
           if (valueDes == null) continue;
           result.pushedAt = valueDes;
           break;
         case r'pushed_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.pushedUtc = valueDes;
           break;

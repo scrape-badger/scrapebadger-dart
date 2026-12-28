@@ -12,17 +12,19 @@ void main() {
       // TODO
     });
 
+    // HTTP status code from the webhook URL
     // int statusCode
     test('to test the property `statusCode`', () async {
       // TODO
     });
 
     // Round-trip time in milliseconds
-    // num responseTimeMs
+    // double responseTimeMs
     test('to test the property `responseTimeMs`', () async {
       // TODO
     });
 
+    // Error message if delivery failed
     // String error
     test('to test the property `error`', () async {
       // TODO

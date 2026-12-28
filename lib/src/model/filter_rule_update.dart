@@ -27,7 +27,7 @@ abstract class FilterRuleUpdate implements Built<FilterRuleUpdate, FilterRuleUpd
   String? get query;
 
   @BuiltValueField(wireName: r'interval_seconds')
-  num? get intervalSeconds;
+  double? get intervalSeconds;
 
   @BuiltValueField(wireName: r'max_results_per_poll')
   int? get maxResultsPerPoll;
@@ -82,7 +82,7 @@ class _$FilterRuleUpdateSerializer implements PrimitiveSerializer<FilterRuleUpda
       yield r'interval_seconds';
       yield serializers.serialize(
         object.intervalSeconds,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.maxResultsPerPoll != null) {
@@ -155,8 +155,8 @@ class _$FilterRuleUpdateSerializer implements PrimitiveSerializer<FilterRuleUpda
         case r'interval_seconds':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.intervalSeconds = valueDes;
           break;

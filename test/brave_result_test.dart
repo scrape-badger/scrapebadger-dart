@@ -22,92 +22,92 @@ void main() {
       // TODO
     });
 
-    // Snippet snippet
+    // String snippet
     test('to test the property `snippet`', () async {
       // TODO
     });
 
-    // Description description
+    // String description
     test('to test the property `description`', () async {
       // TODO
     });
 
-    // DisplayUrl displayUrl
+    // String displayUrl
     test('to test the property `displayUrl`', () async {
       // TODO
     });
 
-    // SiteName siteName
+    // String siteName
     test('to test the property `siteName`', () async {
       // TODO
     });
 
-    // Language1 language
+    // String language
     test('to test the property `language`', () async {
       // TODO
     });
 
-    // Type type
+    // String type
     test('to test the property `type`', () async {
       // TODO
     });
 
-    // Subtype subtype
+    // String subtype
     test('to test the property `subtype`', () async {
       // TODO
     });
 
-    // IsLive isLive
+    // bool isLive
     test('to test the property `isLive`', () async {
       // TODO
     });
 
-    // Profile profile
+    // BuiltMap<String, JsonObject> profile
     test('to test the property `profile`', () async {
       // TODO
     });
 
-    // MetaUrl metaUrl
+    // BuiltMap<String, JsonObject> metaUrl
     test('to test the property `metaUrl`', () async {
       // TODO
     });
 
-    // Thumbnail thumbnail
+    // BuiltMap<String, JsonObject> thumbnail
     test('to test the property `thumbnail`', () async {
       // TODO
     });
 
-    // Age age
+    // String age
     test('to test the property `age`', () async {
       // TODO
     });
 
-    // PageAge pageAge
+    // String pageAge
     test('to test the property `pageAge`', () async {
       // TODO
     });
 
-    // PublishedAt publishedAt
+    // String publishedAt
     test('to test the property `publishedAt`', () async {
       // TODO
     });
 
-    // PublishedUtc publishedUtc
+    // double publishedUtc
     test('to test the property `publishedUtc`', () async {
       // TODO
     });
 
-    // PageFetched pageFetched
+    // String pageFetched
     test('to test the property `pageFetched`', () async {
       // TODO
     });
 
-    // PageFetchedAt pageFetchedAt
+    // String pageFetchedAt
     test('to test the property `pageFetchedAt`', () async {
       // TODO
     });
 
-    // PageFetchedUtc pageFetchedUtc
+    // double pageFetchedUtc
     test('to test the property `pageFetchedUtc`', () async {
       // TODO
     });
@@ -117,102 +117,102 @@ void main() {
       // TODO
     });
 
-    // Article article
+    // BuiltMap<String, JsonObject> article
     test('to test the property `article`', () async {
       // TODO
     });
 
-    // Book book
+    // BuiltMap<String, JsonObject> book
     test('to test the property `book`', () async {
       // TODO
     });
 
-    // Organization organization
+    // BuiltMap<String, JsonObject> organization
     test('to test the property `organization`', () async {
       // TODO
     });
 
-    // Location1 location
+    // BuiltMap<String, JsonObject> location
     test('to test the property `location`', () async {
       // TODO
     });
 
-    // Product1 product
+    // BuiltMap<String, JsonObject> product
     test('to test the property `product`', () async {
       // TODO
     });
 
-    // ProductCluster productCluster
+    // BuiltList<BuiltMap<String, JsonObject>> productCluster
     test('to test the property `productCluster`', () async {
       // TODO
     });
 
-    // Rating rating
+    // BuiltMap<String, JsonObject> rating
     test('to test the property `rating`', () async {
       // TODO
     });
 
-    // Recipe recipe
+    // BuiltMap<String, JsonObject> recipe
     test('to test the property `recipe`', () async {
       // TODO
     });
 
-    // Review1 review
+    // BuiltMap<String, JsonObject> review
     test('to test the property `review`', () async {
       // TODO
     });
 
-    // Software software
+    // BuiltMap<String, JsonObject> software
     test('to test the property `software`', () async {
       // TODO
     });
 
-    // Faq faq
+    // JsonObject faq
     test('to test the property `faq`', () async {
       // TODO
     });
 
-    // Qa qa
+    // BuiltMap<String, JsonObject> qa
     test('to test the property `qa`', () async {
       // TODO
     });
 
-    // DeepResults deepResults
+    // BuiltMap<String, JsonObject> deepResults
     test('to test the property `deepResults`', () async {
       // TODO
     });
 
-    // Cluster cluster
+    // BuiltList<BuiltMap<String, JsonObject>> cluster
     test('to test the property `cluster`', () async {
       // TODO
     });
 
-    // Video video
+    // BuiltMap<String, JsonObject> video
     test('to test the property `video`', () async {
       // TODO
     });
 
-    // Properties properties
+    // BuiltMap<String, JsonObject> properties
     test('to test the property `properties`', () async {
       // TODO
     });
 
-    // Data data
+    // BuiltMap<String, JsonObject> data
     test('to test the property `data`', () async {
       // TODO
     });
 
-    // FamilyFriendly familyFriendly
+    // bool familyFriendly
     test('to test the property `familyFriendly`', () async {
       // TODO
     });
 
-    // Confidence confidence
+    // String confidence
     test('to test the property `confidence`', () async {
       // TODO
     });
 
-    // ModelSource source_
+    // String source_
     test('to test the property `source_`', () async {
       // TODO
     });

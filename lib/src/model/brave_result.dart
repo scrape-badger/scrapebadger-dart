@@ -3,45 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:scrapebadger/src/model/data.dart';
-import 'package:scrapebadger/src/model/product_cluster.dart';
-import 'package:scrapebadger/src/model/model_source.dart';
-import 'package:scrapebadger/src/model/page_fetched_at.dart';
-import 'package:scrapebadger/src/model/published_at.dart';
-import 'package:scrapebadger/src/model/video.dart';
-import 'package:scrapebadger/src/model/software.dart';
-import 'package:scrapebadger/src/model/profile.dart';
-import 'package:scrapebadger/src/model/thumbnail.dart';
-import 'package:scrapebadger/src/model/book.dart';
-import 'package:scrapebadger/src/model/rating.dart';
-import 'package:scrapebadger/src/model/faq.dart';
-import 'package:scrapebadger/src/model/page_fetched.dart';
-import 'package:scrapebadger/src/model/published_utc.dart';
-import 'package:scrapebadger/src/model/product1.dart';
-import 'package:scrapebadger/src/model/is_live.dart';
-import 'package:scrapebadger/src/model/confidence.dart';
-import 'package:scrapebadger/src/model/review1.dart';
-import 'package:scrapebadger/src/model/display_url.dart';
-import 'package:scrapebadger/src/model/properties.dart';
-import 'package:scrapebadger/src/model/page_age.dart';
-import 'package:scrapebadger/src/model/qa.dart';
-import 'package:scrapebadger/src/model/article.dart';
-import 'package:scrapebadger/src/model/subtype.dart';
-import 'package:scrapebadger/src/model/age.dart';
-import 'package:scrapebadger/src/model/page_fetched_utc.dart';
-import 'package:scrapebadger/src/model/meta_url.dart';
-import 'package:scrapebadger/src/model/recipe.dart';
-import 'package:scrapebadger/src/model/organization.dart';
-import 'package:scrapebadger/src/model/snippet.dart';
-import 'package:scrapebadger/src/model/site_name.dart';
-import 'package:scrapebadger/src/model/type.dart';
-import 'package:scrapebadger/src/model/location1.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:scrapebadger/src/model/description.dart';
-import 'package:scrapebadger/src/model/family_friendly.dart';
-import 'package:scrapebadger/src/model/language1.dart';
-import 'package:scrapebadger/src/model/cluster.dart';
-import 'package:scrapebadger/src/model/deep_results.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -105,121 +67,121 @@ abstract class BraveResult implements Built<BraveResult, BraveResultBuilder> {
   String get url;
 
   @BuiltValueField(wireName: r'snippet')
-  Snippet? get snippet;
+  String? get snippet;
 
   @BuiltValueField(wireName: r'description')
-  Description? get description;
+  String? get description;
 
   @BuiltValueField(wireName: r'display_url')
-  DisplayUrl? get displayUrl;
+  String? get displayUrl;
 
   @BuiltValueField(wireName: r'site_name')
-  SiteName? get siteName;
+  String? get siteName;
 
   @BuiltValueField(wireName: r'language')
-  Language1? get language;
+  String? get language;
 
   @BuiltValueField(wireName: r'type')
-  Type? get type;
+  String? get type;
 
   @BuiltValueField(wireName: r'subtype')
-  Subtype? get subtype;
+  String? get subtype;
 
   @BuiltValueField(wireName: r'is_live')
-  IsLive? get isLive;
+  bool? get isLive;
 
   @BuiltValueField(wireName: r'profile')
-  Profile? get profile;
+  BuiltMap<String, JsonObject?>? get profile;
 
   @BuiltValueField(wireName: r'meta_url')
-  MetaUrl? get metaUrl;
+  BuiltMap<String, JsonObject?>? get metaUrl;
 
   @BuiltValueField(wireName: r'thumbnail')
-  Thumbnail? get thumbnail;
+  BuiltMap<String, JsonObject?>? get thumbnail;
 
   @BuiltValueField(wireName: r'age')
-  Age? get age;
+  String? get age;
 
   @BuiltValueField(wireName: r'page_age')
-  PageAge? get pageAge;
+  String? get pageAge;
 
   @BuiltValueField(wireName: r'published_at')
-  PublishedAt? get publishedAt;
+  String? get publishedAt;
 
   @BuiltValueField(wireName: r'published_utc')
-  PublishedUtc? get publishedUtc;
+  double? get publishedUtc;
 
   @BuiltValueField(wireName: r'page_fetched')
-  PageFetched? get pageFetched;
+  String? get pageFetched;
 
   @BuiltValueField(wireName: r'page_fetched_at')
-  PageFetchedAt? get pageFetchedAt;
+  String? get pageFetchedAt;
 
   @BuiltValueField(wireName: r'page_fetched_utc')
-  PageFetchedUtc? get pageFetchedUtc;
+  double? get pageFetchedUtc;
 
   @BuiltValueField(wireName: r'sitelinks')
-  BuiltList<BuiltMap<String, JsonObject?>?>? get sitelinks;
+  BuiltList<BuiltMap<String, JsonObject?>>? get sitelinks;
 
   @BuiltValueField(wireName: r'article')
-  Article? get article;
+  BuiltMap<String, JsonObject?>? get article;
 
   @BuiltValueField(wireName: r'book')
-  Book? get book;
+  BuiltMap<String, JsonObject?>? get book;
 
   @BuiltValueField(wireName: r'organization')
-  Organization? get organization;
+  BuiltMap<String, JsonObject?>? get organization;
 
   @BuiltValueField(wireName: r'location')
-  Location1? get location;
+  BuiltMap<String, JsonObject?>? get location;
 
   @BuiltValueField(wireName: r'product')
-  Product1? get product;
+  BuiltMap<String, JsonObject?>? get product;
 
   @BuiltValueField(wireName: r'product_cluster')
-  ProductCluster? get productCluster;
+  BuiltList<BuiltMap<String, JsonObject?>>? get productCluster;
 
   @BuiltValueField(wireName: r'rating')
-  Rating? get rating;
+  BuiltMap<String, JsonObject?>? get rating;
 
   @BuiltValueField(wireName: r'recipe')
-  Recipe? get recipe;
+  BuiltMap<String, JsonObject?>? get recipe;
 
   @BuiltValueField(wireName: r'review')
-  Review1? get review;
+  BuiltMap<String, JsonObject?>? get review;
 
   @BuiltValueField(wireName: r'software')
-  Software? get software;
+  BuiltMap<String, JsonObject?>? get software;
 
   @BuiltValueField(wireName: r'faq')
-  Faq? get faq;
+  JsonObject? get faq;
 
   @BuiltValueField(wireName: r'qa')
-  Qa? get qa;
+  BuiltMap<String, JsonObject?>? get qa;
 
   @BuiltValueField(wireName: r'deep_results')
-  DeepResults? get deepResults;
+  BuiltMap<String, JsonObject?>? get deepResults;
 
   @BuiltValueField(wireName: r'cluster')
-  Cluster? get cluster;
+  BuiltList<BuiltMap<String, JsonObject?>>? get cluster;
 
   @BuiltValueField(wireName: r'video')
-  Video? get video;
+  BuiltMap<String, JsonObject?>? get video;
 
   @BuiltValueField(wireName: r'properties')
-  Properties? get properties;
+  BuiltMap<String, JsonObject?>? get properties;
 
   @BuiltValueField(wireName: r'data')
-  Data? get data;
+  BuiltMap<String, JsonObject?>? get data;
 
   @BuiltValueField(wireName: r'family_friendly')
-  FamilyFriendly? get familyFriendly;
+  bool? get familyFriendly;
 
   @BuiltValueField(wireName: r'confidence')
-  Confidence? get confidence;
+  String? get confidence;
 
   @BuiltValueField(wireName: r'source')
-  ModelSource? get source_;
+  String? get source_;
 
   BraveResult._();
 
@@ -263,273 +225,273 @@ class _$BraveResultSerializer implements PrimitiveSerializer<BraveResult> {
       yield r'snippet';
       yield serializers.serialize(
         object.snippet,
-        specifiedType: const FullType(Snippet),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.description != null) {
       yield r'description';
       yield serializers.serialize(
         object.description,
-        specifiedType: const FullType.nullable(Description),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.displayUrl != null) {
       yield r'display_url';
       yield serializers.serialize(
         object.displayUrl,
-        specifiedType: const FullType(DisplayUrl),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.siteName != null) {
       yield r'site_name';
       yield serializers.serialize(
         object.siteName,
-        specifiedType: const FullType(SiteName),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.language != null) {
       yield r'language';
       yield serializers.serialize(
         object.language,
-        specifiedType: const FullType(Language1),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.type != null) {
       yield r'type';
       yield serializers.serialize(
         object.type,
-        specifiedType: const FullType(Type),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.subtype != null) {
       yield r'subtype';
       yield serializers.serialize(
         object.subtype,
-        specifiedType: const FullType(Subtype),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.isLive != null) {
       yield r'is_live';
       yield serializers.serialize(
         object.isLive,
-        specifiedType: const FullType(IsLive),
+        specifiedType: const FullType.nullable(bool),
       );
     }
     if (object.profile != null) {
       yield r'profile';
       yield serializers.serialize(
         object.profile,
-        specifiedType: const FullType(Profile),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
     if (object.metaUrl != null) {
       yield r'meta_url';
       yield serializers.serialize(
         object.metaUrl,
-        specifiedType: const FullType(MetaUrl),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
     if (object.thumbnail != null) {
       yield r'thumbnail';
       yield serializers.serialize(
         object.thumbnail,
-        specifiedType: const FullType(Thumbnail),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
     if (object.age != null) {
       yield r'age';
       yield serializers.serialize(
         object.age,
-        specifiedType: const FullType(Age),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.pageAge != null) {
       yield r'page_age';
       yield serializers.serialize(
         object.pageAge,
-        specifiedType: const FullType(PageAge),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.publishedAt != null) {
       yield r'published_at';
       yield serializers.serialize(
         object.publishedAt,
-        specifiedType: const FullType(PublishedAt),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.publishedUtc != null) {
       yield r'published_utc';
       yield serializers.serialize(
         object.publishedUtc,
-        specifiedType: const FullType(PublishedUtc),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.pageFetched != null) {
       yield r'page_fetched';
       yield serializers.serialize(
         object.pageFetched,
-        specifiedType: const FullType(PageFetched),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.pageFetchedAt != null) {
       yield r'page_fetched_at';
       yield serializers.serialize(
         object.pageFetchedAt,
-        specifiedType: const FullType(PageFetchedAt),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.pageFetchedUtc != null) {
       yield r'page_fetched_utc';
       yield serializers.serialize(
         object.pageFetchedUtc,
-        specifiedType: const FullType(PageFetchedUtc),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.sitelinks != null) {
       yield r'sitelinks';
       yield serializers.serialize(
         object.sitelinks,
-        specifiedType: const FullType(BuiltList, [FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+        specifiedType: const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
       );
     }
     if (object.article != null) {
       yield r'article';
       yield serializers.serialize(
         object.article,
-        specifiedType: const FullType(Article),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
     if (object.book != null) {
       yield r'book';
       yield serializers.serialize(
         object.book,
-        specifiedType: const FullType(Book),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
     if (object.organization != null) {
       yield r'organization';
       yield serializers.serialize(
         object.organization,
-        specifiedType: const FullType(Organization),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
     if (object.location != null) {
       yield r'location';
       yield serializers.serialize(
         object.location,
-        specifiedType: const FullType(Location1),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
     if (object.product != null) {
       yield r'product';
       yield serializers.serialize(
         object.product,
-        specifiedType: const FullType(Product1),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
     if (object.productCluster != null) {
       yield r'product_cluster';
       yield serializers.serialize(
         object.productCluster,
-        specifiedType: const FullType(ProductCluster),
+        specifiedType: const FullType.nullable(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
       );
     }
     if (object.rating != null) {
       yield r'rating';
       yield serializers.serialize(
         object.rating,
-        specifiedType: const FullType(Rating),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
     if (object.recipe != null) {
       yield r'recipe';
       yield serializers.serialize(
         object.recipe,
-        specifiedType: const FullType(Recipe),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
     if (object.review != null) {
       yield r'review';
       yield serializers.serialize(
         object.review,
-        specifiedType: const FullType(Review1),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
     if (object.software != null) {
       yield r'software';
       yield serializers.serialize(
         object.software,
-        specifiedType: const FullType(Software),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
     if (object.faq != null) {
       yield r'faq';
       yield serializers.serialize(
         object.faq,
-        specifiedType: const FullType(Faq),
+        specifiedType: const FullType.nullable(JsonObject),
       );
     }
     if (object.qa != null) {
       yield r'qa';
       yield serializers.serialize(
         object.qa,
-        specifiedType: const FullType(Qa),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
     if (object.deepResults != null) {
       yield r'deep_results';
       yield serializers.serialize(
         object.deepResults,
-        specifiedType: const FullType(DeepResults),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
     if (object.cluster != null) {
       yield r'cluster';
       yield serializers.serialize(
         object.cluster,
-        specifiedType: const FullType(Cluster),
+        specifiedType: const FullType.nullable(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
       );
     }
     if (object.video != null) {
       yield r'video';
       yield serializers.serialize(
         object.video,
-        specifiedType: const FullType(Video),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
     if (object.properties != null) {
       yield r'properties';
       yield serializers.serialize(
         object.properties,
-        specifiedType: const FullType(Properties),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
     if (object.data != null) {
       yield r'data';
       yield serializers.serialize(
         object.data,
-        specifiedType: const FullType(Data),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
     if (object.familyFriendly != null) {
       yield r'family_friendly';
       yield serializers.serialize(
         object.familyFriendly,
-        specifiedType: const FullType(FamilyFriendly),
+        specifiedType: const FullType.nullable(bool),
       );
     }
     if (object.confidence != null) {
       yield r'confidence';
       yield serializers.serialize(
         object.confidence,
-        specifiedType: const FullType(Confidence),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.source_ != null) {
       yield r'source';
       yield serializers.serialize(
         object.source_,
-        specifiedType: const FullType(ModelSource),
+        specifiedType: const FullType.nullable(String),
       );
     }
   }
@@ -579,276 +541,313 @@ class _$BraveResultSerializer implements PrimitiveSerializer<BraveResult> {
         case r'snippet':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Snippet),
-          ) as Snippet;
-          result.snippet.replace(valueDes);
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.snippet = valueDes;
           break;
         case r'description':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Description),
-          ) as Description?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.description.replace(valueDes);
+          result.description = valueDes;
           break;
         case r'display_url':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DisplayUrl),
-          ) as DisplayUrl;
-          result.displayUrl.replace(valueDes);
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.displayUrl = valueDes;
           break;
         case r'site_name':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(SiteName),
-          ) as SiteName;
-          result.siteName.replace(valueDes);
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.siteName = valueDes;
           break;
         case r'language':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Language1),
-          ) as Language1;
-          result.language.replace(valueDes);
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.language = valueDes;
           break;
         case r'type':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Type),
-          ) as Type;
-          result.type.replace(valueDes);
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.type = valueDes;
           break;
         case r'subtype':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Subtype),
-          ) as Subtype;
-          result.subtype.replace(valueDes);
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.subtype = valueDes;
           break;
         case r'is_live':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(IsLive),
-          ) as IsLive;
-          result.isLive.replace(valueDes);
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.isLive = valueDes;
           break;
         case r'profile':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Profile),
-          ) as Profile;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
+          if (valueDes == null) continue;
           result.profile.replace(valueDes);
           break;
         case r'meta_url':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(MetaUrl),
-          ) as MetaUrl;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
+          if (valueDes == null) continue;
           result.metaUrl.replace(valueDes);
           break;
         case r'thumbnail':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Thumbnail),
-          ) as Thumbnail;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
+          if (valueDes == null) continue;
           result.thumbnail.replace(valueDes);
           break;
         case r'age':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Age),
-          ) as Age;
-          result.age.replace(valueDes);
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.age = valueDes;
           break;
         case r'page_age':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(PageAge),
-          ) as PageAge;
-          result.pageAge.replace(valueDes);
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.pageAge = valueDes;
           break;
         case r'published_at':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(PublishedAt),
-          ) as PublishedAt;
-          result.publishedAt.replace(valueDes);
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.publishedAt = valueDes;
           break;
         case r'published_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(PublishedUtc),
-          ) as PublishedUtc;
-          result.publishedUtc.replace(valueDes);
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
+          if (valueDes == null) continue;
+          result.publishedUtc = valueDes;
           break;
         case r'page_fetched':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(PageFetched),
-          ) as PageFetched;
-          result.pageFetched.replace(valueDes);
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.pageFetched = valueDes;
           break;
         case r'page_fetched_at':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(PageFetchedAt),
-          ) as PageFetchedAt;
-          result.pageFetchedAt.replace(valueDes);
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.pageFetchedAt = valueDes;
           break;
         case r'page_fetched_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(PageFetchedUtc),
-          ) as PageFetchedUtc;
-          result.pageFetchedUtc.replace(valueDes);
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
+          if (valueDes == null) continue;
+          result.pageFetchedUtc = valueDes;
           break;
         case r'sitelinks':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
-          ) as BuiltList<BuiltMap<String, JsonObject?>?>;
+            specifiedType: const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+          ) as BuiltList<BuiltMap<String, JsonObject?>>;
           result.sitelinks.replace(valueDes);
           break;
         case r'article':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Article),
-          ) as Article;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
+          if (valueDes == null) continue;
           result.article.replace(valueDes);
           break;
         case r'book':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Book),
-          ) as Book;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
+          if (valueDes == null) continue;
           result.book.replace(valueDes);
           break;
         case r'organization':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Organization),
-          ) as Organization;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
+          if (valueDes == null) continue;
           result.organization.replace(valueDes);
           break;
         case r'location':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Location1),
-          ) as Location1;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
+          if (valueDes == null) continue;
           result.location.replace(valueDes);
           break;
         case r'product':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Product1),
-          ) as Product1;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
+          if (valueDes == null) continue;
           result.product.replace(valueDes);
           break;
         case r'product_cluster':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ProductCluster),
-          ) as ProductCluster;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+          ) as BuiltList<BuiltMap<String, JsonObject?>>?;
+          if (valueDes == null) continue;
           result.productCluster.replace(valueDes);
           break;
         case r'rating':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Rating),
-          ) as Rating;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
+          if (valueDes == null) continue;
           result.rating.replace(valueDes);
           break;
         case r'recipe':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Recipe),
-          ) as Recipe;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
+          if (valueDes == null) continue;
           result.recipe.replace(valueDes);
           break;
         case r'review':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Review1),
-          ) as Review1;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
+          if (valueDes == null) continue;
           result.review.replace(valueDes);
           break;
         case r'software':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Software),
-          ) as Software;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
+          if (valueDes == null) continue;
           result.software.replace(valueDes);
           break;
         case r'faq':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Faq),
-          ) as Faq;
-          result.faq.replace(valueDes);
+            specifiedType: const FullType.nullable(JsonObject),
+          ) as JsonObject?;
+          if (valueDes == null) continue;
+          result.faq = valueDes;
           break;
         case r'qa':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Qa),
-          ) as Qa;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
+          if (valueDes == null) continue;
           result.qa.replace(valueDes);
           break;
         case r'deep_results':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DeepResults),
-          ) as DeepResults;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
+          if (valueDes == null) continue;
           result.deepResults.replace(valueDes);
           break;
         case r'cluster':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Cluster),
-          ) as Cluster;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+          ) as BuiltList<BuiltMap<String, JsonObject?>>?;
+          if (valueDes == null) continue;
           result.cluster.replace(valueDes);
           break;
         case r'video':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Video),
-          ) as Video;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
+          if (valueDes == null) continue;
           result.video.replace(valueDes);
           break;
         case r'properties':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Properties),
-          ) as Properties;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
+          if (valueDes == null) continue;
           result.properties.replace(valueDes);
           break;
         case r'data':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Data),
-          ) as Data;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
+          if (valueDes == null) continue;
           result.data.replace(valueDes);
           break;
         case r'family_friendly':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(FamilyFriendly),
-          ) as FamilyFriendly;
-          result.familyFriendly.replace(valueDes);
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.familyFriendly = valueDes;
           break;
         case r'confidence':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Confidence),
-          ) as Confidence;
-          result.confidence.replace(valueDes);
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.confidence = valueDes;
           break;
         case r'source':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ModelSource),
-          ) as ModelSource;
-          result.source_.replace(valueDes);
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.source_ = valueDes;
           break;
         default:
           unhandled.add(key);

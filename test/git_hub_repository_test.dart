@@ -117,12 +117,12 @@ void main() {
       // TODO
     });
 
-    // String updatedAt
+    // DateTime updatedAt
     test('to test the property `updatedAt`', () async {
       // TODO
     });
 
-    // num updatedUtc
+    // double updatedUtc
     test('to test the property `updatedUtc`', () async {
       // TODO
     });

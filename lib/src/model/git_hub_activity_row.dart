@@ -47,10 +47,10 @@ abstract class GitHubActivityRow implements Built<GitHubActivityRow, GitHubActiv
   BuiltList<GitHubTextLink>? get links;
 
   @BuiltValueField(wireName: r'created_at')
-  String? get createdAt;
+  DateTime? get createdAt;
 
   @BuiltValueField(wireName: r'created_utc')
-  num? get createdUtc;
+  double? get createdUtc;
 
   GitHubActivityRow._();
 
@@ -126,14 +126,14 @@ class _$GitHubActivityRowSerializer implements PrimitiveSerializer<GitHubActivit
       yield r'created_at';
       yield serializers.serialize(
         object.createdAt,
-        specifiedType: const FullType.nullable(String),
+        specifiedType: const FullType.nullable(DateTime),
       );
     }
     if (object.createdUtc != null) {
       yield r'created_utc';
       yield serializers.serialize(
         object.createdUtc,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
   }
@@ -217,16 +217,16 @@ class _$GitHubActivityRowSerializer implements PrimitiveSerializer<GitHubActivit
         case r'created_at':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
           if (valueDes == null) continue;
           result.createdAt = valueDes;
           break;
         case r'created_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.createdUtc = valueDes;
           break;

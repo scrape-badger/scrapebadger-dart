@@ -32,8 +32,8 @@ part 'vinted_item_summary.g.dart';
 /// * [serviceFee] 
 /// * [totalItemPrice] 
 /// * [contentSource] 
-/// * [sellerCountryCode] 
-/// * [similarityScore] 
+/// * [sellerCountryCode] - Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter.
+/// * [similarityScore] - Visual similarity to the query image, on Vinted's own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item.
 /// * [user] 
 /// * [photo] 
 /// * [photos] 
@@ -90,11 +90,13 @@ abstract class VintedItemSummary implements Built<VintedItemSummary, VintedItemS
   @BuiltValueField(wireName: r'content_source')
   String? get contentSource;
 
+  /// Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter.
   @BuiltValueField(wireName: r'seller_country_code')
   String? get sellerCountryCode;
 
+  /// Visual similarity to the query image, on Vinted's own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item.
   @BuiltValueField(wireName: r'similarity_score')
-  num? get similarityScore;
+  double? get similarityScore;
 
   @BuiltValueField(wireName: r'user')
   VintedUserSummary? get user;
@@ -254,7 +256,7 @@ class _$VintedItemSummarySerializer implements PrimitiveSerializer<VintedItemSum
       yield r'similarity_score';
       yield serializers.serialize(
         object.similarityScore,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.user != null) {
@@ -440,8 +442,8 @@ class _$VintedItemSummarySerializer implements PrimitiveSerializer<VintedItemSum
         case r'similarity_score':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.similarityScore = valueDes;
           break;

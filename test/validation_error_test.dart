@@ -7,7 +7,7 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(ValidationError, () {
-    // BuiltList<ValidationErrorLocInner> loc
+    // BuiltList<JsonObject> loc
     test('to test the property `loc`', () async {
       // TODO
     });

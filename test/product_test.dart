@@ -17,42 +17,42 @@ void main() {
       // TODO
     });
 
-    // Productcode productCode
+    // JsonObject productCode
     test('to test the property `productCode`', () async {
       // TODO
     });
 
-    // Brandname brandName
+    // String brandName
     test('to test the property `brandName`', () async {
       // TODO
     });
 
-    // Brandid brandId
+    // int brandId
     test('to test the property `brandId`', () async {
       // TODO
     });
 
-    // Colour colour
+    // String colour
     test('to test the property `colour`', () async {
       // TODO
     });
 
-    // Colourwayid colourWayId
+    // int colourWayId
     test('to test the property `colourWayId`', () async {
       // TODO
     });
 
-    // ProductPrice price
+    // Price price
     test('to test the property `price`', () async {
       // TODO
     });
 
-    // Url url
+    // String url
     test('to test the property `url`', () async {
       // TODO
     });
 
-    // Imageurl imageUrl
+    // String imageUrl
     test('to test the property `imageUrl`', () async {
       // TODO
     });
@@ -72,32 +72,32 @@ void main() {
       // TODO
     });
 
-    // Issellingfast isSellingFast
+    // bool isSellingFast
     test('to test the property `isSellingFast`', () async {
       // TODO
     });
 
-    // Isrestockingsoon isRestockingSoon
+    // bool isRestockingSoon
     test('to test the property `isRestockingSoon`', () async {
       // TODO
     });
 
-    // Isinstock isInStock
+    // bool isInStock
     test('to test the property `isInStock`', () async {
       // TODO
     });
 
-    // Gender gender
+    // String gender
     test('to test the property `gender`', () async {
       // TODO
     });
 
-    // Description1 description
+    // BuiltMap<String, JsonObject> description
     test('to test the property `description`', () async {
       // TODO
     });
 
-    // Ratings ratings
+    // BuiltMap<String, JsonObject> ratings
     test('to test the property `ratings`', () async {
       // TODO
     });

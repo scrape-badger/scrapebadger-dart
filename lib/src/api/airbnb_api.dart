@@ -735,7 +735,7 @@ class AirbnbApi {
       r'currency': encodeQueryParameter(_serializers, currency, const FullType(String)),
       r'locale': encodeQueryParameter(_serializers, locale, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
-      r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
+      if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
       if (idempotencyKey2 != null) r'idempotency_key': encodeQueryParameter(_serializers, idempotencyKey2, const FullType(String)),
     };
@@ -823,10 +823,10 @@ class AirbnbApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<JsonObject>> airbnbSearchStays({ 
     String? location,
-    num? neLat,
-    num? neLng,
-    num? swLat,
-    num? swLng,
+    double? neLat,
+    double? neLng,
+    double? swLat,
+    double? swLng,
     String? checkIn,
     String? checkOut,
     int? adults = 1,
@@ -882,10 +882,10 @@ class AirbnbApi {
 
     final _queryParameters = <String, dynamic>{
       r'location': encodeQueryParameter(_serializers, location, const FullType(String)),
-      r'ne_lat': encodeQueryParameter(_serializers, neLat, const FullType(num)),
-      r'ne_lng': encodeQueryParameter(_serializers, neLng, const FullType(num)),
-      r'sw_lat': encodeQueryParameter(_serializers, swLat, const FullType(num)),
-      r'sw_lng': encodeQueryParameter(_serializers, swLng, const FullType(num)),
+      r'ne_lat': encodeQueryParameter(_serializers, neLat, const FullType(double)),
+      r'ne_lng': encodeQueryParameter(_serializers, neLng, const FullType(double)),
+      r'sw_lat': encodeQueryParameter(_serializers, swLat, const FullType(double)),
+      r'sw_lng': encodeQueryParameter(_serializers, swLng, const FullType(double)),
       r'check_in': encodeQueryParameter(_serializers, checkIn, const FullType(String)),
       r'check_out': encodeQueryParameter(_serializers, checkOut, const FullType(String)),
       if (adults != null) r'adults': encodeQueryParameter(_serializers, adults, const FullType(int)),

@@ -17,7 +17,7 @@ void main() {
       // TODO
     });
 
-    // num intervalSeconds
+    // double intervalSeconds
     test('to test the property `intervalSeconds`', () async {
       // TODO
     });

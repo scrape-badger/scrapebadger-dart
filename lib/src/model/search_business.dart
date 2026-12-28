@@ -51,10 +51,10 @@ abstract class SearchBusiness implements Built<SearchBusiness, SearchBusinessBui
   String? get logoUrl;
 
   @BuiltValueField(wireName: r'trust_score')
-  num? get trustScore;
+  double? get trustScore;
 
   @BuiltValueField(wireName: r'stars')
-  num? get stars;
+  double? get stars;
 
   @BuiltValueField(wireName: r'review_count')
   int get reviewCount;
@@ -138,14 +138,14 @@ class _$SearchBusinessSerializer implements PrimitiveSerializer<SearchBusiness> 
       yield r'trust_score';
       yield serializers.serialize(
         object.trustScore,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.stars != null) {
       yield r'stars';
       yield serializers.serialize(
         object.stars,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     yield r'review_count';
@@ -259,16 +259,16 @@ class _$SearchBusinessSerializer implements PrimitiveSerializer<SearchBusiness> 
         case r'trust_score':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.trustScore = valueDes;
           break;
         case r'stars':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.stars = valueDes;
           break;

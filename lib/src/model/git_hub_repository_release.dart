@@ -30,10 +30,10 @@ abstract class GitHubRepositoryRelease implements Built<GitHubRepositoryRelease,
   String? get tag;
 
   @BuiltValueField(wireName: r'published_at')
-  String? get publishedAt;
+  DateTime? get publishedAt;
 
   @BuiltValueField(wireName: r'published_utc')
-  num? get publishedUtc;
+  double? get publishedUtc;
 
   GitHubRepositoryRelease._();
 
@@ -79,14 +79,14 @@ class _$GitHubRepositoryReleaseSerializer implements PrimitiveSerializer<GitHubR
       yield r'published_at';
       yield serializers.serialize(
         object.publishedAt,
-        specifiedType: const FullType.nullable(String),
+        specifiedType: const FullType.nullable(DateTime),
       );
     }
     if (object.publishedUtc != null) {
       yield r'published_utc';
       yield serializers.serialize(
         object.publishedUtc,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
   }
@@ -137,16 +137,16 @@ class _$GitHubRepositoryReleaseSerializer implements PrimitiveSerializer<GitHubR
         case r'published_at':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
           if (valueDes == null) continue;
           result.publishedAt = valueDes;
           break;
         case r'published_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.publishedUtc = valueDes;
           break;

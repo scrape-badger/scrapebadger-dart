@@ -56,7 +56,7 @@ abstract class BraveResponse implements Built<BraveResponse, BraveResponseBuilde
   String get fetchedAt;
 
   @BuiltValueField(wireName: r'fetched_utc')
-  num get fetchedUtc;
+  double get fetchedUtc;
 
   BraveResponse._();
 
@@ -129,7 +129,7 @@ class _$BraveResponseSerializer implements PrimitiveSerializer<BraveResponse> {
     yield r'fetched_utc';
     yield serializers.serialize(
       object.fetchedUtc,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
   }
 
@@ -220,8 +220,8 @@ class _$BraveResponseSerializer implements PrimitiveSerializer<BraveResponse> {
         case r'fetched_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.fetchedUtc = valueDes;
           break;
         default:

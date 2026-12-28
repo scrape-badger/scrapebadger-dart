@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **countryCode** | **String** |  | [optional] 
 **city** | **String** |  | [optional] 
 **feedbackCount** | **int** |  | [optional] [default to 0]
-**feedbackReputation** | **num** |  | [optional] [default to 0.0]
+**feedbackReputation** | **double** |  | [optional] [default to 0.0]
 **positiveFeedbackCount** | **int** |  | [optional] [default to 0]
 **neutralFeedbackCount** | **int** |  | [optional] [default to 0]
 **negativeFeedbackCount** | **int** |  | [optional] [default to 0]

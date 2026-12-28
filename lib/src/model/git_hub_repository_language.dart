@@ -23,7 +23,7 @@ abstract class GitHubRepositoryLanguage implements Built<GitHubRepositoryLanguag
   String get name;
 
   @BuiltValueField(wireName: r'percentage')
-  num? get percentage;
+  double? get percentage;
 
   @BuiltValueField(wireName: r'color')
   String? get color;
@@ -63,7 +63,7 @@ class _$GitHubRepositoryLanguageSerializer implements PrimitiveSerializer<GitHub
       yield r'percentage';
       yield serializers.serialize(
         object.percentage,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.color != null) {
@@ -113,8 +113,8 @@ class _$GitHubRepositoryLanguageSerializer implements PrimitiveSerializer<GitHub
         case r'percentage':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.percentage = valueDes;
           break;

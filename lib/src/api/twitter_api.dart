@@ -4745,8 +4745,8 @@ class TwitterApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<JsonObject>> twitterSearchPlaces({ 
     String? query,
-    num? lat,
-    num? long,
+    double? lat,
+    double? long,
     String? prefer,
     String? xCallbackURL,
     String? idempotencyKey,
@@ -4786,8 +4786,8 @@ class TwitterApi {
 
     final _queryParameters = <String, dynamic>{
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
-      r'lat': encodeQueryParameter(_serializers, lat, const FullType(num)),
-      r'long': encodeQueryParameter(_serializers, long, const FullType(num)),
+      r'lat': encodeQueryParameter(_serializers, lat, const FullType(double)),
+      r'long': encodeQueryParameter(_serializers, long, const FullType(double)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),

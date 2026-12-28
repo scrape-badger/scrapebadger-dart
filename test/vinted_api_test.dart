@@ -101,7 +101,7 @@ void main() {
     //
     // Search Vinted catalog items with filters.
     //
-    //Future<PortalApiRoutersVintedSchemasSearchResponse> vintedSearchVintedItems(String query, { String market, String sellerCountry, int page, int perPage, num priceFrom, num priceTo, String brandIds, String catalogIds, String colorIds, String sizeIds, String materialIds, int time, String searchSessionId, String statusIds, String order, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<PortalApiRoutersVintedSchemasSearchResponse> vintedSearchVintedItems(String query, { String market, String sellerCountry, int page, int perPage, double priceFrom, double priceTo, String brandIds, String catalogIds, String colorIds, String sizeIds, String materialIds, int time, String searchSessionId, String statusIds, String order, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test vintedSearchVintedItems', () async {
       // TODO
     });

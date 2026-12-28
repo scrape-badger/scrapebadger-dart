@@ -32,7 +32,7 @@ void main() {
       // TODO
     });
 
-    // num creditsDeducted
+    // double creditsDeducted
     test('to test the property `creditsDeducted`', () async {
       // TODO
     });
@@ -42,7 +42,7 @@ void main() {
       // TODO
     });
 
-    // num rateApplied
+    // double rateApplied
     test('to test the property `rateApplied`', () async {
       // TODO
     });

@@ -9,7 +9,7 @@ import 'package:scrapebadger/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **requests** | [**BuiltList&lt;BatchItem&gt;**](BatchItem.md) |  | 
-**callbackUrl** | **String** |  | [optional] 
+**callbackUrl** | **String** | Webhook for every item. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

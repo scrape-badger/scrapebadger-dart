@@ -14,12 +14,13 @@ part 'batch_request.g.dart';
 ///
 /// Properties:
 /// * [requests] 
-/// * [callbackUrl] 
+/// * [callbackUrl] - Webhook for every item.
 @BuiltValue()
 abstract class BatchRequest implements Built<BatchRequest, BatchRequestBuilder> {
   @BuiltValueField(wireName: r'requests')
   BuiltList<BatchItem> get requests;
 
+  /// Webhook for every item.
   @BuiltValueField(wireName: r'callback_url')
   String? get callbackUrl;
 

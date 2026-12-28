@@ -4,7 +4,6 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
-import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -14,7 +13,7 @@ part 'extract_rule.g.dart';
 ///
 /// Properties:
 /// * [selector] - CSS or XPath selector.
-/// * [type] 
+/// * [type] - Selector language; inferred from the selector when unset.
 /// * [all] - Return every match as a list, not just the first.
 /// * [output] - An element's text content, or its outer HTML.
 @BuiltValue()
@@ -23,6 +22,7 @@ abstract class ExtractRule implements Built<ExtractRule, ExtractRuleBuilder> {
   @BuiltValueField(wireName: r'selector')
   String get selector;
 
+  /// Selector language; inferred from the selector when unset.
   @BuiltValueField(wireName: r'type')
   ExtractRuleTypeEnum? get type;
   // enum typeEnum {  css,  xpath,  };
@@ -170,8 +170,10 @@ class _$ExtractRuleSerializer implements PrimitiveSerializer<ExtractRule> {
 
 class ExtractRuleTypeEnum extends EnumClass {
 
+  /// Selector language; inferred from the selector when unset.
   @BuiltValueEnumConst(wireName: r'css')
   static const ExtractRuleTypeEnum css = _$extractRuleTypeEnum_css;
+  /// Selector language; inferred from the selector when unset.
   @BuiltValueEnumConst(wireName: r'xpath')
   static const ExtractRuleTypeEnum xpath = _$extractRuleTypeEnum_xpath;
 

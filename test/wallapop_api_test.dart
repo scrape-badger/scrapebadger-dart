@@ -92,7 +92,7 @@ void main() {
     //
     // Search Wallapop listings (40 per page). Needs a query, a category_id, subcategory_ids, or a combination.
     //
-    //Future<JsonObject> wallapopSearchListings({ String query, String market, num latitude, num longitude, int distanceKm, int categoryId, String subcategoryIds, num minPrice, num maxPrice, String condition, String brand, String model, String color, String timeFilter, bool shippable, bool hasWarranty, bool refurbished, int minYear, int maxYear, int minKm, int maxKm, String gearbox, int minHorsepower, int maxHorsepower, String orderBy, String nextPage, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> wallapopSearchListings({ String query, String market, double latitude, double longitude, int distanceKm, int categoryId, String subcategoryIds, double minPrice, double maxPrice, String condition, String brand, String model, String color, String timeFilter, bool shippable, bool hasWarranty, bool refurbished, int minYear, int maxYear, int minKm, int maxKm, String gearbox, int minHorsepower, int maxHorsepower, String orderBy, String nextPage, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test wallapopSearchListings', () async {
       // TODO
     });

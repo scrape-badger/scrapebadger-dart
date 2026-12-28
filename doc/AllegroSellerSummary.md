@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **notRecommended** | **int** |  | 
 **uniqueRecommended** | **int** |  | 
 **uniqueNotRecommended** | **int** |  | 
-**recommendedPercent** | **num** |  | 
+**recommendedPercent** | **double** |  | 
 **received** | **int** |  | 
 **removed** | **int** |  | 
 **removedByAdmin** | **int** |  | 
@@ -25,7 +25,7 @@ Name | Type | Description | Notes
 **removedAfterCompensation** | **int** |  | 
 **excluded** | **int** |  | 
 **createdAt** | **String** |  | 
-**createdUtc** | **num** |  | 
+**createdUtc** | **double** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

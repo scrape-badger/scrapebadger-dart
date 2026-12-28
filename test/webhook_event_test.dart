@@ -17,6 +17,7 @@ void main() {
       // TODO
     });
 
+    // Set for an item of `POST /v1/batch`.
     // String batchId
     test('to test the property `batchId`', () async {
       // TODO
@@ -50,6 +51,7 @@ void main() {
       // TODO
     });
 
+    // The call's body: parsed JSON for a JSON response, else text; null when omitted.
     // JsonObject body
     test('to test the property `body`', () async {
       // TODO

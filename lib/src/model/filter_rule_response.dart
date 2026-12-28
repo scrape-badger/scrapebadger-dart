@@ -35,7 +35,7 @@ abstract class FilterRuleResponse implements Built<FilterRuleResponse, FilterRul
   String get query;
 
   @BuiltValueField(wireName: r'interval_seconds')
-  num get intervalSeconds;
+  double get intervalSeconds;
 
   @BuiltValueField(wireName: r'max_results_per_poll')
   int get maxResultsPerPoll;
@@ -53,7 +53,7 @@ abstract class FilterRuleResponse implements Built<FilterRuleResponse, FilterRul
   bool get webhookSecretSet;
 
   @BuiltValueField(wireName: r'total_credits_burned')
-  num get totalCreditsBurned;
+  double get totalCreditsBurned;
 
   @BuiltValueField(wireName: r'created_at')
   DateTime get createdAt;
@@ -102,7 +102,7 @@ class _$FilterRuleResponseSerializer implements PrimitiveSerializer<FilterRuleRe
     yield r'interval_seconds';
     yield serializers.serialize(
       object.intervalSeconds,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
     yield r'max_results_per_poll';
     yield serializers.serialize(
@@ -132,7 +132,7 @@ class _$FilterRuleResponseSerializer implements PrimitiveSerializer<FilterRuleRe
     yield r'total_credits_burned';
     yield serializers.serialize(
       object.totalCreditsBurned,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
     yield r'created_at';
     yield serializers.serialize(
@@ -191,8 +191,8 @@ class _$FilterRuleResponseSerializer implements PrimitiveSerializer<FilterRuleRe
         case r'interval_seconds':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.intervalSeconds = valueDes;
           break;
         case r'max_results_per_poll':
@@ -235,8 +235,8 @@ class _$FilterRuleResponseSerializer implements PrimitiveSerializer<FilterRuleRe
         case r'total_credits_burned':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.totalCreditsBurned = valueDes;
           break;
         case r'created_at':

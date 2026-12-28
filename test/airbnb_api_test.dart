@@ -74,7 +74,7 @@ void main() {
     //
     // Search Airbnb stays by place name and/or map bounding box, with dates, guests, price and property filters. Paginate with the `cursor`.
     //
-    //Future<JsonObject> airbnbSearchStays({ String location, num neLat, num neLng, num swLat, num swLng, String checkIn, String checkOut, int adults, int children, int infants, int pets, int priceMin, int priceMax, int minBedrooms, int minBeds, int minBathrooms, String roomType, String cursor, int limit, String currency, String locale, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> airbnbSearchStays({ String location, double neLat, double neLng, double swLat, double swLng, String checkIn, String checkOut, int adults, int children, int infants, int pets, int priceMin, int priceMax, int minBedrooms, int minBeds, int minBathrooms, String roomType, String cursor, int limit, String currency, String locale, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test airbnbSearchStays', () async {
       // TODO
     });

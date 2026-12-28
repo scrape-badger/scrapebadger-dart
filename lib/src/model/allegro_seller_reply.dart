@@ -35,7 +35,7 @@ abstract class AllegroSellerReply implements Built<AllegroSellerReply, AllegroSe
   String? get createdAt;
 
   @BuiltValueField(wireName: r'created_utc')
-  num? get createdUtc;
+  double? get createdUtc;
 
   AllegroSellerReply._();
 
@@ -88,7 +88,7 @@ class _$AllegroSellerReplySerializer implements PrimitiveSerializer<AllegroSelle
     yield r'created_utc';
     yield object.createdUtc == null ? null : serializers.serialize(
       object.createdUtc,
-      specifiedType: const FullType.nullable(num),
+      specifiedType: const FullType.nullable(double),
     );
   }
 
@@ -152,8 +152,8 @@ class _$AllegroSellerReplySerializer implements PrimitiveSerializer<AllegroSelle
         case r'created_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.createdUtc = valueDes;
           break;

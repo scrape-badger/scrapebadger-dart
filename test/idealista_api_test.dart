@@ -83,7 +83,7 @@ void main() {
     //
     // Full inventory for a location, beating Idealista's ~1800 per-search cap via price-range tiling (deduped). Billed per page fetched.
     //
-    //Future<JsonObject> idealistaSearchAllBeatsResultCap(String location, { String operation, String propertyType, String market, int maxResults, num minPrice, num maxPrice, num minSize, num maxSize, int minRooms, int maxRooms, String locale, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> idealistaSearchAllBeatsResultCap(String location, { String operation, String propertyType, String market, int maxResults, double minPrice, double maxPrice, double minSize, double maxSize, int minRooms, int maxRooms, String locale, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test idealistaSearchAllBeatsResultCap', () async {
       // TODO
     });
@@ -92,7 +92,7 @@ void main() {
     //
     // Search Idealista real-estate listings by location code.
     //
-    //Future<JsonObject> idealistaSearchListings(String location, { String operation, String propertyType, String market, int page, int maxItems, String sortBy, String sortOrder, num minPrice, num maxPrice, num minSize, num maxSize, int minRooms, int maxRooms, String locale, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> idealistaSearchListings(String location, { String operation, String propertyType, String market, int page, int maxItems, String sortBy, String sortOrder, double minPrice, double maxPrice, double minSize, double maxSize, int minRooms, int maxRooms, String locale, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test idealistaSearchListings', () async {
       // TODO
     });

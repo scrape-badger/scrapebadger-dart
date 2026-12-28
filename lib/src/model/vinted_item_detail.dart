@@ -33,8 +33,8 @@ part 'vinted_item_detail.g.dart';
 /// * [serviceFee] 
 /// * [totalItemPrice] 
 /// * [contentSource] 
-/// * [sellerCountryCode] 
-/// * [similarityScore] 
+/// * [sellerCountryCode] - Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter.
+/// * [similarityScore] - Visual similarity to the query image, on Vinted's own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item.
 /// * [user] 
 /// * [photo] 
 /// * [photos] 
@@ -56,8 +56,8 @@ part 'vinted_item_detail.g.dart';
 /// * [statusId] 
 /// * [brandId] 
 /// * [category] 
-/// * [uploadDate] 
-/// * [uploadedAt] 
+/// * [uploadDate] - Vinted's own 'listed' wording, localised and relative ('9 uur geleden', 'Il y a 2 heures'). Some markets render it with no number at all ('godziny'), so it cannot be parsed into a date -- use uploaded_at.
+/// * [uploadedAt] - Approximate absolute upload time, ISO 8601 UTC (e.g. '2026-09-23T11:28:44Z'), derived from the earliest photo Vinted timestamps, since the listing itself carries no creation time. It is approximate in both directions: replacing a photo after listing moves it later, and a photo uploaded before publishing can predate the listing by about 30 minutes. Null when Vinted stamps no photo. Item detail only -- search and image search responses carry no photo timestamps.
 @BuiltValue()
 abstract class VintedItemDetail implements Built<VintedItemDetail, VintedItemDetailBuilder> {
   @BuiltValueField(wireName: r'id')
@@ -111,11 +111,13 @@ abstract class VintedItemDetail implements Built<VintedItemDetail, VintedItemDet
   @BuiltValueField(wireName: r'content_source')
   String? get contentSource;
 
+  /// Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter.
   @BuiltValueField(wireName: r'seller_country_code')
   String? get sellerCountryCode;
 
+  /// Visual similarity to the query image, on Vinted's own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item.
   @BuiltValueField(wireName: r'similarity_score')
-  num? get similarityScore;
+  double? get similarityScore;
 
   @BuiltValueField(wireName: r'user')
   VintedUserSummary? get user;
@@ -180,9 +182,11 @@ abstract class VintedItemDetail implements Built<VintedItemDetail, VintedItemDet
   @BuiltValueField(wireName: r'category')
   BuiltList<String>? get category;
 
+  /// Vinted's own 'listed' wording, localised and relative ('9 uur geleden', 'Il y a 2 heures'). Some markets render it with no number at all ('godziny'), so it cannot be parsed into a date -- use uploaded_at.
   @BuiltValueField(wireName: r'upload_date')
   String? get uploadDate;
 
+  /// Approximate absolute upload time, ISO 8601 UTC (e.g. '2026-09-23T11:28:44Z'), derived from the earliest photo Vinted timestamps, since the listing itself carries no creation time. It is approximate in both directions: replacing a photo after listing moves it later, and a photo uploaded before publishing can predate the listing by about 30 minutes. Null when Vinted stamps no photo. Item detail only -- search and image search responses carry no photo timestamps.
   @BuiltValueField(wireName: r'uploaded_at')
   String? get uploadedAt;
 
@@ -343,7 +347,7 @@ class _$VintedItemDetailSerializer implements PrimitiveSerializer<VintedItemDeta
       yield r'similarity_score';
       yield serializers.serialize(
         object.similarityScore,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.user != null) {
@@ -669,8 +673,8 @@ class _$VintedItemDetailSerializer implements PrimitiveSerializer<VintedItemDeta
         case r'similarity_score':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.similarityScore = valueDes;
           break;

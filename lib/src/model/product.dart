@@ -3,22 +3,9 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:scrapebadger/src/model/issellingfast.dart';
-import 'package:scrapebadger/src/model/url.dart';
-import 'package:scrapebadger/src/model/colour.dart';
-import 'package:scrapebadger/src/model/gender.dart';
-import 'package:scrapebadger/src/model/imageurl.dart';
-import 'package:scrapebadger/src/model/isinstock.dart';
-import 'package:scrapebadger/src/model/brandid.dart';
-import 'package:scrapebadger/src/model/variant.dart';
-import 'package:scrapebadger/src/model/brandname.dart';
-import 'package:scrapebadger/src/model/colourwayid.dart';
-import 'package:scrapebadger/src/model/description1.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:scrapebadger/src/model/product_price.dart';
-import 'package:scrapebadger/src/model/productcode.dart';
-import 'package:scrapebadger/src/model/ratings.dart';
-import 'package:scrapebadger/src/model/isrestockingsoon.dart';
+import 'package:scrapebadger/src/model/price.dart';
+import 'package:scrapebadger/src/model/variant.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -57,58 +44,58 @@ abstract class Product implements Built<Product, ProductBuilder> {
   String get name;
 
   @BuiltValueField(wireName: r'productCode')
-  Productcode? get productCode;
+  JsonObject? get productCode;
 
   @BuiltValueField(wireName: r'brandName')
-  Brandname? get brandName;
+  String? get brandName;
 
   @BuiltValueField(wireName: r'brandId')
-  Brandid? get brandId;
+  int? get brandId;
 
   @BuiltValueField(wireName: r'colour')
-  Colour? get colour;
+  String? get colour;
 
   @BuiltValueField(wireName: r'colourWayId')
-  Colourwayid? get colourWayId;
+  int? get colourWayId;
 
   @BuiltValueField(wireName: r'price')
-  ProductPrice? get price;
+  Price? get price;
 
   @BuiltValueField(wireName: r'url')
-  Url? get url;
+  String? get url;
 
   @BuiltValueField(wireName: r'imageUrl')
-  Imageurl? get imageUrl;
+  String? get imageUrl;
 
   @BuiltValueField(wireName: r'additionalImageUrls')
   BuiltList<String>? get additionalImageUrls;
 
   @BuiltValueField(wireName: r'images')
-  BuiltList<BuiltMap<String, JsonObject?>?>? get images;
+  BuiltList<BuiltMap<String, JsonObject?>>? get images;
 
   @BuiltValueField(wireName: r'variants')
   BuiltList<Variant>? get variants;
 
   @BuiltValueField(wireName: r'isSellingFast')
-  Issellingfast? get isSellingFast;
+  bool? get isSellingFast;
 
   @BuiltValueField(wireName: r'isRestockingSoon')
-  Isrestockingsoon? get isRestockingSoon;
+  bool? get isRestockingSoon;
 
   @BuiltValueField(wireName: r'isInStock')
-  Isinstock? get isInStock;
+  bool? get isInStock;
 
   @BuiltValueField(wireName: r'gender')
-  Gender? get gender;
+  String? get gender;
 
   @BuiltValueField(wireName: r'description')
-  Description1? get description;
+  BuiltMap<String, JsonObject?>? get description;
 
   @BuiltValueField(wireName: r'ratings')
-  Ratings? get ratings;
+  BuiltMap<String, JsonObject?>? get ratings;
 
   @BuiltValueField(wireName: r'breadcrumbs')
-  BuiltList<BuiltMap<String, JsonObject?>?>? get breadcrumbs;
+  BuiltList<BuiltMap<String, JsonObject?>>? get breadcrumbs;
 
   Product._();
 
@@ -147,56 +134,56 @@ class _$ProductSerializer implements PrimitiveSerializer<Product> {
       yield r'productCode';
       yield serializers.serialize(
         object.productCode,
-        specifiedType: const FullType(Productcode),
+        specifiedType: const FullType.nullable(JsonObject),
       );
     }
     if (object.brandName != null) {
       yield r'brandName';
       yield serializers.serialize(
         object.brandName,
-        specifiedType: const FullType(Brandname),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.brandId != null) {
       yield r'brandId';
       yield serializers.serialize(
         object.brandId,
-        specifiedType: const FullType(Brandid),
+        specifiedType: const FullType.nullable(int),
       );
     }
     if (object.colour != null) {
       yield r'colour';
       yield serializers.serialize(
         object.colour,
-        specifiedType: const FullType(Colour),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.colourWayId != null) {
       yield r'colourWayId';
       yield serializers.serialize(
         object.colourWayId,
-        specifiedType: const FullType(Colourwayid),
+        specifiedType: const FullType.nullable(int),
       );
     }
     if (object.price != null) {
       yield r'price';
       yield serializers.serialize(
         object.price,
-        specifiedType: const FullType(ProductPrice),
+        specifiedType: const FullType.nullable(Price),
       );
     }
     if (object.url != null) {
       yield r'url';
       yield serializers.serialize(
         object.url,
-        specifiedType: const FullType.nullable(Url),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.imageUrl != null) {
       yield r'imageUrl';
       yield serializers.serialize(
         object.imageUrl,
-        specifiedType: const FullType(Imageurl),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.additionalImageUrls != null) {
@@ -210,7 +197,7 @@ class _$ProductSerializer implements PrimitiveSerializer<Product> {
       yield r'images';
       yield serializers.serialize(
         object.images,
-        specifiedType: const FullType(BuiltList, [FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+        specifiedType: const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
       );
     }
     if (object.variants != null) {
@@ -224,49 +211,49 @@ class _$ProductSerializer implements PrimitiveSerializer<Product> {
       yield r'isSellingFast';
       yield serializers.serialize(
         object.isSellingFast,
-        specifiedType: const FullType(Issellingfast),
+        specifiedType: const FullType.nullable(bool),
       );
     }
     if (object.isRestockingSoon != null) {
       yield r'isRestockingSoon';
       yield serializers.serialize(
         object.isRestockingSoon,
-        specifiedType: const FullType(Isrestockingsoon),
+        specifiedType: const FullType.nullable(bool),
       );
     }
     if (object.isInStock != null) {
       yield r'isInStock';
       yield serializers.serialize(
         object.isInStock,
-        specifiedType: const FullType(Isinstock),
+        specifiedType: const FullType.nullable(bool),
       );
     }
     if (object.gender != null) {
       yield r'gender';
       yield serializers.serialize(
         object.gender,
-        specifiedType: const FullType(Gender),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.description != null) {
       yield r'description';
       yield serializers.serialize(
         object.description,
-        specifiedType: const FullType(Description1),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
     if (object.ratings != null) {
       yield r'ratings';
       yield serializers.serialize(
         object.ratings,
-        specifiedType: const FullType(Ratings),
+        specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
     if (object.breadcrumbs != null) {
       yield r'breadcrumbs';
       yield serializers.serialize(
         object.breadcrumbs,
-        specifiedType: const FullType(BuiltList, [FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+        specifiedType: const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
       );
     }
   }
@@ -309,59 +296,66 @@ class _$ProductSerializer implements PrimitiveSerializer<Product> {
         case r'productCode':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Productcode),
-          ) as Productcode;
-          result.productCode.replace(valueDes);
+            specifiedType: const FullType.nullable(JsonObject),
+          ) as JsonObject?;
+          if (valueDes == null) continue;
+          result.productCode = valueDes;
           break;
         case r'brandName':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Brandname),
-          ) as Brandname;
-          result.brandName.replace(valueDes);
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.brandName = valueDes;
           break;
         case r'brandId':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Brandid),
-          ) as Brandid;
-          result.brandId.replace(valueDes);
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.brandId = valueDes;
           break;
         case r'colour':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Colour),
-          ) as Colour;
-          result.colour.replace(valueDes);
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.colour = valueDes;
           break;
         case r'colourWayId':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Colourwayid),
-          ) as Colourwayid;
-          result.colourWayId.replace(valueDes);
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.colourWayId = valueDes;
           break;
         case r'price':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ProductPrice),
-          ) as ProductPrice;
+            specifiedType: const FullType.nullable(Price),
+          ) as Price?;
+          if (valueDes == null) continue;
           result.price.replace(valueDes);
           break;
         case r'url':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Url),
-          ) as Url?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.url.replace(valueDes);
+          result.url = valueDes;
           break;
         case r'imageUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Imageurl),
-          ) as Imageurl;
-          result.imageUrl.replace(valueDes);
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.imageUrl = valueDes;
           break;
         case r'additionalImageUrls':
           final valueDes = serializers.deserialize(
@@ -373,8 +367,8 @@ class _$ProductSerializer implements PrimitiveSerializer<Product> {
         case r'images':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
-          ) as BuiltList<BuiltMap<String, JsonObject?>?>;
+            specifiedType: const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+          ) as BuiltList<BuiltMap<String, JsonObject?>>;
           result.images.replace(valueDes);
           break;
         case r'variants':
@@ -387,50 +381,56 @@ class _$ProductSerializer implements PrimitiveSerializer<Product> {
         case r'isSellingFast':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Issellingfast),
-          ) as Issellingfast;
-          result.isSellingFast.replace(valueDes);
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.isSellingFast = valueDes;
           break;
         case r'isRestockingSoon':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Isrestockingsoon),
-          ) as Isrestockingsoon;
-          result.isRestockingSoon.replace(valueDes);
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.isRestockingSoon = valueDes;
           break;
         case r'isInStock':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Isinstock),
-          ) as Isinstock;
-          result.isInStock.replace(valueDes);
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.isInStock = valueDes;
           break;
         case r'gender':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Gender),
-          ) as Gender;
-          result.gender.replace(valueDes);
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.gender = valueDes;
           break;
         case r'description':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Description1),
-          ) as Description1;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
+          if (valueDes == null) continue;
           result.description.replace(valueDes);
           break;
         case r'ratings':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Ratings),
-          ) as Ratings;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+          ) as BuiltMap<String, JsonObject?>?;
+          if (valueDes == null) continue;
           result.ratings.replace(valueDes);
           break;
         case r'breadcrumbs':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
-          ) as BuiltList<BuiltMap<String, JsonObject?>?>;
+            specifiedType: const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+          ) as BuiltList<BuiltMap<String, JsonObject?>>;
           result.breadcrumbs.replace(valueDes);
           break;
         default:

@@ -8,13 +8,13 @@ import 'package:scrapebadger/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**rating** | **num** |  | 
+**rating** | **double** |  | 
 **body** | **String** |  | 
 **publishedAt** | **String** |  | 
-**publishedUtc** | **num** |  | 
+**publishedUtc** | **double** |  | 
 **featureMentions** | [**BuiltList&lt;AllegroFeatureMention&gt;**](AllegroFeatureMention.md) |  | [optional] 
-**helpfulPercent** | **num** |  | [optional] 
-**unhelpfulPercent** | **num** |  | [optional] 
+**helpfulPercent** | **double** |  | [optional] 
+**unhelpfulPercent** | **double** |  | [optional] 
 **flags** | **BuiltList&lt;String&gt;** |  | 
 **translatedBody** | **String** |  | 
 **translatedPros** | **String** |  | 

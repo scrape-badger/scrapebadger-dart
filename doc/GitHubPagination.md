@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **hasNext** | **bool** |  | 
 **page** | **int** |  | [optional] 
 **nextPage** | **int** |  | [optional] 
-**nextPageToken** | **String** |  | [optional] 
+**nextPageToken** | **String** | Opaque cursor for the stars tab only. | [optional] 
 **total** | **int** |  | [optional] 
 **pageCount** | **int** |  | [optional] 
 

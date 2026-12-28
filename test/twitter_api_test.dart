@@ -434,7 +434,7 @@ void main() {
     //
     // Search for places by query or coordinates.
     //
-    //Future<JsonObject> twitterSearchPlaces({ String query, num lat, num long, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> twitterSearchPlaces({ String query, double lat, double long, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test twitterSearchPlaces', () async {
       // TODO
     });

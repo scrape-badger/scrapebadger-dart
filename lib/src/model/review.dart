@@ -22,15 +22,15 @@ part 'review.g.dart';
 /// * [rating] 
 /// * [language] 
 /// * [publishedAt] 
-/// * [experiencedAt] 
+/// * [experiencedAt] - Date of the experience.
 /// * [updatedAt] 
 /// * [likes] 
-/// * [source_] 
+/// * [source_] - How the review was collected, e.g. Organic, Invitation.
 /// * [isVerified] 
 /// * [verificationLevel] 
 /// * [verificationSource] 
 /// * [consumer] 
-/// * [reply] 
+/// * [reply] - The business's public reply.
 @BuiltValue()
 abstract class Review implements Built<Review, ReviewBuilder> {
   @BuiltValueField(wireName: r'id')
@@ -54,6 +54,7 @@ abstract class Review implements Built<Review, ReviewBuilder> {
   @BuiltValueField(wireName: r'published_at')
   String? get publishedAt;
 
+  /// Date of the experience.
   @BuiltValueField(wireName: r'experienced_at')
   String? get experiencedAt;
 
@@ -63,6 +64,7 @@ abstract class Review implements Built<Review, ReviewBuilder> {
   @BuiltValueField(wireName: r'likes')
   int get likes;
 
+  /// How the review was collected, e.g. Organic, Invitation.
   @BuiltValueField(wireName: r'source')
   String? get source_;
 
@@ -78,6 +80,7 @@ abstract class Review implements Built<Review, ReviewBuilder> {
   @BuiltValueField(wireName: r'consumer')
   Consumer get consumer;
 
+  /// The business's public reply.
   @BuiltValueField(wireName: r'reply')
   Reply? get reply;
 

@@ -13,6 +13,7 @@ void main() {
       // TODO
     });
 
+    // The smallest `retry_after_seconds` among the rows that are not ready. Null when every row is resolved or failed.
     // int retryAfterSeconds
     test('to test the property `retryAfterSeconds`', () async {
       // TODO

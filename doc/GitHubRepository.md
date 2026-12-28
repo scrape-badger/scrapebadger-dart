@@ -30,8 +30,8 @@ Name | Type | Description | Notes
 **license** | **String** |  | [optional] 
 **topics** | **BuiltList&lt;String&gt;** |  | [optional] 
 **participation** | **BuiltList&lt;int&gt;** |  | [optional] 
-**updatedAt** | **String** |  | [optional] 
-**updatedUtc** | **num** |  | [optional] 
+**updatedAt** | [**DateTime**](DateTime.md) |  | [optional] 
+**updatedUtc** | **double** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

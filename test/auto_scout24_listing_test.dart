@@ -42,7 +42,7 @@ void main() {
       // TODO
     });
 
-    // num price
+    // double price
     test('to test the property `price`', () async {
       // TODO
     });
@@ -162,6 +162,7 @@ void main() {
       // TODO
     });
 
+    // Month precision, YYYY-MM; no invented day.
     // String firstRegistration
     test('to test the property `firstRegistration`', () async {
       // TODO
@@ -177,12 +178,12 @@ void main() {
       // TODO
     });
 
-    // num powerKw
+    // double powerKw
     test('to test the property `powerKw`', () async {
       // TODO
     });
 
-    // num powerHp
+    // double powerHp
     test('to test the property `powerHp`', () async {
       // TODO
     });
@@ -207,7 +208,7 @@ void main() {
       // TODO
     });
 
-    // num availableUtc
+    // double availableUtc
     test('to test the property `availableUtc`', () async {
       // TODO
     });
@@ -227,7 +228,7 @@ void main() {
       // TODO
     });
 
-    // num rating
+    // double rating
     test('to test the property `rating`', () async {
       // TODO
     });

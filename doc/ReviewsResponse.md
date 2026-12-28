@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **totalPages** | **int** | Pages reachable, at most 10. | 
 **totalReviews** | **int** | Reviews matching the filters. | 
 **hasMore** | **bool** |  | 
-**filters** | [**AppliedFilters**](AppliedFilters.md) | The filters Trustpilot applied. | 
+**filters** | [**AppliedFilters**](AppliedFilters.md) |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

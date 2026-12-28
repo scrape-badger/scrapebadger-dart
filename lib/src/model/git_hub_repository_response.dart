@@ -30,11 +30,11 @@ part 'git_hub_repository_response.g.dart';
 /// * [latestRelease] 
 /// * [contributors] 
 /// * [contributorsTruncated] 
-/// * [dependents] 
+/// * [dependents] - Dependent owner account preview; not a repository or dependency tree.
 /// * [dependentsTruncated] 
 /// * [funding] 
 /// * [communityFiles] 
-/// * [metadataAvailable] 
+/// * [metadataAvailable] - Whether supplemental public REST metadata was available.
 @BuiltValue()
 abstract class GitHubRepositoryResponse implements Built<GitHubRepositoryResponse, GitHubRepositoryResponseBuilder> {
   @BuiltValueField(wireName: r'repository')
@@ -61,6 +61,7 @@ abstract class GitHubRepositoryResponse implements Built<GitHubRepositoryRespons
   @BuiltValueField(wireName: r'contributors_truncated')
   bool? get contributorsTruncated;
 
+  /// Dependent owner account preview; not a repository or dependency tree.
   @BuiltValueField(wireName: r'dependents')
   BuiltList<GitHubRepositoryAccount>? get dependents;
 
@@ -73,6 +74,7 @@ abstract class GitHubRepositoryResponse implements Built<GitHubRepositoryRespons
   @BuiltValueField(wireName: r'community_files')
   BuiltList<GitHubCommunityFile>? get communityFiles;
 
+  /// Whether supplemental public REST metadata was available.
   @BuiltValueField(wireName: r'metadata_available')
   bool? get metadataAvailable;
 

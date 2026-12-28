@@ -3,8 +3,6 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:built_collection/built_collection.dart';
-import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -13,26 +11,28 @@ part 'vinted_image_search_request.g.dart';
 /// Search by exactly one public image URL or base64-encoded image.
 ///
 /// Properties:
-/// * [imageUrl] 
-/// * [imageBase64] 
+/// * [imageUrl] - Public HTTP(S) image URL. Supply exactly one of image_url or image_base64.
+/// * [imageBase64] - JPEG, PNG or WebP, at most 5 MiB decoded. Bare base64 or a data:image/...;base64 URL.
 /// * [market] - Vinted market code; uk aliases gb
 /// * [page] 
 /// * [perPage] 
 /// * [priceFrom] 
 /// * [priceTo] 
-/// * [brandIds] 
-/// * [catalogIds] 
-/// * [colorIds] 
-/// * [sizeIds] 
-/// * [materialIds] 
-/// * [statusIds] 
-/// * [time] 
-/// * [searchSessionId] 
+/// * [brandIds] - Comma-separated brand IDs
+/// * [catalogIds] - Comma-separated category IDs
+/// * [colorIds] - Comma-separated color IDs
+/// * [sizeIds] - Comma-separated size IDs
+/// * [materialIds] - Comma-separated material IDs
+/// * [statusIds] - Comma-separated condition IDs
+/// * [time] - Pagination time from the preceding page
+/// * [searchSessionId] - Reuse across pages of one search
 @BuiltValue()
 abstract class VintedImageSearchRequest implements Built<VintedImageSearchRequest, VintedImageSearchRequestBuilder> {
+  /// Public HTTP(S) image URL. Supply exactly one of image_url or image_base64.
   @BuiltValueField(wireName: r'image_url')
   String? get imageUrl;
 
+  /// JPEG, PNG or WebP, at most 5 MiB decoded. Bare base64 or a data:image/...;base64 URL.
   @BuiltValueField(wireName: r'image_base64')
   String? get imageBase64;
 
@@ -47,32 +47,40 @@ abstract class VintedImageSearchRequest implements Built<VintedImageSearchReques
   int? get perPage;
 
   @BuiltValueField(wireName: r'price_from')
-  num? get priceFrom;
+  double? get priceFrom;
 
   @BuiltValueField(wireName: r'price_to')
-  num? get priceTo;
+  double? get priceTo;
 
+  /// Comma-separated brand IDs
   @BuiltValueField(wireName: r'brand_ids')
   String? get brandIds;
 
+  /// Comma-separated category IDs
   @BuiltValueField(wireName: r'catalog_ids')
   String? get catalogIds;
 
+  /// Comma-separated color IDs
   @BuiltValueField(wireName: r'color_ids')
   String? get colorIds;
 
+  /// Comma-separated size IDs
   @BuiltValueField(wireName: r'size_ids')
   String? get sizeIds;
 
+  /// Comma-separated material IDs
   @BuiltValueField(wireName: r'material_ids')
   String? get materialIds;
 
+  /// Comma-separated condition IDs
   @BuiltValueField(wireName: r'status_ids')
   String? get statusIds;
 
+  /// Pagination time from the preceding page
   @BuiltValueField(wireName: r'time')
   int? get time;
 
+  /// Reuse across pages of one search
   @BuiltValueField(wireName: r'search_session_id')
   String? get searchSessionId;
 
@@ -141,14 +149,14 @@ class _$VintedImageSearchRequestSerializer implements PrimitiveSerializer<Vinted
       yield r'price_from';
       yield serializers.serialize(
         object.priceFrom,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.priceTo != null) {
       yield r'price_to';
       yield serializers.serialize(
         object.priceTo,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.brandIds != null) {
@@ -270,16 +278,16 @@ class _$VintedImageSearchRequestSerializer implements PrimitiveSerializer<Vinted
         case r'price_from':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.priceFrom = valueDes;
           break;
         case r'price_to':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.priceTo = valueDes;
           break;

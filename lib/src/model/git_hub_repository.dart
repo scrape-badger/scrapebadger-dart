@@ -107,10 +107,10 @@ abstract class GitHubRepository implements Built<GitHubRepository, GitHubReposit
   BuiltList<int>? get participation;
 
   @BuiltValueField(wireName: r'updated_at')
-  String? get updatedAt;
+  DateTime? get updatedAt;
 
   @BuiltValueField(wireName: r'updated_utc')
-  num? get updatedUtc;
+  double? get updatedUtc;
 
   GitHubRepository._();
 
@@ -283,14 +283,14 @@ class _$GitHubRepositorySerializer implements PrimitiveSerializer<GitHubReposito
       yield r'updated_at';
       yield serializers.serialize(
         object.updatedAt,
-        specifiedType: const FullType.nullable(String),
+        specifiedType: const FullType.nullable(DateTime),
       );
     }
     if (object.updatedUtc != null) {
       yield r'updated_utc';
       yield serializers.serialize(
         object.updatedUtc,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
   }
@@ -490,16 +490,16 @@ class _$GitHubRepositorySerializer implements PrimitiveSerializer<GitHubReposito
         case r'updated_at':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
           if (valueDes == null) continue;
           result.updatedAt = valueDes;
           break;
         case r'updated_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.updatedUtc = valueDes;
           break;

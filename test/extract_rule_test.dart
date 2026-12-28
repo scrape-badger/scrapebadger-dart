@@ -13,6 +13,7 @@ void main() {
       // TODO
     });
 
+    // Selector language; inferred from the selector when unset.
     // String type
     test('to test the property `type`', () async {
       // TODO

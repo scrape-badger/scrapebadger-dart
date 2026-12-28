@@ -9,7 +9,7 @@ import 'package:scrapebadger/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **String** |  | 
-**percentage** | **num** |  | [optional] 
+**percentage** | **double** |  | [optional] 
 **color** | **String** |  | [optional] 
 **bytes** | **int** |  | [optional] 
 

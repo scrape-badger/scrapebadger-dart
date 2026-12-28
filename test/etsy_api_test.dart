@@ -58,7 +58,7 @@ void main() {
 
     // Search listings
     //
-    //Future<JsonObject> etsySearchListings(String query, { int page, String country, String currency, String language, String sort, num minPrice, num maxPrice, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> etsySearchListings(String query, { int page, String country, String currency, String language, String sort, double minPrice, double maxPrice, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test etsySearchListings', () async {
       // TODO
     });

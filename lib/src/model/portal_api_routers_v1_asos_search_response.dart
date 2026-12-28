@@ -4,10 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:scrapebadger/src/model/product.dart';
-import 'package:scrapebadger/src/model/next_offset.dart';
-import 'package:scrapebadger/src/model/searchterm.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:scrapebadger/src/model/categoryname.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -32,10 +29,10 @@ abstract class PortalApiRoutersV1AsosSearchResponse implements Built<PortalApiRo
   String get market;
 
   @BuiltValueField(wireName: r'searchTerm')
-  Searchterm? get searchTerm;
+  String? get searchTerm;
 
   @BuiltValueField(wireName: r'categoryName')
-  Categoryname? get categoryName;
+  String? get categoryName;
 
   @BuiltValueField(wireName: r'total_results')
   int get totalResults;
@@ -47,13 +44,13 @@ abstract class PortalApiRoutersV1AsosSearchResponse implements Built<PortalApiRo
   int get limit;
 
   @BuiltValueField(wireName: r'next_offset')
-  NextOffset? get nextOffset;
+  int? get nextOffset;
 
   @BuiltValueField(wireName: r'products')
   BuiltList<Product> get products;
 
   @BuiltValueField(wireName: r'facets')
-  BuiltList<BuiltMap<String, JsonObject?>?>? get facets;
+  BuiltList<BuiltMap<String, JsonObject?>>? get facets;
 
   PortalApiRoutersV1AsosSearchResponse._();
 
@@ -87,14 +84,14 @@ class _$PortalApiRoutersV1AsosSearchResponseSerializer implements PrimitiveSeria
       yield r'searchTerm';
       yield serializers.serialize(
         object.searchTerm,
-        specifiedType: const FullType(Searchterm),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.categoryName != null) {
       yield r'categoryName';
       yield serializers.serialize(
         object.categoryName,
-        specifiedType: const FullType(Categoryname),
+        specifiedType: const FullType.nullable(String),
       );
     }
     yield r'total_results';
@@ -116,7 +113,7 @@ class _$PortalApiRoutersV1AsosSearchResponseSerializer implements PrimitiveSeria
       yield r'next_offset';
       yield serializers.serialize(
         object.nextOffset,
-        specifiedType: const FullType(NextOffset),
+        specifiedType: const FullType.nullable(int),
       );
     }
     yield r'products';
@@ -128,7 +125,7 @@ class _$PortalApiRoutersV1AsosSearchResponseSerializer implements PrimitiveSeria
       yield r'facets';
       yield serializers.serialize(
         object.facets,
-        specifiedType: const FullType(BuiltList, [FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+        specifiedType: const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
       );
     }
   }
@@ -164,16 +161,18 @@ class _$PortalApiRoutersV1AsosSearchResponseSerializer implements PrimitiveSeria
         case r'searchTerm':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Searchterm),
-          ) as Searchterm;
-          result.searchTerm.replace(valueDes);
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.searchTerm = valueDes;
           break;
         case r'categoryName':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Categoryname),
-          ) as Categoryname;
-          result.categoryName.replace(valueDes);
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.categoryName = valueDes;
           break;
         case r'total_results':
           final valueDes = serializers.deserialize(
@@ -199,9 +198,10 @@ class _$PortalApiRoutersV1AsosSearchResponseSerializer implements PrimitiveSeria
         case r'next_offset':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(NextOffset),
-          ) as NextOffset;
-          result.nextOffset.replace(valueDes);
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.nextOffset = valueDes;
           break;
         case r'products':
           final valueDes = serializers.deserialize(
@@ -213,8 +213,8 @@ class _$PortalApiRoutersV1AsosSearchResponseSerializer implements PrimitiveSeria
         case r'facets':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
-          ) as BuiltList<BuiltMap<String, JsonObject?>?>;
+            specifiedType: const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+          ) as BuiltList<BuiltMap<String, JsonObject?>>;
           result.facets.replace(valueDes);
           break;
         default:

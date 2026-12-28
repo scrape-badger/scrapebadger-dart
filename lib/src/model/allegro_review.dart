@@ -27,7 +27,7 @@ part 'allegro_review.g.dart';
 @BuiltValue()
 abstract class AllegroReview implements Built<AllegroReview, AllegroReviewBuilder> {
   @BuiltValueField(wireName: r'rating')
-  num get rating;
+  double get rating;
 
   @BuiltValueField(wireName: r'body')
   String get body;
@@ -36,7 +36,7 @@ abstract class AllegroReview implements Built<AllegroReview, AllegroReviewBuilde
   String get publishedAt;
 
   @BuiltValueField(wireName: r'published_utc')
-  num get publishedUtc;
+  double get publishedUtc;
 
   @BuiltValueField(wireName: r'id')
   String get id;
@@ -88,7 +88,7 @@ class _$AllegroReviewSerializer implements PrimitiveSerializer<AllegroReview> {
     yield r'rating';
     yield serializers.serialize(
       object.rating,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
     yield r'body';
     yield serializers.serialize(
@@ -103,7 +103,7 @@ class _$AllegroReviewSerializer implements PrimitiveSerializer<AllegroReview> {
     yield r'published_utc';
     yield serializers.serialize(
       object.publishedUtc,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(double),
     );
     yield r'id';
     yield serializers.serialize(
@@ -171,8 +171,8 @@ class _$AllegroReviewSerializer implements PrimitiveSerializer<AllegroReview> {
         case r'rating':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.rating = valueDes;
           break;
         case r'body':
@@ -192,8 +192,8 @@ class _$AllegroReviewSerializer implements PrimitiveSerializer<AllegroReview> {
         case r'published_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.publishedUtc = valueDes;
           break;
         case r'id':

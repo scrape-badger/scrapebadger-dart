@@ -18,7 +18,7 @@ part 'price_value.g.dart';
 @BuiltValue()
 abstract class PriceValue implements Built<PriceValue, PriceValueBuilder> {
   @BuiltValueField(wireName: r'value')
-  num? get value;
+  double? get value;
 
   @BuiltValueField(wireName: r'text')
   String? get text;
@@ -50,7 +50,7 @@ class _$PriceValueSerializer implements PrimitiveSerializer<PriceValue> {
       yield r'value';
       yield serializers.serialize(
         object.value,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.text != null) {
@@ -86,8 +86,8 @@ class _$PriceValueSerializer implements PrimitiveSerializer<PriceValue> {
         case r'value':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.value = valueDes;
           break;

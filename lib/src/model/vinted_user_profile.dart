@@ -55,7 +55,7 @@ abstract class VintedUserProfile implements Built<VintedUserProfile, VintedUserP
   int? get feedbackCount;
 
   @BuiltValueField(wireName: r'feedback_reputation')
-  num? get feedbackReputation;
+  double? get feedbackReputation;
 
   @BuiltValueField(wireName: r'positive_feedback_count')
   int? get positiveFeedbackCount;
@@ -177,7 +177,7 @@ class _$VintedUserProfileSerializer implements PrimitiveSerializer<VintedUserPro
       yield r'feedback_reputation';
       yield serializers.serialize(
         object.feedbackReputation,
-        specifiedType: const FullType(num),
+        specifiedType: const FullType(double),
       );
     }
     if (object.positiveFeedbackCount != null) {
@@ -342,8 +342,8 @@ class _$VintedUserProfileSerializer implements PrimitiveSerializer<VintedUserPro
         case r'feedback_reputation':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(double),
+          ) as double;
           result.feedbackReputation = valueDes;
           break;
         case r'positive_feedback_count':

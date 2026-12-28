@@ -15,8 +15,8 @@ Name | Type | Description | Notes
 **repository** | **String** |  | [optional] 
 **repositoryLink** | **String** |  | [optional] 
 **links** | [**BuiltList&lt;GitHubTextLink&gt;**](GitHubTextLink.md) |  | [optional] 
-**createdAt** | **String** |  | [optional] 
-**createdUtc** | **num** |  | [optional] 
+**createdAt** | [**DateTime**](DateTime.md) |  | [optional] 
+**createdUtc** | **double** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

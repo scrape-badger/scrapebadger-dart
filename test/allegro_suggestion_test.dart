@@ -17,7 +17,7 @@ void main() {
       // TODO
     });
 
-    // num imageAspect
+    // double imageAspect
     test('to test the property `imageAspect`', () async {
       // TODO
     });

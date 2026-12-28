@@ -1589,8 +1589,8 @@ class FacebookApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<JsonObject>> facebookResolveATownPostcodeToAMarketplaceLocation({ 
     String? query,
-    num? latitude,
-    num? longitude,
+    double? latitude,
+    double? longitude,
     String? country,
     String? prefer,
     String? xCallbackURL,
@@ -1631,8 +1631,8 @@ class FacebookApi {
 
     final _queryParameters = <String, dynamic>{
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
-      r'latitude': encodeQueryParameter(_serializers, latitude, const FullType(num)),
-      r'longitude': encodeQueryParameter(_serializers, longitude, const FullType(num)),
+      r'latitude': encodeQueryParameter(_serializers, latitude, const FullType(double)),
+      r'longitude': encodeQueryParameter(_serializers, longitude, const FullType(double)),
       r'country': encodeQueryParameter(_serializers, country, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),

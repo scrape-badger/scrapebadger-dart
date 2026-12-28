@@ -14,8 +14,8 @@ Name | Type | Description | Notes
 **trustpilotUrl** | **String** |  | 
 **websiteUrl** | **String** |  | [optional] 
 **logoUrl** | **String** |  | [optional] 
-**trustScore** | **num** |  | [optional] 
-**stars** | **num** |  | [optional] 
+**trustScore** | **double** | TrustScore, 1.0-5.0. | [optional] 
+**stars** | **double** | Star rating shown, in half stars. | [optional] 
 **reviewCount** | **int** |  | 
 **reviewCountLast12Months** | **int** |  | [optional] 
 **ratingDistribution** | [**RatingDistribution**](RatingDistribution.md) |  | [optional] 

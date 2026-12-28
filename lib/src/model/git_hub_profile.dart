@@ -29,7 +29,7 @@ part 'git_hub_profile.g.dart';
 /// * [description] 
 /// * [pronouns] 
 /// * [localTime] 
-/// * [utcOffset] 
+/// * [utcOffset] - Public profile UTC offset in hours.
 /// * [company] 
 /// * [location] 
 /// * [email] 
@@ -38,7 +38,7 @@ part 'git_hub_profile.g.dart';
 /// * [hireable] 
 /// * [socialAccounts] 
 /// * [status] 
-/// * [followers] 
+/// * [followers] - Exact when public metadata is available.
 /// * [following] 
 /// * [repos] 
 /// * [publicRepos] 
@@ -112,8 +112,9 @@ abstract class GitHubProfile implements Built<GitHubProfile, GitHubProfileBuilde
   @BuiltValueField(wireName: r'local_time')
   String? get localTime;
 
+  /// Public profile UTC offset in hours.
   @BuiltValueField(wireName: r'utc_offset')
-  num? get utcOffset;
+  double? get utcOffset;
 
   @BuiltValueField(wireName: r'company')
   String? get company;
@@ -139,6 +140,7 @@ abstract class GitHubProfile implements Built<GitHubProfile, GitHubProfileBuilde
   @BuiltValueField(wireName: r'status')
   GitHubStatus? get status;
 
+  /// Exact when public metadata is available.
   @BuiltValueField(wireName: r'followers')
   int? get followers;
 
@@ -212,22 +214,22 @@ abstract class GitHubProfile implements Built<GitHubProfile, GitHubProfileBuilde
   bool? get hasRepositoryProjects;
 
   @BuiltValueField(wireName: r'created_at')
-  String? get createdAt;
+  DateTime? get createdAt;
 
   @BuiltValueField(wireName: r'created_utc')
-  num? get createdUtc;
+  double? get createdUtc;
 
   @BuiltValueField(wireName: r'updated_at')
-  String? get updatedAt;
+  DateTime? get updatedAt;
 
   @BuiltValueField(wireName: r'updated_utc')
-  num? get updatedUtc;
+  double? get updatedUtc;
 
   @BuiltValueField(wireName: r'archived_at')
-  String? get archivedAt;
+  DateTime? get archivedAt;
 
   @BuiltValueField(wireName: r'archived_utc')
-  num? get archivedUtc;
+  double? get archivedUtc;
 
   GitHubProfile._();
 
@@ -348,7 +350,7 @@ class _$GitHubProfileSerializer implements PrimitiveSerializer<GitHubProfile> {
       yield r'utc_offset';
       yield serializers.serialize(
         object.utcOffset,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.company != null) {
@@ -579,42 +581,42 @@ class _$GitHubProfileSerializer implements PrimitiveSerializer<GitHubProfile> {
       yield r'created_at';
       yield serializers.serialize(
         object.createdAt,
-        specifiedType: const FullType.nullable(String),
+        specifiedType: const FullType.nullable(DateTime),
       );
     }
     if (object.createdUtc != null) {
       yield r'created_utc';
       yield serializers.serialize(
         object.createdUtc,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.updatedAt != null) {
       yield r'updated_at';
       yield serializers.serialize(
         object.updatedAt,
-        specifiedType: const FullType.nullable(String),
+        specifiedType: const FullType.nullable(DateTime),
       );
     }
     if (object.updatedUtc != null) {
       yield r'updated_utc';
       yield serializers.serialize(
         object.updatedUtc,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
     if (object.archivedAt != null) {
       yield r'archived_at';
       yield serializers.serialize(
         object.archivedAt,
-        specifiedType: const FullType.nullable(String),
+        specifiedType: const FullType.nullable(DateTime),
       );
     }
     if (object.archivedUtc != null) {
       yield r'archived_utc';
       yield serializers.serialize(
         object.archivedUtc,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
   }
@@ -752,8 +754,8 @@ class _$GitHubProfileSerializer implements PrimitiveSerializer<GitHubProfile> {
         case r'utc_offset':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.utcOffset = valueDes;
           break;
@@ -1016,48 +1018,48 @@ class _$GitHubProfileSerializer implements PrimitiveSerializer<GitHubProfile> {
         case r'created_at':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
           if (valueDes == null) continue;
           result.createdAt = valueDes;
           break;
         case r'created_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.createdUtc = valueDes;
           break;
         case r'updated_at':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
           if (valueDes == null) continue;
           result.updatedAt = valueDes;
           break;
         case r'updated_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.updatedUtc = valueDes;
           break;
         case r'archived_at':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
           if (valueDes == null) continue;
           result.archivedAt = valueDes;
           break;
         case r'archived_utc':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.archivedUtc = valueDes;
           break;

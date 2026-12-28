@@ -62,6 +62,7 @@ void main() {
       // TODO
     });
 
+    // Public user overview only; omitted for organizations and other tabs.
     // GitHubContributions contributions
     test('to test the property `contributions`', () async {
       // TODO

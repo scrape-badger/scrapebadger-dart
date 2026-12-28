@@ -15,10 +15,10 @@ part 'async_callback_status.g.dart';
 /// * [requestId] 
 /// * [state] - `pending`: the call is still running. `delivering`: an attempt is under way or the next retry is due at `next_attempt_at`. `delivered`: the endpoint answered 2xx. `failed`: every attempt failed, a final status (not 408/429/5xx) came back, or a gateway restart interrupted the delivery (`last_error` \"interrupted (gateway restart)\").
 /// * [attempts] 
-/// * [lastStatus] 
-/// * [lastError] 
-/// * [nextAttemptAt] 
-/// * [deliveredAt] 
+/// * [lastStatus] - HTTP status of the last attempt.
+/// * [lastError] - Short error class of the last attempt, e.g. `HTTP 503`, `timeout`.
+/// * [nextAttemptAt] - Unix time of the next retry.
+/// * [deliveredAt] - Unix time.
 /// * [callbackHost] - Host of the callback URL only (never its path or query).
 @BuiltValue()
 abstract class AsyncCallbackStatus implements Built<AsyncCallbackStatus, AsyncCallbackStatusBuilder> {
@@ -33,15 +33,19 @@ abstract class AsyncCallbackStatus implements Built<AsyncCallbackStatus, AsyncCa
   @BuiltValueField(wireName: r'attempts')
   int get attempts;
 
+  /// HTTP status of the last attempt.
   @BuiltValueField(wireName: r'last_status')
   int? get lastStatus;
 
+  /// Short error class of the last attempt, e.g. `HTTP 503`, `timeout`.
   @BuiltValueField(wireName: r'last_error')
   String? get lastError;
 
+  /// Unix time of the next retry.
   @BuiltValueField(wireName: r'next_attempt_at')
   int? get nextAttemptAt;
 
+  /// Unix time.
   @BuiltValueField(wireName: r'delivered_at')
   int? get deliveredAt;
 

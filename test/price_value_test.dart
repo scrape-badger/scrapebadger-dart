@@ -7,7 +7,7 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(PriceValue, () {
-    // num value
+    // double value
     test('to test the property `value`', () async {
       // TODO
     });

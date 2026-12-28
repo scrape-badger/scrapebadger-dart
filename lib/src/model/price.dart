@@ -42,7 +42,7 @@ abstract class Price implements Built<Price, PriceBuilder> {
   bool? get isOutletPrice;
 
   @BuiltValueField(wireName: r'discountPercentage')
-  num? get discountPercentage;
+  double? get discountPercentage;
 
   Price._();
 
@@ -115,7 +115,7 @@ class _$PriceSerializer implements PrimitiveSerializer<Price> {
       yield r'discountPercentage';
       yield serializers.serialize(
         object.discountPercentage,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(double),
       );
     }
   }
@@ -190,8 +190,8 @@ class _$PriceSerializer implements PrimitiveSerializer<Price> {
         case r'discountPercentage':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(double),
+          ) as double?;
           if (valueDes == null) continue;
           result.discountPercentage = valueDes;
           break;

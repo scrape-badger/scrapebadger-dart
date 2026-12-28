@@ -18,7 +18,6 @@ import 'package:scrapebadger/src/model/ai_summary.dart';
 import 'package:scrapebadger/src/model/account_info.dart';
 import 'package:scrapebadger/src/model/account_webhook_deliveries403_response.dart';
 import 'package:scrapebadger/src/model/address.dart';
-import 'package:scrapebadger/src/model/age.dart';
 import 'package:scrapebadger/src/model/agent_trial_info.dart';
 import 'package:scrapebadger/src/model/allegro_breadcrumb.dart';
 import 'package:scrapebadger/src/model/allegro_category_node.dart';
@@ -45,7 +44,6 @@ import 'package:scrapebadger/src/model/allegro_shop_tab.dart';
 import 'package:scrapebadger/src/model/allegro_suggestion.dart';
 import 'package:scrapebadger/src/model/allegro_suggestions.dart';
 import 'package:scrapebadger/src/model/applied_filters.dart';
-import 'package:scrapebadger/src/model/article.dart';
 import 'package:scrapebadger/src/model/async_accepted.dart';
 import 'package:scrapebadger/src/model/async_accepted_next_action.dart';
 import 'package:scrapebadger/src/model/async_callback_status.dart';
@@ -57,14 +55,9 @@ import 'package:scrapebadger/src/model/auto_scout24_market.dart';
 import 'package:scrapebadger/src/model/auto_scout24_markets_response.dart';
 import 'package:scrapebadger/src/model/auto_scout24_search_response.dart';
 import 'package:scrapebadger/src/model/batch_item.dart';
-import 'package:scrapebadger/src/model/batch_item_query_value.dart';
-import 'package:scrapebadger/src/model/batch_item_query_value_any_of_inner.dart';
 import 'package:scrapebadger/src/model/batch_request.dart';
 import 'package:scrapebadger/src/model/billing_log_list_response.dart';
 import 'package:scrapebadger/src/model/billing_log_response.dart';
-import 'package:scrapebadger/src/model/book.dart';
-import 'package:scrapebadger/src/model/brandid.dart';
-import 'package:scrapebadger/src/model/brandname.dart';
 import 'package:scrapebadger/src/model/brands_response.dart';
 import 'package:scrapebadger/src/model/brave_autocomplete_response.dart';
 import 'package:scrapebadger/src/model/brave_locale_option.dart';
@@ -84,24 +77,11 @@ import 'package:scrapebadger/src/model/category_info.dart';
 import 'package:scrapebadger/src/model/category_level.dart';
 import 'package:scrapebadger/src/model/category_node.dart';
 import 'package:scrapebadger/src/model/category_response.dart';
-import 'package:scrapebadger/src/model/categoryname.dart';
-import 'package:scrapebadger/src/model/cluster.dart';
 import 'package:scrapebadger/src/model/colors_response.dart';
-import 'package:scrapebadger/src/model/colour.dart';
-import 'package:scrapebadger/src/model/colourwayid.dart';
-import 'package:scrapebadger/src/model/confidence.dart';
 import 'package:scrapebadger/src/model/consumer.dart';
 import 'package:scrapebadger/src/model/contact.dart';
-import 'package:scrapebadger/src/model/data.dart';
-import 'package:scrapebadger/src/model/deep_results.dart';
-import 'package:scrapebadger/src/model/description.dart';
-import 'package:scrapebadger/src/model/description1.dart';
-import 'package:scrapebadger/src/model/display_url.dart';
 import 'package:scrapebadger/src/model/extract_request.dart';
-import 'package:scrapebadger/src/model/extract_request_extract_rules_value.dart';
 import 'package:scrapebadger/src/model/extract_rule.dart';
-import 'package:scrapebadger/src/model/family_friendly.dart';
-import 'package:scrapebadger/src/model/faq.dart';
 import 'package:scrapebadger/src/model/feedback_request.dart';
 import 'package:scrapebadger/src/model/filter_rule_create.dart';
 import 'package:scrapebadger/src/model/filter_rule_list_response.dart';
@@ -109,7 +89,6 @@ import 'package:scrapebadger/src/model/filter_rule_response.dart';
 import 'package:scrapebadger/src/model/filter_rule_update.dart';
 import 'package:scrapebadger/src/model/filter_rule_validate_request.dart';
 import 'package:scrapebadger/src/model/filter_rule_validate_response.dart';
-import 'package:scrapebadger/src/model/gender.dart';
 import 'package:scrapebadger/src/model/git_hub_account_preview.dart';
 import 'package:scrapebadger/src/model/git_hub_achievement.dart';
 import 'package:scrapebadger/src/model/git_hub_activity_block.dart';
@@ -149,26 +128,10 @@ import 'package:scrapebadger/src/model/google_resolve_request.dart';
 import 'package:scrapebadger/src/model/google_resolve_response.dart';
 import 'package:scrapebadger/src/model/google_resolve_row.dart';
 import 'package:scrapebadger/src/model/http_validation_error.dart';
-import 'package:scrapebadger/src/model/imageurl.dart';
-import 'package:scrapebadger/src/model/is_live.dart';
-import 'package:scrapebadger/src/model/isinstock.dart';
-import 'package:scrapebadger/src/model/isrestockingsoon.dart';
-import 'package:scrapebadger/src/model/issellingfast.dart';
 import 'package:scrapebadger/src/model/item_detail_response.dart';
 import 'package:scrapebadger/src/model/language.dart';
-import 'package:scrapebadger/src/model/language1.dart';
 import 'package:scrapebadger/src/model/location.dart';
-import 'package:scrapebadger/src/model/location1.dart';
 import 'package:scrapebadger/src/model/markets_response.dart';
-import 'package:scrapebadger/src/model/meta_url.dart';
-import 'package:scrapebadger/src/model/model_source.dart';
-import 'package:scrapebadger/src/model/next_offset.dart';
-import 'package:scrapebadger/src/model/next_page.dart';
-import 'package:scrapebadger/src/model/organization.dart';
-import 'package:scrapebadger/src/model/page_age.dart';
-import 'package:scrapebadger/src/model/page_fetched.dart';
-import 'package:scrapebadger/src/model/page_fetched_at.dart';
-import 'package:scrapebadger/src/model/page_fetched_utc.dart';
 import 'package:scrapebadger/src/model/portal_api_routers_v1_asos_search_response.dart';
 import 'package:scrapebadger/src/model/portal_api_routers_v1_trustpilot_search_response.dart';
 import 'package:scrapebadger/src/model/portal_api_routers_v1_twitter_filter_rules_filter_rule_pricing_response.dart';
@@ -176,35 +139,18 @@ import 'package:scrapebadger/src/model/portal_api_routers_vinted_schemas_search_
 import 'package:scrapebadger/src/model/price.dart';
 import 'package:scrapebadger/src/model/price_value.dart';
 import 'package:scrapebadger/src/model/product.dart';
-import 'package:scrapebadger/src/model/product1.dart';
-import 'package:scrapebadger/src/model/product_cluster.dart';
-import 'package:scrapebadger/src/model/product_price.dart';
 import 'package:scrapebadger/src/model/product_response.dart';
-import 'package:scrapebadger/src/model/productcode.dart';
-import 'package:scrapebadger/src/model/profile.dart';
-import 'package:scrapebadger/src/model/properties.dart';
-import 'package:scrapebadger/src/model/published_at.dart';
-import 'package:scrapebadger/src/model/published_utc.dart';
-import 'package:scrapebadger/src/model/qa.dart';
 import 'package:scrapebadger/src/model/quote_request.dart';
-import 'package:scrapebadger/src/model/rating.dart';
 import 'package:scrapebadger/src/model/rating_distribution.dart';
-import 'package:scrapebadger/src/model/ratings.dart';
 import 'package:scrapebadger/src/model/recent_review.dart';
-import 'package:scrapebadger/src/model/recipe.dart';
 import 'package:scrapebadger/src/model/reply.dart';
 import 'package:scrapebadger/src/model/reply_behavior.dart';
 import 'package:scrapebadger/src/model/review.dart';
-import 'package:scrapebadger/src/model/review1.dart';
 import 'package:scrapebadger/src/model/review_response.dart';
 import 'package:scrapebadger/src/model/reviews_response.dart';
 import 'package:scrapebadger/src/model/screenshot_request.dart';
 import 'package:scrapebadger/src/model/search_business.dart';
-import 'package:scrapebadger/src/model/searchterm.dart';
 import 'package:scrapebadger/src/model/similar_business.dart';
-import 'package:scrapebadger/src/model/site_name.dart';
-import 'package:scrapebadger/src/model/snippet.dart';
-import 'package:scrapebadger/src/model/software.dart';
 import 'package:scrapebadger/src/model/statuses_response.dart';
 import 'package:scrapebadger/src/model/stock_product.dart';
 import 'package:scrapebadger/src/model/stock_response.dart';
@@ -213,18 +159,12 @@ import 'package:scrapebadger/src/model/stream_monitor_list_response.dart';
 import 'package:scrapebadger/src/model/stream_monitor_response.dart';
 import 'package:scrapebadger/src/model/stream_monitor_update.dart';
 import 'package:scrapebadger/src/model/subscription_info.dart';
-import 'package:scrapebadger/src/model/subtype.dart';
-import 'package:scrapebadger/src/model/thumbnail.dart';
 import 'package:scrapebadger/src/model/topic.dart';
-import 'package:scrapebadger/src/model/type.dart';
-import 'package:scrapebadger/src/model/url.dart';
 import 'package:scrapebadger/src/model/user_items_response.dart';
 import 'package:scrapebadger/src/model/user_profile_response.dart';
 import 'package:scrapebadger/src/model/validation_error.dart';
-import 'package:scrapebadger/src/model/validation_error_loc_inner.dart';
 import 'package:scrapebadger/src/model/variant.dart';
 import 'package:scrapebadger/src/model/verification.dart';
-import 'package:scrapebadger/src/model/video.dart';
 import 'package:scrapebadger/src/model/vinted_brand.dart';
 import 'package:scrapebadger/src/model/vinted_color.dart';
 import 'package:scrapebadger/src/model/vinted_image_search_request.dart';
@@ -266,7 +206,6 @@ part 'serializers.g.dart';
   AccountInfo,
   AccountWebhookDeliveries403Response,
   Address,
-  Age,
   AgentTrialInfo,
   AllegroBreadcrumb,
   AllegroCategoryNode,
@@ -293,7 +232,6 @@ part 'serializers.g.dart';
   AllegroSuggestion,
   AllegroSuggestions,
   AppliedFilters,
-  Article,
   AsyncAccepted,
   AsyncAcceptedNextAction,
   AsyncCallbackStatus,
@@ -305,14 +243,9 @@ part 'serializers.g.dart';
   AutoScout24MarketsResponse,
   AutoScout24SearchResponse,
   BatchItem,
-  BatchItemQueryValue,
-  BatchItemQueryValueAnyOfInner,
   BatchRequest,
   BillingLogListResponse,
   BillingLogResponse,
-  Book,
-  Brandid,
-  Brandname,
   BrandsResponse,
   BraveAutocompleteResponse,
   BraveLocaleOption,
@@ -332,24 +265,11 @@ part 'serializers.g.dart';
   CategoryLevel,
   CategoryNode,
   CategoryResponse,
-  Categoryname,
-  Cluster,
   ColorsResponse,
-  Colour,
-  Colourwayid,
-  Confidence,
   Consumer,
   Contact,
-  Data,
-  DeepResults,
-  Description,
-  Description1,
-  DisplayUrl,
   ExtractRequest,
-  ExtractRequestExtractRulesValue,
   ExtractRule,
-  FamilyFriendly,
-  Faq,
   FeedbackRequest,
   FilterRuleCreate,
   FilterRuleListResponse,
@@ -357,7 +277,6 @@ part 'serializers.g.dart';
   FilterRuleUpdate,
   FilterRuleValidateRequest,
   FilterRuleValidateResponse,
-  Gender,
   GitHubAccountPreview,
   GitHubAchievement,
   GitHubActivityBlock,
@@ -397,26 +316,10 @@ part 'serializers.g.dart';
   GoogleResolveResponse,
   GoogleResolveRow,
   HTTPValidationError,
-  Imageurl,
-  IsLive,
-  Isinstock,
-  Isrestockingsoon,
-  Issellingfast,
   ItemDetailResponse,
   Language,
-  Language1,
   Location,
-  Location1,
   MarketsResponse,
-  MetaUrl,
-  ModelSource,
-  NextOffset,
-  NextPage,
-  Organization,
-  PageAge,
-  PageFetched,
-  PageFetchedAt,
-  PageFetchedUtc,
   PortalApiRoutersV1AsosSearchResponse,
   PortalApiRoutersV1TrustpilotSearchResponse,
   PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse,
@@ -424,35 +327,18 @@ part 'serializers.g.dart';
   Price,
   PriceValue,
   Product,
-  Product1,
-  ProductCluster,
-  ProductPrice,
   ProductResponse,
-  Productcode,
-  Profile,
-  Properties,
-  PublishedAt,
-  PublishedUtc,
-  Qa,
   QuoteRequest,
-  Rating,
   RatingDistribution,
-  Ratings,
   RecentReview,
-  Recipe,
   Reply,
   ReplyBehavior,
   Review,
-  Review1,
   ReviewResponse,
   ReviewsResponse,
   ScreenshotRequest,
   SearchBusiness,
-  Searchterm,
   SimilarBusiness,
-  SiteName,
-  Snippet,
-  Software,
   StatusesResponse,
   StockProduct,
   StockResponse,
@@ -461,18 +347,12 @@ part 'serializers.g.dart';
   StreamMonitorResponse,
   StreamMonitorUpdate,
   SubscriptionInfo,
-  Subtype,
-  Thumbnail,
   Topic,
-  Type,
-  Url,
   UserItemsResponse,
   UserProfileResponse,
   ValidationError,
-  ValidationErrorLocInner,
   Variant,
   Verification,
-  Video,
   VintedBrand,
   VintedColor,
   VintedImageSearchRequest,
@@ -513,12 +393,12 @@ Serializers serializers = (_$serializers.toBuilder()
         () => MapBuilder<String, String>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType.nullable(String)]),
-        () => ListBuilder<String>(),
+        const FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+        () => MapBuilder<String, JsonObject?>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
-        () => MapBuilder<String, JsonObject>(),
+        const FullType(BuiltList, [FullType(String)]),
+        () => ListBuilder<String>(),
       )
       ..add(const OneOfSerializer())
       ..add(const AnyOfSerializer())
