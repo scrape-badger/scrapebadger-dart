@@ -1,3 +1,7 @@
+## 0.2.2
+
+- New: LinkedIn company people (`GET /v1/linkedin/companies/{universal_name}/people`).
+
 ## 0.2.1
 
 - The scrape and detect methods, and the POST forms of the AI answer methods, take their request (`WebScrapeRequest` and others): before, they had no way to pass a URL or a prompt.

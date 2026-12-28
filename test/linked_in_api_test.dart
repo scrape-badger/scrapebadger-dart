@@ -61,6 +61,15 @@ void main() {
       // TODO
     });
 
+    // Get people who work at a company
+    //
+    // People who LinkedIn shows as working at a company, 10 per page, with name, headline, location, photo and profile link. Filter by job title and location. LinkedIn shows at most 1,000 people (100 pages) per search and does not keep a fixed order: someone can appear on two pages and others on none, so remove duplicates by `id`, and split a big company by title or location. The list is not complete.
+    //
+    //Future<JsonObject> linkedinGetPeopleWhoWorkAtACompany(String universalName, { String title, String location, int page, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test linkedinGetPeopleWhoWorkAtACompany', () async {
+      // TODO
+    });
+
     // Get public profile
     //
     // Public profile by vanity id (the ``/in/{public_id}`` slug) — name, headline, location, about, experience, education (what the public profile shows).
