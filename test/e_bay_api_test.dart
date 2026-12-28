@@ -128,7 +128,7 @@ void main() {
     //
     // Search an eBay marketplace for active listings.
     //
-    //Future<JsonObject> ebaySearchListings(String query, { String domain, String categoryId, int page, int perPage, String sortBy, String condition, String buyingFormat, double minPrice, double maxPrice, bool freeShipping, String location, String language, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> ebaySearchListings(String query, { String domain, String categoryId, int page, int perPage, String sortBy, String condition, String buyingFormat, double minPrice, double maxPrice, bool freeShipping, String location, String language, String postalCode, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test ebaySearchListings', () async {
       // TODO
     });
