@@ -469,9 +469,9 @@ class ApartmentsApi {
     final _queryParameters = <String, dynamic>{
       r'location': encodeQueryParameter(_serializers, location, const FullType(String)),
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
-      r'beds': encodeQueryParameter(_serializers, beds, const FullType(int)),
-      r'min_price': encodeQueryParameter(_serializers, minPrice, const FullType(int)),
-      r'max_price': encodeQueryParameter(_serializers, maxPrice, const FullType(int)),
+      if (beds != null) r'beds': encodeQueryParameter(_serializers, beds, const FullType(int)),
+      if (minPrice != null) r'min_price': encodeQueryParameter(_serializers, minPrice, const FullType(int)),
+      if (maxPrice != null) r'max_price': encodeQueryParameter(_serializers, maxPrice, const FullType(int)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),

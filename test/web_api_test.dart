@@ -11,7 +11,7 @@ void main() {
     //
     // Detect which anti-bot and CAPTCHA systems are present on a URL.  Fetches the page and identifies DataDome, Cloudflare, Akamai, Kasada, Amazon WAF, reCAPTCHA, hCaptcha, GeeTest, and more. Cost: 1 credit.
     //
-    //Future<JsonObject> webDetectAntiBotAndCaptchaSystems({ String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> webDetectAntiBotAndCaptchaSystems(WebDetectRequest webDetectRequest, { String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test webDetectAntiBotAndCaptchaSystems', () async {
       // TODO
     });
@@ -38,7 +38,7 @@ void main() {
     //
     // Scrape a URL and return its content.  Callers pick their own request parameters (engine, proxy tier, country, JS rendering, …). When a host has a per-origin override, its access settings (engine chain, proxy tier/type/country, warm-up, injected headers) are used instead of the caller's, and the response's ``X-Proxy-Tier-Effective`` header names the tier billed; output settings (``render_js``, ``wait_for``, ``js_scenario``, ``format``, …) stay the caller's. A blocked target returns 422 ``blocking_page_detected`` at once, with ``block_kind``, ``vendor`` and, for a CAPTCHA wall, the gating ``captcha``. Repeated blocks on a host with no override start a background search for a working configuration, reported as ``unblock`` / ``X-Unblock`` (``discovering`` | ``cooldown`` | ``none``); once found it applies to later requests automatically.  The same request failing again and again can return 429 with Retry-After. Other URLs and changed request options (including credentials) are not affected, and validation errors do not count.  A plain ``google.com/search`` URL is answered by the Google Search API: same request shape, same response shape, billed at what it actually cost.
     //
-    //Future<JsonObject> webScrapeAUrl({ String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> webScrapeAUrl(WebScrapeRequest webScrapeRequest, { String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test webScrapeAUrl', () async {
       // TODO
     });

@@ -89,7 +89,7 @@ class AppStoreApi {
 
     final _queryParameters = <String, dynamic>{
       if (country != null) r'country': encodeQueryParameter(_serializers, country, const FullType(String)),
-      r'lang': encodeQueryParameter(_serializers, lang, const FullType(String)),
+      if (lang != null) r'lang': encodeQueryParameter(_serializers, lang, const FullType(String)),
       if (includeExtras != null) r'include_extras': encodeQueryParameter(_serializers, includeExtras, const FullType(bool)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -649,7 +649,7 @@ class AppStoreApi {
       if (entity != null) r'entity': encodeQueryParameter(_serializers, entity, const FullType(String)),
       if (limit != null) r'limit': encodeQueryParameter(_serializers, limit, const FullType(int)),
       if (offset != null) r'offset': encodeQueryParameter(_serializers, offset, const FullType(int)),
-      r'lang': encodeQueryParameter(_serializers, lang, const FullType(String)),
+      if (lang != null) r'lang': encodeQueryParameter(_serializers, lang, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -767,7 +767,7 @@ class AppStoreApi {
     final _queryParameters = <String, dynamic>{
       if (country != null) r'country': encodeQueryParameter(_serializers, country, const FullType(String)),
       if (type != null) r'type': encodeQueryParameter(_serializers, type, const FullType(String)),
-      r'genre': encodeQueryParameter(_serializers, genre, const FullType(int)),
+      if (genre != null) r'genre': encodeQueryParameter(_serializers, genre, const FullType(int)),
       if (limit != null) r'limit': encodeQueryParameter(_serializers, limit, const FullType(int)),
       if (entity != null) r'entity': encodeQueryParameter(_serializers, entity, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),

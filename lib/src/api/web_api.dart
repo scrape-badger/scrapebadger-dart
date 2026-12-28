@@ -14,6 +14,8 @@ import 'package:scrapebadger/src/model/async_accepted.dart';
 import 'package:scrapebadger/src/model/extract_request.dart';
 import 'package:scrapebadger/src/model/http_validation_error.dart';
 import 'package:scrapebadger/src/model/screenshot_request.dart';
+import 'package:scrapebadger/src/model/web_detect_request.dart';
+import 'package:scrapebadger/src/model/web_scrape_request.dart';
 
 class WebApi {
 
@@ -27,6 +29,7 @@ class WebApi {
   /// Detect which anti-bot and CAPTCHA systems are present on a URL.  Fetches the page and identifies DataDome, Cloudflare, Akamai, Kasada, Amazon WAF, reCAPTCHA, hCaptcha, GeeTest, and more. Cost: 1 credit.
   ///
   /// Parameters:
+  /// * [webDetectRequest] 
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
   /// * [idempotencyKey] - 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -44,6 +47,7 @@ class WebApi {
   /// Returns a [Future] containing a [Response] with a [JsonObject] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<JsonObject>> webDetectAntiBotAndCaptchaSystems({ 
+    required WebDetectRequest webDetectRequest,
     String? prefer,
     String? xCallbackURL,
     String? idempotencyKey,
@@ -78,6 +82,7 @@ class WebApi {
         ],
         ...?extra,
       },
+      contentType: 'application/json',
       validateStatus: validateStatus,
     );
 
@@ -88,8 +93,28 @@ class WebApi {
       if (idempotencyKey2 != null) r'idempotency_key': encodeQueryParameter(_serializers, idempotencyKey2, const FullType(String)),
     };
 
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(WebDetectRequest);
+      _bodyData = _serializers.serialize(webDetectRequest, specifiedType: _type);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
     final _response = await _dio.request<Object>(
       _path,
+      data: _bodyData,
       options: _options,
       queryParameters: _queryParameters,
       cancelToken: cancelToken,
@@ -342,6 +367,7 @@ class WebApi {
   /// Scrape a URL and return its content.  Callers pick their own request parameters (engine, proxy tier, country, JS rendering, …). When a host has a per-origin override, its access settings (engine chain, proxy tier/type/country, warm-up, injected headers) are used instead of the caller&#39;s, and the response&#39;s &#x60;&#x60;X-Proxy-Tier-Effective&#x60;&#x60; header names the tier billed; output settings (&#x60;&#x60;render_js&#x60;&#x60;, &#x60;&#x60;wait_for&#x60;&#x60;, &#x60;&#x60;js_scenario&#x60;&#x60;, &#x60;&#x60;format&#x60;&#x60;, …) stay the caller&#39;s. A blocked target returns 422 &#x60;&#x60;blocking_page_detected&#x60;&#x60; at once, with &#x60;&#x60;block_kind&#x60;&#x60;, &#x60;&#x60;vendor&#x60;&#x60; and, for a CAPTCHA wall, the gating &#x60;&#x60;captcha&#x60;&#x60;. Repeated blocks on a host with no override start a background search for a working configuration, reported as &#x60;&#x60;unblock&#x60;&#x60; / &#x60;&#x60;X-Unblock&#x60;&#x60; (&#x60;&#x60;discovering&#x60;&#x60; | &#x60;&#x60;cooldown&#x60;&#x60; | &#x60;&#x60;none&#x60;&#x60;); once found it applies to later requests automatically.  The same request failing again and again can return 429 with Retry-After. Other URLs and changed request options (including credentials) are not affected, and validation errors do not count.  A plain &#x60;&#x60;google.com/search&#x60;&#x60; URL is answered by the Google Search API: same request shape, same response shape, billed at what it actually cost.
   ///
   /// Parameters:
+  /// * [webScrapeRequest] 
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
   /// * [idempotencyKey] - 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -359,6 +385,7 @@ class WebApi {
   /// Returns a [Future] containing a [Response] with a [JsonObject] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<JsonObject>> webScrapeAUrl({ 
+    required WebScrapeRequest webScrapeRequest,
     String? prefer,
     String? xCallbackURL,
     String? idempotencyKey,
@@ -393,6 +420,7 @@ class WebApi {
         ],
         ...?extra,
       },
+      contentType: 'application/json',
       validateStatus: validateStatus,
     );
 
@@ -403,8 +431,28 @@ class WebApi {
       if (idempotencyKey2 != null) r'idempotency_key': encodeQueryParameter(_serializers, idempotencyKey2, const FullType(String)),
     };
 
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(WebScrapeRequest);
+      _bodyData = _serializers.serialize(webScrapeRequest, specifiedType: _type);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
     final _response = await _dio.request<Object>(
       _path,
+      data: _bodyData,
       options: _options,
       queryParameters: _queryParameters,
       cancelToken: cancelToken,

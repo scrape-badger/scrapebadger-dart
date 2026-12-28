@@ -247,7 +247,7 @@ class AmazonApi {
 
     final _queryParameters = <String, dynamic>{
       if (domain != null) r'domain': encodeQueryParameter(_serializers, domain, const FullType(String)),
-      r'category': encodeQueryParameter(_serializers, category, const FullType(String)),
+      if (category != null) r'category': encodeQueryParameter(_serializers, category, const FullType(String)),
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -365,7 +365,7 @@ class AmazonApi {
       r'node': encodeQueryParameter(_serializers, node, const FullType(String)),
       if (domain != null) r'domain': encodeQueryParameter(_serializers, domain, const FullType(String)),
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
-      r'sort_by': encodeQueryParameter(_serializers, sortBy, const FullType(String)),
+      if (sortBy != null) r'sort_by': encodeQueryParameter(_serializers, sortBy, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -480,7 +480,7 @@ class AmazonApi {
 
     final _queryParameters = <String, dynamic>{
       if (domain != null) r'domain': encodeQueryParameter(_serializers, domain, const FullType(String)),
-      r'zip': encodeQueryParameter(_serializers, zip, const FullType(String)),
+      if (zip != null) r'zip': encodeQueryParameter(_serializers, zip, const FullType(String)),
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -596,8 +596,8 @@ class AmazonApi {
 
     final _queryParameters = <String, dynamic>{
       if (domain != null) r'domain': encodeQueryParameter(_serializers, domain, const FullType(String)),
-      r'zip': encodeQueryParameter(_serializers, zip, const FullType(String)),
-      r'language': encodeQueryParameter(_serializers, language, const FullType(String)),
+      if (zip != null) r'zip': encodeQueryParameter(_serializers, zip, const FullType(String)),
+      if (language != null) r'language': encodeQueryParameter(_serializers, language, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -730,14 +730,14 @@ class AmazonApi {
       if (domain != null) r'domain': encodeQueryParameter(_serializers, domain, const FullType(String)),
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
       if (sortBy != null) r'sort_by': encodeQueryParameter(_serializers, sortBy, const FullType(String)),
-      r'star': encodeQueryParameter(_serializers, star, const FullType(String)),
+      if (star != null) r'star': encodeQueryParameter(_serializers, star, const FullType(String)),
       if (verifiedOnly != null) r'verified_only': encodeQueryParameter(_serializers, verifiedOnly, const FullType(bool)),
       if (mediaOnly != null) r'media_only': encodeQueryParameter(_serializers, mediaOnly, const FullType(bool)),
       if (mode != null) r'mode': encodeQueryParameter(_serializers, mode, const FullType(String)),
       if (maxPages != null) r'max_pages': encodeQueryParameter(_serializers, maxPages, const FullType(int)),
       if (perStar != null) r'per_star': encodeQueryParameter(_serializers, perStar, const FullType(bool)),
-      r'limit': encodeQueryParameter(_serializers, limit, const FullType(int)),
-      r'woot_offer': encodeQueryParameter(_serializers, wootOffer, const FullType(String)),
+      if (limit != null) r'limit': encodeQueryParameter(_serializers, limit, const FullType(int)),
+      if (wootOffer != null) r'woot_offer': encodeQueryParameter(_serializers, wootOffer, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -1510,7 +1510,7 @@ class AmazonApi {
 
     final _queryParameters = <String, dynamic>{
       if (domain != null) r'domain': encodeQueryParameter(_serializers, domain, const FullType(String)),
-      r'category': encodeQueryParameter(_serializers, category, const FullType(String)),
+      if (category != null) r'category': encodeQueryParameter(_serializers, category, const FullType(String)),
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -1638,12 +1638,12 @@ class AmazonApi {
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
       if (domain != null) r'domain': encodeQueryParameter(_serializers, domain, const FullType(String)),
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
-      r'sort_by': encodeQueryParameter(_serializers, sortBy, const FullType(String)),
-      r'category': encodeQueryParameter(_serializers, category, const FullType(String)),
-      r'min_price': encodeQueryParameter(_serializers, minPrice, const FullType(double)),
-      r'max_price': encodeQueryParameter(_serializers, maxPrice, const FullType(double)),
-      r'zip': encodeQueryParameter(_serializers, zip, const FullType(String)),
-      r'language': encodeQueryParameter(_serializers, language, const FullType(String)),
+      if (sortBy != null) r'sort_by': encodeQueryParameter(_serializers, sortBy, const FullType(String)),
+      if (category != null) r'category': encodeQueryParameter(_serializers, category, const FullType(String)),
+      if (minPrice != null) r'min_price': encodeQueryParameter(_serializers, minPrice, const FullType(double)),
+      if (maxPrice != null) r'max_price': encodeQueryParameter(_serializers, maxPrice, const FullType(double)),
+      if (zip != null) r'zip': encodeQueryParameter(_serializers, zip, const FullType(String)),
+      if (language != null) r'language': encodeQueryParameter(_serializers, language, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -1756,7 +1756,7 @@ class AmazonApi {
 
     final _queryParameters = <String, dynamic>{
       if (domain != null) r'domain': encodeQueryParameter(_serializers, domain, const FullType(String)),
-      r'category': encodeQueryParameter(_serializers, category, const FullType(String)),
+      if (category != null) r'category': encodeQueryParameter(_serializers, category, const FullType(String)),
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),

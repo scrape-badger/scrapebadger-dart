@@ -12,6 +12,8 @@ import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
 import 'package:scrapebadger/src/api_util.dart';
 import 'package:scrapebadger/src/model/async_accepted.dart';
+import 'package:scrapebadger/src/model/grok_ask_request.dart';
+import 'package:scrapebadger/src/model/grok_brand_visibility_request.dart';
 import 'package:scrapebadger/src/model/http_validation_error.dart';
 
 class GrokApi {
@@ -90,7 +92,7 @@ class GrokApi {
 
     final _queryParameters = <String, dynamic>{
       r'prompt': encodeQueryParameter(_serializers, prompt, const FullType(String)),
-      r'conversation_id': encodeQueryParameter(_serializers, conversationId, const FullType(String)),
+      if (conversationId != null) r'conversation_id': encodeQueryParameter(_serializers, conversationId, const FullType(String)),
       if (mode != null) r'mode': encodeQueryParameter(_serializers, mode, const FullType(String)),
       if (webSearch != null) r'web_search': encodeQueryParameter(_serializers, webSearch, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
@@ -143,6 +145,7 @@ class GrokApi {
   /// 
   ///
   /// Parameters:
+  /// * [grokAskRequest] 
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
   /// * [idempotencyKey] - 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -160,6 +163,7 @@ class GrokApi {
   /// Returns a [Future] containing a [Response] with a [JsonObject] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<JsonObject>> grokAskGrokAQuestionPost({ 
+    required GrokAskRequest grokAskRequest,
     String? prefer,
     String? xCallbackURL,
     String? idempotencyKey,
@@ -194,6 +198,7 @@ class GrokApi {
         ],
         ...?extra,
       },
+      contentType: 'application/json',
       validateStatus: validateStatus,
     );
 
@@ -204,8 +209,28 @@ class GrokApi {
       if (idempotencyKey2 != null) r'idempotency_key': encodeQueryParameter(_serializers, idempotencyKey2, const FullType(String)),
     };
 
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(GrokAskRequest);
+      _bodyData = _serializers.serialize(grokAskRequest, specifiedType: _type);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
     final _response = await _dio.request<Object>(
       _path,
+      data: _bodyData,
       options: _options,
       queryParameters: _queryParameters,
       cancelToken: cancelToken,
@@ -690,7 +715,7 @@ class GrokApi {
       r'prompt': encodeQueryParameter(_serializers, prompt, const FullType(String)),
       r'brand': encodeQueryParameter(_serializers, brand, const FullType(String)),
       if (competitors != null) r'competitors': encodeCollectionQueryParameter<String>(_serializers, competitors, const FullType(BuiltList, [FullType(String)]), format: ListFormat.multi,),
-      r'brand_domain': encodeQueryParameter(_serializers, brandDomain, const FullType(String)),
+      if (brandDomain != null) r'brand_domain': encodeQueryParameter(_serializers, brandDomain, const FullType(String)),
       if (mode != null) r'mode': encodeQueryParameter(_serializers, mode, const FullType(String)),
       if (webSearch != null) r'web_search': encodeQueryParameter(_serializers, webSearch, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
@@ -743,6 +768,7 @@ class GrokApi {
   /// 
   ///
   /// Parameters:
+  /// * [grokBrandVisibilityRequest] 
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
   /// * [idempotencyKey] - 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -760,6 +786,7 @@ class GrokApi {
   /// Returns a [Future] containing a [Response] with a [JsonObject] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<JsonObject>> grokMeasureBrandVisibilityInGrokPost({ 
+    required GrokBrandVisibilityRequest grokBrandVisibilityRequest,
     String? prefer,
     String? xCallbackURL,
     String? idempotencyKey,
@@ -794,6 +821,7 @@ class GrokApi {
         ],
         ...?extra,
       },
+      contentType: 'application/json',
       validateStatus: validateStatus,
     );
 
@@ -804,8 +832,28 @@ class GrokApi {
       if (idempotencyKey2 != null) r'idempotency_key': encodeQueryParameter(_serializers, idempotencyKey2, const FullType(String)),
     };
 
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(GrokBrandVisibilityRequest);
+      _bodyData = _serializers.serialize(grokBrandVisibilityRequest, specifiedType: _type);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
     final _response = await _dio.request<Object>(
       _path,
+      data: _bodyData,
       options: _options,
       queryParameters: _queryParameters,
       cancelToken: cancelToken,

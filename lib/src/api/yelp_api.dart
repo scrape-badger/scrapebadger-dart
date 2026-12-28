@@ -203,12 +203,12 @@ class YelpApi {
 
     final _queryParameters = <String, dynamic>{
       r'location': encodeQueryParameter(_serializers, location, const FullType(String)),
-      r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
+      if (query != null) r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
       if (market != null) r'market': encodeQueryParameter(_serializers, market, const FullType(String)),
-      r'category': encodeQueryParameter(_serializers, category, const FullType(String)),
+      if (category != null) r'category': encodeQueryParameter(_serializers, category, const FullType(String)),
       if (sortBy != null) r'sort_by': encodeQueryParameter(_serializers, sortBy, const FullType(String)),
-      r'price': encodeQueryParameter(_serializers, price, const FullType(String)),
-      r'features': encodeQueryParameter(_serializers, features, const FullType(String)),
+      if (price != null) r'price': encodeQueryParameter(_serializers, price, const FullType(String)),
+      if (features != null) r'features': encodeQueryParameter(_serializers, features, const FullType(String)),
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),

@@ -646,7 +646,7 @@ class YahooApi {
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
       if (market != null) r'market': encodeQueryParameter(_serializers, market, const FullType(String)),
       if (offset != null) r'offset': encodeQueryParameter(_serializers, offset, const FullType(int)),
-      r'safe_search': encodeQueryParameter(_serializers, safeSearch, const FullType(String)),
+      if (safeSearch != null) r'safe_search': encodeQueryParameter(_serializers, safeSearch, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),

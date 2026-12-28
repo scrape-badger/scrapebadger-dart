@@ -847,7 +847,7 @@ class NaverApi {
 
     final _queryParameters = <String, dynamic>{
       if (mediaSource != null) r'media_source': encodeQueryParameter(_serializers, mediaSource, const FullType(String)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -970,11 +970,11 @@ class NaverApi {
 
     final _queryParameters = <String, dynamic>{
       if (host != null) r'host': encodeQueryParameter(_serializers, host, const FullType(String)),
-      r'store_url': encodeQueryParameter(_serializers, storeUrl, const FullType(String)),
-      r'channel_uid': encodeQueryParameter(_serializers, channelUid, const FullType(String)),
-      r'broadcast_id': encodeQueryParameter(_serializers, broadcastId, const FullType(String)),
-      r'live_channel_id': encodeQueryParameter(_serializers, liveChannelId, const FullType(String)),
-      r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
+      if (storeUrl != null) r'store_url': encodeQueryParameter(_serializers, storeUrl, const FullType(String)),
+      if (channelUid != null) r'channel_uid': encodeQueryParameter(_serializers, channelUid, const FullType(String)),
+      if (broadcastId != null) r'broadcast_id': encodeQueryParameter(_serializers, broadcastId, const FullType(String)),
+      if (liveChannelId != null) r'live_channel_id': encodeQueryParameter(_serializers, liveChannelId, const FullType(String)),
+      if (query != null) r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
       if (includeDetail != null) r'include_detail': encodeQueryParameter(_serializers, includeDetail, const FullType(bool)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -1192,7 +1192,7 @@ class NaverApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'leaf_category_id': encodeQueryParameter(_serializers, leafCategoryId, const FullType(String)),
+      if (leafCategoryId != null) r'leaf_category_id': encodeQueryParameter(_serializers, leafCategoryId, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -1864,8 +1864,8 @@ class NaverApi {
       if (categoryId != null) r'category_id': encodeQueryParameter(_serializers, categoryId, const FullType(String)),
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
       if (size != null) r'size': encodeQueryParameter(_serializers, size, const FullType(int)),
-      r'sort': encodeQueryParameter(_serializers, sort, const FullType(String)),
-      r'channel_uid': encodeQueryParameter(_serializers, channelUid, const FullType(String)),
+      if (sort != null) r'sort': encodeQueryParameter(_serializers, sort, const FullType(String)),
+      if (channelUid != null) r'channel_uid': encodeQueryParameter(_serializers, channelUid, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2304,7 +2304,7 @@ class NaverApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'attachment_type': encodeQueryParameter(_serializers, attachmentType, const FullType(String)),
+      if (attachmentType != null) r'attachment_type': encodeQueryParameter(_serializers, attachmentType, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2416,8 +2416,8 @@ class NaverApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
-      r'size': encodeQueryParameter(_serializers, size, const FullType(int)),
+      if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
+      if (size != null) r'size': encodeQueryParameter(_serializers, size, const FullType(int)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2636,8 +2636,8 @@ class NaverApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'next': encodeQueryParameter(_serializers, next, const FullType(String)),
-      r'size': encodeQueryParameter(_serializers, size, const FullType(int)),
+      if (next != null) r'next': encodeQueryParameter(_serializers, next, const FullType(String)),
+      if (size != null) r'size': encodeQueryParameter(_serializers, size, const FullType(int)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2751,9 +2751,9 @@ class NaverApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'sort_type': encodeQueryParameter(_serializers, sortType, const FullType(String)),
-      r'next': encodeQueryParameter(_serializers, next, const FullType(String)),
-      r'size': encodeQueryParameter(_serializers, size, const FullType(int)),
+      if (sortType != null) r'sort_type': encodeQueryParameter(_serializers, sortType, const FullType(String)),
+      if (next != null) r'next': encodeQueryParameter(_serializers, next, const FullType(String)),
+      if (size != null) r'size': encodeQueryParameter(_serializers, size, const FullType(int)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2982,10 +2982,10 @@ class NaverApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'attachment_type': encodeQueryParameter(_serializers, attachmentType, const FullType(String)),
-      r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
-      r'size': encodeQueryParameter(_serializers, size, const FullType(int)),
-      r'sort': encodeQueryParameter(_serializers, sort, const FullType(String)),
+      if (attachmentType != null) r'attachment_type': encodeQueryParameter(_serializers, attachmentType, const FullType(String)),
+      if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
+      if (size != null) r'size': encodeQueryParameter(_serializers, size, const FullType(int)),
+      if (sort != null) r'sort': encodeQueryParameter(_serializers, sort, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -3106,7 +3106,7 @@ class NaverApi {
       r'store_url': encodeQueryParameter(_serializers, storeUrl, const FullType(String)),
       r'product_no': encodeQueryParameter(_serializers, productNo, const FullType(String)),
       if (host != null) r'host': encodeQueryParameter(_serializers, host, const FullType(String)),
-      r'channel_uid': encodeQueryParameter(_serializers, channelUid, const FullType(String)),
+      if (channelUid != null) r'channel_uid': encodeQueryParameter(_serializers, channelUid, const FullType(String)),
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -3232,8 +3232,8 @@ class NaverApi {
       r'store_url': encodeQueryParameter(_serializers, storeUrl, const FullType(String)),
       r'product_no': encodeQueryParameter(_serializers, productNo, const FullType(String)),
       if (host != null) r'host': encodeQueryParameter(_serializers, host, const FullType(String)),
-      r'channel_uid': encodeQueryParameter(_serializers, channelUid, const FullType(String)),
-      r'checkout_merchant_no': encodeQueryParameter(_serializers, checkoutMerchantNo, const FullType(int)),
+      if (channelUid != null) r'channel_uid': encodeQueryParameter(_serializers, channelUid, const FullType(String)),
+      if (checkoutMerchantNo != null) r'checkout_merchant_no': encodeQueryParameter(_serializers, checkoutMerchantNo, const FullType(int)),
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
       if (sort != null) r'sort': encodeQueryParameter(_serializers, sort, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
@@ -3815,8 +3815,8 @@ class NaverApi {
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
       if (start != null) r'start': encodeQueryParameter(_serializers, start, const FullType(int)),
       if (display != null) r'display': encodeQueryParameter(_serializers, display, const FullType(int)),
-      r'x': encodeQueryParameter(_serializers, x, const FullType(double)),
-      r'y': encodeQueryParameter(_serializers, y, const FullType(double)),
+      if (x != null) r'x': encodeQueryParameter(_serializers, x, const FullType(double)),
+      if (y != null) r'y': encodeQueryParameter(_serializers, y, const FullType(double)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -3928,7 +3928,7 @@ class NaverApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (size != null) r'size': encodeQueryParameter(_serializers, size, const FullType(int)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -4542,7 +4542,7 @@ class NaverApi {
     final _queryParameters = <String, dynamic>{
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
-      r'view': encodeQueryParameter(_serializers, view, const FullType(String)),
+      if (view != null) r'view': encodeQueryParameter(_serializers, view, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -4758,7 +4758,7 @@ class NaverApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'parent_id': encodeQueryParameter(_serializers, parentId, const FullType(String)),
+      if (parentId != null) r'parent_id': encodeQueryParameter(_serializers, parentId, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -5097,7 +5097,7 @@ class NaverApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'parent_id': encodeQueryParameter(_serializers, parentId, const FullType(String)),
+      if (parentId != null) r'parent_id': encodeQueryParameter(_serializers, parentId, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -5318,8 +5318,8 @@ class NaverApi {
 
     final _queryParameters = <String, dynamic>{
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
-      r'brand_id': encodeQueryParameter(_serializers, brandId, const FullType(String)),
-      r'attribute_id': encodeQueryParameter(_serializers, attributeId, const FullType(String)),
+      if (brandId != null) r'brand_id': encodeQueryParameter(_serializers, brandId, const FullType(String)),
+      if (attributeId != null) r'attribute_id': encodeQueryParameter(_serializers, attributeId, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),

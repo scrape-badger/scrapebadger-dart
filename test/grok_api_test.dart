@@ -18,7 +18,7 @@ void main() {
 
     // Ask Grok a question (POST)
     //
-    //Future<JsonObject> grokAskGrokAQuestionPost({ String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> grokAskGrokAQuestionPost(GrokAskRequest grokAskRequest, { String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test grokAskGrokAQuestionPost', () async {
       // TODO
     });
@@ -60,7 +60,7 @@ void main() {
 
     // Measure brand visibility in Grok (POST)
     //
-    //Future<JsonObject> grokMeasureBrandVisibilityInGrokPost({ String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> grokMeasureBrandVisibilityInGrokPost(GrokBrandVisibilityRequest grokBrandVisibilityRequest, { String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test grokMeasureBrandVisibilityInGrokPost', () async {
       // TODO
     });

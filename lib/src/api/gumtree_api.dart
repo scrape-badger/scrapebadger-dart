@@ -201,9 +201,9 @@ class GumtreeApi {
 
     final _queryParameters = <String, dynamic>{
       if (category != null) r'category': encodeQueryParameter(_serializers, category, const FullType(String)),
-      r'location': encodeQueryParameter(_serializers, location, const FullType(String)),
-      r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
-      r'filters': encodeQueryParameter(_serializers, filters, const FullType(String)),
+      if (location != null) r'location': encodeQueryParameter(_serializers, location, const FullType(String)),
+      if (query != null) r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
+      if (filters != null) r'filters': encodeQueryParameter(_serializers, filters, const FullType(String)),
       if (market != null) r'market': encodeQueryParameter(_serializers, market, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -587,7 +587,7 @@ class GumtreeApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'parent_id': encodeQueryParameter(_serializers, parentId, const FullType(int)),
+      if (parentId != null) r'parent_id': encodeQueryParameter(_serializers, parentId, const FullType(int)),
       if (market != null) r'market': encodeQueryParameter(_serializers, market, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -698,7 +698,7 @@ class GumtreeApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'parent_id': encodeQueryParameter(_serializers, parentId, const FullType(int)),
+      if (parentId != null) r'parent_id': encodeQueryParameter(_serializers, parentId, const FullType(int)),
       if (market != null) r'market': encodeQueryParameter(_serializers, market, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -1047,17 +1047,17 @@ class GumtreeApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
+      if (query != null) r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
       if (category != null) r'category': encodeQueryParameter(_serializers, category, const FullType(String)),
-      r'location': encodeQueryParameter(_serializers, location, const FullType(String)),
-      r'distance': encodeQueryParameter(_serializers, distance, const FullType(double)),
-      r'min_price': encodeQueryParameter(_serializers, minPrice, const FullType(int)),
-      r'max_price': encodeQueryParameter(_serializers, maxPrice, const FullType(int)),
-      r'sort': encodeQueryParameter(_serializers, sort, const FullType(String)),
-      r'seller_type': encodeQueryParameter(_serializers, sellerType, const FullType(String)),
+      if (location != null) r'location': encodeQueryParameter(_serializers, location, const FullType(String)),
+      if (distance != null) r'distance': encodeQueryParameter(_serializers, distance, const FullType(double)),
+      if (minPrice != null) r'min_price': encodeQueryParameter(_serializers, minPrice, const FullType(int)),
+      if (maxPrice != null) r'max_price': encodeQueryParameter(_serializers, maxPrice, const FullType(int)),
+      if (sort != null) r'sort': encodeQueryParameter(_serializers, sort, const FullType(String)),
+      if (sellerType != null) r'seller_type': encodeQueryParameter(_serializers, sellerType, const FullType(String)),
       if (urgentOnly != null) r'urgent_only': encodeQueryParameter(_serializers, urgentOnly, const FullType(bool)),
       if (withPhotos != null) r'with_photos': encodeQueryParameter(_serializers, withPhotos, const FullType(bool)),
-      r'filters': encodeQueryParameter(_serializers, filters, const FullType(String)),
+      if (filters != null) r'filters': encodeQueryParameter(_serializers, filters, const FullType(String)),
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
       if (market != null) r'market': encodeQueryParameter(_serializers, market, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),

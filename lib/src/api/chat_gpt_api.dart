@@ -11,6 +11,8 @@ import 'package:dio/dio.dart';
 import 'package:built_value/json_object.dart';
 import 'package:scrapebadger/src/api_util.dart';
 import 'package:scrapebadger/src/model/async_accepted.dart';
+import 'package:scrapebadger/src/model/chat_gpt_ask_request.dart';
+import 'package:scrapebadger/src/model/chat_gpt_brand_visibility_request.dart';
 import 'package:scrapebadger/src/model/http_validation_error.dart';
 
 class ChatGPTApi {
@@ -89,9 +91,9 @@ class ChatGPTApi {
 
     final _queryParameters = <String, dynamic>{
       r'prompt': encodeQueryParameter(_serializers, prompt, const FullType(String)),
-      r'country': encodeQueryParameter(_serializers, country, const FullType(String)),
+      if (country != null) r'country': encodeQueryParameter(_serializers, country, const FullType(String)),
       if (webSearch != null) r'web_search': encodeQueryParameter(_serializers, webSearch, const FullType(String)),
-      r'image_url': encodeQueryParameter(_serializers, imageUrl, const FullType(String)),
+      if (imageUrl != null) r'image_url': encodeQueryParameter(_serializers, imageUrl, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -142,6 +144,7 @@ class ChatGPTApi {
   /// POST form of &#x60;/ask&#x60;, for prompts too long for a query string.
   ///
   /// Parameters:
+  /// * [chatGPTAskRequest] 
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
   /// * [idempotencyKey] - 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -159,6 +162,7 @@ class ChatGPTApi {
   /// Returns a [Future] containing a [Response] with a [JsonObject] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<JsonObject>> chatgptAskChatgptAQuestionPost({ 
+    required ChatGPTAskRequest chatGPTAskRequest,
     String? prefer,
     String? xCallbackURL,
     String? idempotencyKey,
@@ -193,6 +197,7 @@ class ChatGPTApi {
         ],
         ...?extra,
       },
+      contentType: 'application/json',
       validateStatus: validateStatus,
     );
 
@@ -203,8 +208,28 @@ class ChatGPTApi {
       if (idempotencyKey2 != null) r'idempotency_key': encodeQueryParameter(_serializers, idempotencyKey2, const FullType(String)),
     };
 
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(ChatGPTAskRequest);
+      _bodyData = _serializers.serialize(chatGPTAskRequest, specifiedType: _type);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
     final _response = await _dio.request<Object>(
       _path,
+      data: _bodyData,
       options: _options,
       queryParameters: _queryParameters,
       cancelToken: cancelToken,
@@ -464,7 +489,7 @@ class ChatGPTApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'country': encodeQueryParameter(_serializers, country, const FullType(String)),
+      if (country != null) r'country': encodeQueryParameter(_serializers, country, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -586,10 +611,10 @@ class ChatGPTApi {
     final _queryParameters = <String, dynamic>{
       r'prompt': encodeQueryParameter(_serializers, prompt, const FullType(String)),
       r'brand': encodeQueryParameter(_serializers, brand, const FullType(String)),
-      r'domain': encodeQueryParameter(_serializers, domain, const FullType(String)),
-      r'aliases': encodeQueryParameter(_serializers, aliases, const FullType(String)),
-      r'competitors': encodeQueryParameter(_serializers, competitors, const FullType(String)),
-      r'country': encodeQueryParameter(_serializers, country, const FullType(String)),
+      if (domain != null) r'domain': encodeQueryParameter(_serializers, domain, const FullType(String)),
+      if (aliases != null) r'aliases': encodeQueryParameter(_serializers, aliases, const FullType(String)),
+      if (competitors != null) r'competitors': encodeQueryParameter(_serializers, competitors, const FullType(String)),
+      if (country != null) r'country': encodeQueryParameter(_serializers, country, const FullType(String)),
       if (webSearch != null) r'web_search': encodeQueryParameter(_serializers, webSearch, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -641,6 +666,7 @@ class ChatGPTApi {
   /// POST form, for longer prompts and larger competitor sets.
   ///
   /// Parameters:
+  /// * [chatGPTBrandVisibilityRequest] 
   /// * [prefer] - `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   /// * [xCallbackURL] - An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
   /// * [idempotencyKey] - 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -658,6 +684,7 @@ class ChatGPTApi {
   /// Returns a [Future] containing a [Response] with a [JsonObject] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<JsonObject>> chatgptMeasureABrandSVisibilityInAChatgptAnswerPost({ 
+    required ChatGPTBrandVisibilityRequest chatGPTBrandVisibilityRequest,
     String? prefer,
     String? xCallbackURL,
     String? idempotencyKey,
@@ -692,6 +719,7 @@ class ChatGPTApi {
         ],
         ...?extra,
       },
+      contentType: 'application/json',
       validateStatus: validateStatus,
     );
 
@@ -702,8 +730,28 @@ class ChatGPTApi {
       if (idempotencyKey2 != null) r'idempotency_key': encodeQueryParameter(_serializers, idempotencyKey2, const FullType(String)),
     };
 
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(ChatGPTBrandVisibilityRequest);
+      _bodyData = _serializers.serialize(chatGPTBrandVisibilityRequest, specifiedType: _type);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
     final _response = await _dio.request<Object>(
       _path,
+      data: _bodyData,
       options: _options,
       queryParameters: _queryParameters,
       cancelToken: cancelToken,

@@ -1502,8 +1502,8 @@ class YouTubeApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'gl': encodeQueryParameter(_serializers, gl, const FullType(String)),
-      r'hl': encodeQueryParameter(_serializers, hl, const FullType(String)),
+      if (gl != null) r'gl': encodeQueryParameter(_serializers, gl, const FullType(String)),
+      if (hl != null) r'hl': encodeQueryParameter(_serializers, hl, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -1722,8 +1722,8 @@ class YouTubeApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'gl': encodeQueryParameter(_serializers, gl, const FullType(String)),
-      r'hl': encodeQueryParameter(_serializers, hl, const FullType(String)),
+      if (gl != null) r'gl': encodeQueryParameter(_serializers, gl, const FullType(String)),
+      if (hl != null) r'hl': encodeQueryParameter(_serializers, hl, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -1941,8 +1941,8 @@ class YouTubeApi {
 
     final _queryParameters = <String, dynamic>{
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
-      r'gl': encodeQueryParameter(_serializers, gl, const FullType(String)),
-      r'hl': encodeQueryParameter(_serializers, hl, const FullType(String)),
+      if (gl != null) r'gl': encodeQueryParameter(_serializers, gl, const FullType(String)),
+      if (hl != null) r'hl': encodeQueryParameter(_serializers, hl, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2161,7 +2161,7 @@ class YouTubeApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'continuation': encodeQueryParameter(_serializers, continuation, const FullType(String)),
+      if (continuation != null) r'continuation': encodeQueryParameter(_serializers, continuation, const FullType(String)),
       if (replay != null) r'replay': encodeQueryParameter(_serializers, replay, const FullType(bool)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -2594,8 +2594,8 @@ class YouTubeApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'handle': encodeQueryParameter(_serializers, handle, const FullType(String)),
-      r'url': encodeQueryParameter(_serializers, url, const FullType(String)),
+      if (handle != null) r'handle': encodeQueryParameter(_serializers, handle, const FullType(String)),
+      if (url != null) r'url': encodeQueryParameter(_serializers, url, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2830,14 +2830,14 @@ class YouTubeApi {
 
     final _queryParameters = <String, dynamic>{
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
-      r'type': encodeQueryParameter(_serializers, type, const FullType(String)),
-      r'sort_by': encodeQueryParameter(_serializers, sortBy, const FullType(String)),
-      r'upload_date': encodeQueryParameter(_serializers, uploadDate, const FullType(String)),
-      r'duration': encodeQueryParameter(_serializers, duration, const FullType(String)),
-      r'features': encodeQueryParameter(_serializers, features, const FullType(String)),
-      r'gl': encodeQueryParameter(_serializers, gl, const FullType(String)),
-      r'hl': encodeQueryParameter(_serializers, hl, const FullType(String)),
-      r'continuation': encodeQueryParameter(_serializers, continuation, const FullType(String)),
+      if (type != null) r'type': encodeQueryParameter(_serializers, type, const FullType(String)),
+      if (sortBy != null) r'sort_by': encodeQueryParameter(_serializers, sortBy, const FullType(String)),
+      if (uploadDate != null) r'upload_date': encodeQueryParameter(_serializers, uploadDate, const FullType(String)),
+      if (duration != null) r'duration': encodeQueryParameter(_serializers, duration, const FullType(String)),
+      if (features != null) r'features': encodeQueryParameter(_serializers, features, const FullType(String)),
+      if (gl != null) r'gl': encodeQueryParameter(_serializers, gl, const FullType(String)),
+      if (hl != null) r'hl': encodeQueryParameter(_serializers, hl, const FullType(String)),
+      if (continuation != null) r'continuation': encodeQueryParameter(_serializers, continuation, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -3589,7 +3589,7 @@ class YouTubeApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'gl': encodeQueryParameter(_serializers, gl, const FullType(String)),
+      if (gl != null) r'gl': encodeQueryParameter(_serializers, gl, const FullType(String)),
       if (type != null) r'type': encodeQueryParameter(_serializers, type, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -3916,7 +3916,7 @@ class YouTubeApi {
 
     final _queryParameters = <String, dynamic>{
       if (sortBy != null) r'sort_by': encodeQueryParameter(_serializers, sortBy, const FullType(String)),
-      r'continuation': encodeQueryParameter(_serializers, continuation, const FullType(String)),
+      if (continuation != null) r'continuation': encodeQueryParameter(_serializers, continuation, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -4026,7 +4026,7 @@ class YouTubeApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'language': encodeQueryParameter(_serializers, language, const FullType(String)),
+      if (language != null) r'language': encodeQueryParameter(_serializers, language, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),

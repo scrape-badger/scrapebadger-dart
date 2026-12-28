@@ -81,10 +81,14 @@ doc/CategoryLevel.md
 doc/CategoryNode.md
 doc/CategoryResponse.md
 doc/ChatGPTApi.md
+doc/ChatGPTAskRequest.md
+doc/ChatGPTBrandVisibilityRequest.md
 doc/ColorsResponse.md
 doc/Consumer.md
 doc/Contact.md
 doc/CopilotApi.md
+doc/CopilotAskRequest.md
+doc/CopilotBrandVisibilityRequest.md
 doc/DepopApi.md
 doc/DuckDuckGoApi.md
 doc/EBayApi.md
@@ -101,6 +105,8 @@ doc/FilterRuleUpdate.md
 doc/FilterRuleValidateRequest.md
 doc/FilterRuleValidateResponse.md
 doc/GeminiApi.md
+doc/GeminiAskRequest.md
+doc/GeminiBrandVisibilityRequest.md
 doc/GitHubAccountPreview.md
 doc/GitHubAchievement.md
 doc/GitHubActivityBlock.md
@@ -143,6 +149,8 @@ doc/GoogleResolveRequest.md
 doc/GoogleResolveResponse.md
 doc/GoogleResolveRow.md
 doc/GrokApi.md
+doc/GrokAskRequest.md
+doc/GrokBrandVisibilityRequest.md
 doc/GumtreeApi.md
 doc/HTTPValidationError.md
 doc/IdealistaApi.md
@@ -155,6 +163,7 @@ doc/LinkedInApi.md
 doc/Location.md
 doc/LoopNetApi.md
 doc/MarketsResponse.md
+doc/MetaAIAskRequest.md
 doc/MetaAiApi.md
 doc/NaverApi.md
 doc/PortalApiRoutersV1AsosSearchResponse.md
@@ -217,6 +226,8 @@ doc/VintedUserSummary.md
 doc/WallapopApi.md
 doc/WalmartApi.md
 doc/WebApi.md
+doc/WebDetectRequest.md
+doc/WebScrapeRequest.md
 doc/WebhookCreate.md
 doc/WebhookDeliveries.md
 doc/WebhookDelivery.md
@@ -370,9 +381,13 @@ lib/src/model/category_info.dart
 lib/src/model/category_level.dart
 lib/src/model/category_node.dart
 lib/src/model/category_response.dart
+lib/src/model/chat_gpt_ask_request.dart
+lib/src/model/chat_gpt_brand_visibility_request.dart
 lib/src/model/colors_response.dart
 lib/src/model/consumer.dart
 lib/src/model/contact.dart
+lib/src/model/copilot_ask_request.dart
+lib/src/model/copilot_brand_visibility_request.dart
 lib/src/model/date.dart
 lib/src/model/extract_request.dart
 lib/src/model/extract_rule.dart
@@ -383,6 +398,8 @@ lib/src/model/filter_rule_response.dart
 lib/src/model/filter_rule_update.dart
 lib/src/model/filter_rule_validate_request.dart
 lib/src/model/filter_rule_validate_response.dart
+lib/src/model/gemini_ask_request.dart
+lib/src/model/gemini_brand_visibility_request.dart
 lib/src/model/git_hub_account_preview.dart
 lib/src/model/git_hub_achievement.dart
 lib/src/model/git_hub_activity_block.dart
@@ -421,11 +438,14 @@ lib/src/model/google_resolve_item.dart
 lib/src/model/google_resolve_request.dart
 lib/src/model/google_resolve_response.dart
 lib/src/model/google_resolve_row.dart
+lib/src/model/grok_ask_request.dart
+lib/src/model/grok_brand_visibility_request.dart
 lib/src/model/http_validation_error.dart
 lib/src/model/item_detail_response.dart
 lib/src/model/language.dart
 lib/src/model/location.dart
 lib/src/model/markets_response.dart
+lib/src/model/meta_ai_ask_request.dart
 lib/src/model/portal_api_routers_v1_asos_search_response.dart
 lib/src/model/portal_api_routers_v1_trustpilot_search_response.dart
 lib/src/model/portal_api_routers_v1_twitter_filter_rules_filter_rule_pricing_response.dart
@@ -472,6 +492,8 @@ lib/src/model/vinted_seller_summary.dart
 lib/src/model/vinted_status.dart
 lib/src/model/vinted_user_profile.dart
 lib/src/model/vinted_user_summary.dart
+lib/src/model/web_detect_request.dart
+lib/src/model/web_scrape_request.dart
 lib/src/model/webhook_create.dart
 lib/src/model/webhook_deliveries.dart
 lib/src/model/webhook_delivery.dart
@@ -573,10 +595,14 @@ test/category_node_test.dart
 test/category_response_test.dart
 test/category_test.dart
 test/chat_gpt_api_test.dart
+test/chat_gpt_ask_request_test.dart
+test/chat_gpt_brand_visibility_request_test.dart
 test/colors_response_test.dart
 test/consumer_test.dart
 test/contact_test.dart
 test/copilot_api_test.dart
+test/copilot_ask_request_test.dart
+test/copilot_brand_visibility_request_test.dart
 test/depop_api_test.dart
 test/duck_duck_go_api_test.dart
 test/e_bay_api_test.dart
@@ -593,6 +619,8 @@ test/filter_rule_update_test.dart
 test/filter_rule_validate_request_test.dart
 test/filter_rule_validate_response_test.dart
 test/gemini_api_test.dart
+test/gemini_ask_request_test.dart
+test/gemini_brand_visibility_request_test.dart
 test/git_hub_account_preview_test.dart
 test/git_hub_achievement_test.dart
 test/git_hub_activity_block_test.dart
@@ -635,6 +663,8 @@ test/google_resolve_request_test.dart
 test/google_resolve_response_test.dart
 test/google_resolve_row_test.dart
 test/grok_api_test.dart
+test/grok_ask_request_test.dart
+test/grok_brand_visibility_request_test.dart
 test/gumtree_api_test.dart
 test/http_validation_error_test.dart
 test/idealista_api_test.dart
@@ -648,6 +678,7 @@ test/location_test.dart
 test/loop_net_api_test.dart
 test/markets_response_test.dart
 test/meta_ai_api_test.dart
+test/meta_ai_ask_request_test.dart
 test/naver_api_test.dart
 test/portal_api_routers_v1_asos_search_response_test.dart
 test/portal_api_routers_v1_trustpilot_search_response_test.dart
@@ -709,6 +740,8 @@ test/vinted_user_summary_test.dart
 test/wallapop_api_test.dart
 test/walmart_api_test.dart
 test/web_api_test.dart
+test/web_detect_request_test.dart
+test/web_scrape_request_test.dart
 test/webhook_create_test.dart
 test/webhook_deliveries_test.dart
 test/webhook_delivery_test.dart

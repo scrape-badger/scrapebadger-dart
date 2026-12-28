@@ -95,11 +95,11 @@ class FacebookApi {
 
     final _queryParameters = <String, dynamic>{
       if (location != null) r'location': encodeQueryParameter(_serializers, location, const FullType(String)),
-      r'min_price': encodeQueryParameter(_serializers, minPrice, const FullType(int)),
-      r'max_price': encodeQueryParameter(_serializers, maxPrice, const FullType(int)),
-      r'sort_by': encodeQueryParameter(_serializers, sortBy, const FullType(String)),
-      r'radius': encodeQueryParameter(_serializers, radius, const FullType(int)),
-      r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
+      if (minPrice != null) r'min_price': encodeQueryParameter(_serializers, minPrice, const FullType(int)),
+      if (maxPrice != null) r'max_price': encodeQueryParameter(_serializers, maxPrice, const FullType(int)),
+      if (sortBy != null) r'sort_by': encodeQueryParameter(_serializers, sortBy, const FullType(String)),
+      if (radius != null) r'radius': encodeQueryParameter(_serializers, radius, const FullType(int)),
+      if (after != null) r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -645,7 +645,7 @@ class FacebookApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
+      if (after != null) r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
       if (sort != null) r'sort': encodeQueryParameter(_serializers, sort, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -863,7 +863,7 @@ class FacebookApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
+      if (after != null) r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -977,8 +977,8 @@ class FacebookApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'url': encodeQueryParameter(_serializers, url, const FullType(String)),
-      r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
+      if (url != null) r'url': encodeQueryParameter(_serializers, url, const FullType(String)),
+      if (after != null) r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
       if (sort != null) r'sort': encodeQueryParameter(_serializers, sort, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -1089,7 +1089,7 @@ class FacebookApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'url': encodeQueryParameter(_serializers, url, const FullType(String)),
+      if (url != null) r'url': encodeQueryParameter(_serializers, url, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -1306,7 +1306,7 @@ class FacebookApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
+      if (after != null) r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -1630,10 +1630,10 @@ class FacebookApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
-      r'latitude': encodeQueryParameter(_serializers, latitude, const FullType(double)),
-      r'longitude': encodeQueryParameter(_serializers, longitude, const FullType(double)),
-      r'country': encodeQueryParameter(_serializers, country, const FullType(String)),
+      if (query != null) r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
+      if (latitude != null) r'latitude': encodeQueryParameter(_serializers, latitude, const FullType(double)),
+      if (longitude != null) r'longitude': encodeQueryParameter(_serializers, longitude, const FullType(double)),
+      if (country != null) r'country': encodeQueryParameter(_serializers, country, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -1855,7 +1855,7 @@ class FacebookApi {
 
     final _queryParameters = <String, dynamic>{
       r'q': encodeQueryParameter(_serializers, q, const FullType(String)),
-      r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
+      if (after != null) r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -1966,7 +1966,7 @@ class FacebookApi {
 
     final _queryParameters = <String, dynamic>{
       r'q': encodeQueryParameter(_serializers, q, const FullType(String)),
-      r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
+      if (after != null) r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2077,7 +2077,7 @@ class FacebookApi {
 
     final _queryParameters = <String, dynamic>{
       r'q': encodeQueryParameter(_serializers, q, const FullType(String)),
-      r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
+      if (after != null) r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2209,14 +2209,14 @@ class FacebookApi {
     final _queryParameters = <String, dynamic>{
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
       if (location != null) r'location': encodeQueryParameter(_serializers, location, const FullType(String)),
-      r'min_price': encodeQueryParameter(_serializers, minPrice, const FullType(int)),
-      r'max_price': encodeQueryParameter(_serializers, maxPrice, const FullType(int)),
-      r'days_since_listed': encodeQueryParameter(_serializers, daysSinceListed, const FullType(int)),
-      r'sort_by': encodeQueryParameter(_serializers, sortBy, const FullType(String)),
-      r'item_condition': encodeQueryParameter(_serializers, itemCondition, const FullType(String)),
-      r'delivery_method': encodeQueryParameter(_serializers, deliveryMethod, const FullType(String)),
-      r'radius': encodeQueryParameter(_serializers, radius, const FullType(int)),
-      r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
+      if (minPrice != null) r'min_price': encodeQueryParameter(_serializers, minPrice, const FullType(int)),
+      if (maxPrice != null) r'max_price': encodeQueryParameter(_serializers, maxPrice, const FullType(int)),
+      if (daysSinceListed != null) r'days_since_listed': encodeQueryParameter(_serializers, daysSinceListed, const FullType(int)),
+      if (sortBy != null) r'sort_by': encodeQueryParameter(_serializers, sortBy, const FullType(String)),
+      if (itemCondition != null) r'item_condition': encodeQueryParameter(_serializers, itemCondition, const FullType(String)),
+      if (deliveryMethod != null) r'delivery_method': encodeQueryParameter(_serializers, deliveryMethod, const FullType(String)),
+      if (radius != null) r'radius': encodeQueryParameter(_serializers, radius, const FullType(int)),
+      if (after != null) r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
       if (strictFilters != null) r'strict_filters': encodeQueryParameter(_serializers, strictFilters, const FullType(bool)),
       if (includeDetails != null) r'include_details': encodeQueryParameter(_serializers, includeDetails, const FullType(bool)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
@@ -2329,7 +2329,7 @@ class FacebookApi {
 
     final _queryParameters = <String, dynamic>{
       r'q': encodeQueryParameter(_serializers, q, const FullType(String)),
-      r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
+      if (after != null) r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2440,7 +2440,7 @@ class FacebookApi {
 
     final _queryParameters = <String, dynamic>{
       r'q': encodeQueryParameter(_serializers, q, const FullType(String)),
-      r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
+      if (after != null) r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2551,7 +2551,7 @@ class FacebookApi {
 
     final _queryParameters = <String, dynamic>{
       r'q': encodeQueryParameter(_serializers, q, const FullType(String)),
-      r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
+      if (after != null) r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2662,7 +2662,7 @@ class FacebookApi {
 
     final _queryParameters = <String, dynamic>{
       r'q': encodeQueryParameter(_serializers, q, const FullType(String)),
-      r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
+      if (after != null) r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2782,7 +2782,7 @@ class FacebookApi {
       if (country != null) r'country': encodeQueryParameter(_serializers, country, const FullType(String)),
       if (adType != null) r'ad_type': encodeQueryParameter(_serializers, adType, const FullType(String)),
       if (activeStatus != null) r'active_status': encodeQueryParameter(_serializers, activeStatus, const FullType(String)),
-      r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
+      if (after != null) r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),

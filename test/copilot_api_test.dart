@@ -20,7 +20,7 @@ void main() {
     //
     // POST form of `/ask`, for prompts too long for a query string.
     //
-    //Future<JsonObject> copilotAskCopilotAQuestionPost({ String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> copilotAskCopilotAQuestionPost(CopilotAskRequest copilotAskRequest, { String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test copilotAskCopilotAQuestionPost', () async {
       // TODO
     });
@@ -65,7 +65,7 @@ void main() {
     //
     // POST form, for longer prompts and larger competitor sets.
     //
-    //Future<JsonObject> copilotMeasureABrandSVisibilityInACopilotAnswerPost({ String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> copilotMeasureABrandSVisibilityInACopilotAnswerPost(CopilotBrandVisibilityRequest copilotBrandVisibilityRequest, { String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test copilotMeasureABrandSVisibilityInACopilotAnswerPost', () async {
       // TODO
     });

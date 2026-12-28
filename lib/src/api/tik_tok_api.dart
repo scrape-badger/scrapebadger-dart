@@ -90,7 +90,7 @@ class TikTokApi {
 
     final _queryParameters = <String, dynamic>{
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
-      r'category_id': encodeQueryParameter(_serializers, categoryId, const FullType(String)),
+      if (categoryId != null) r'category_id': encodeQueryParameter(_serializers, categoryId, const FullType(String)),
       if (pages != null) r'pages': encodeQueryParameter(_serializers, pages, const FullType(int)),
       if (limit != null) r'limit': encodeQueryParameter(_serializers, limit, const FullType(int)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
@@ -209,7 +209,7 @@ class TikTokApi {
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
       if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -328,7 +328,7 @@ class TikTokApi {
       r'video_id': encodeQueryParameter(_serializers, videoId, const FullType(String)),
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
       if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -444,7 +444,7 @@ class TikTokApi {
     final _queryParameters = <String, dynamic>{
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
       if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -560,7 +560,7 @@ class TikTokApi {
     final _queryParameters = <String, dynamic>{
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
       if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -676,7 +676,7 @@ class TikTokApi {
     final _queryParameters = <String, dynamic>{
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
       if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -904,7 +904,7 @@ class TikTokApi {
     final _queryParameters = <String, dynamic>{
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
       if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (source_ != null) r'source': encodeQueryParameter(_serializers, source_, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -1021,7 +1021,7 @@ class TikTokApi {
     final _queryParameters = <String, dynamic>{
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
       if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -1249,7 +1249,7 @@ class TikTokApi {
     final _queryParameters = <String, dynamic>{
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
       if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (source_ != null) r'source': encodeQueryParameter(_serializers, source_, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -1366,7 +1366,7 @@ class TikTokApi {
     final _queryParameters = <String, dynamic>{
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
       if (withinHours != null) r'within_hours': encodeQueryParameter(_serializers, withinHours, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -1593,7 +1593,7 @@ class TikTokApi {
     final _queryParameters = <String, dynamic>{
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
       if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -1709,7 +1709,7 @@ class TikTokApi {
     final _queryParameters = <String, dynamic>{
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
       if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2155,7 +2155,7 @@ class TikTokApi {
     final _queryParameters = <String, dynamic>{
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
       if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2379,7 +2379,7 @@ class TikTokApi {
 
     final _queryParameters = <String, dynamic>{
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
-      r'username': encodeQueryParameter(_serializers, username, const FullType(String)),
+      if (username != null) r'username': encodeQueryParameter(_serializers, username, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2761,7 +2761,7 @@ class TikTokApi {
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
       if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -3120,7 +3120,7 @@ class TikTokApi {
     final _queryParameters = <String, dynamic>{
       r'q': encodeQueryParameter(_serializers, q, const FullType(String)),
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
-      r'page_token': encodeQueryParameter(_serializers, pageToken, const FullType(String)),
+      if (pageToken != null) r'page_token': encodeQueryParameter(_serializers, pageToken, const FullType(String)),
       if (offset != null) r'offset': encodeQueryParameter(_serializers, offset, const FullType(int)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -3238,7 +3238,7 @@ class TikTokApi {
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
       if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -3355,7 +3355,7 @@ class TikTokApi {
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
       if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -3817,7 +3817,7 @@ class TikTokApi {
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
       if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
       if (sort != null) r'sort': encodeQueryParameter(_serializers, sort, const FullType(String)),
-      r'rating': encodeQueryParameter(_serializers, rating, const FullType(int)),
+      if (rating != null) r'rating': encodeQueryParameter(_serializers, rating, const FullType(int)),
       if (withMedia != null) r'with_media': encodeQueryParameter(_serializers, withMedia, const FullType(bool)),
       if (verified != null) r'verified': encodeQueryParameter(_serializers, verified, const FullType(bool)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
@@ -3933,7 +3933,7 @@ class TikTokApi {
     final _queryParameters = <String, dynamic>{
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
       if (tabId != null) r'tab_id': encodeQueryParameter(_serializers, tabId, const FullType(int)),
-      r'page_token': encodeQueryParameter(_serializers, pageToken, const FullType(String)),
+      if (pageToken != null) r'page_token': encodeQueryParameter(_serializers, pageToken, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -4389,7 +4389,7 @@ class TikTokApi {
 
     final _queryParameters = <String, dynamic>{
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
-      r'period': encodeQueryParameter(_serializers, period, const FullType(int)),
+      if (period != null) r'period': encodeQueryParameter(_serializers, period, const FullType(int)),
       if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
@@ -4503,7 +4503,7 @@ class TikTokApi {
 
     final _queryParameters = <String, dynamic>{
       if (region != null) r'region': encodeQueryParameter(_serializers, region, const FullType(String)),
-      r'period': encodeQueryParameter(_serializers, period, const FullType(int)),
+      if (period != null) r'period': encodeQueryParameter(_serializers, period, const FullType(int)),
       if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),

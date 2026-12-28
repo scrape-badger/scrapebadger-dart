@@ -192,7 +192,7 @@ class InstagramApi {
 
     final _queryParameters = <String, dynamic>{
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -519,7 +519,7 @@ class InstagramApi {
 
     final _queryParameters = <String, dynamic>{
       if (amount != null) r'amount': encodeQueryParameter(_serializers, amount, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -634,8 +634,8 @@ class InstagramApi {
 
     final _queryParameters = <String, dynamic>{
       if (amount != null) r'amount': encodeQueryParameter(_serializers, amount, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
-      r'order': encodeQueryParameter(_serializers, order, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (order != null) r'order': encodeQueryParameter(_serializers, order, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -748,7 +748,7 @@ class InstagramApi {
 
     final _queryParameters = <String, dynamic>{
       if (amount != null) r'amount': encodeQueryParameter(_serializers, amount, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -1503,7 +1503,7 @@ class InstagramApi {
 
     final _queryParameters = <String, dynamic>{
       if (amount != null) r'amount': encodeQueryParameter(_serializers, amount, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -1616,7 +1616,7 @@ class InstagramApi {
 
     final _queryParameters = <String, dynamic>{
       if (amount != null) r'amount': encodeQueryParameter(_serializers, amount, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -1729,7 +1729,7 @@ class InstagramApi {
 
     final _queryParameters = <String, dynamic>{
       if (amount != null) r'amount': encodeQueryParameter(_serializers, amount, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2002,7 +2002,7 @@ class InstagramApi {
 
     final _queryParameters = <String, dynamic>{
       if (amount != null) r'amount': encodeQueryParameter(_serializers, amount, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2438,7 +2438,7 @@ class InstagramApi {
 
     final _queryParameters = <String, dynamic>{
       if (amount != null) r'amount': encodeQueryParameter(_serializers, amount, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),

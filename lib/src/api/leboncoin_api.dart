@@ -784,7 +784,7 @@ class LeboncoinApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'region_id': encodeQueryParameter(_serializers, regionId, const FullType(String)),
+      if (regionId != null) r'region_id': encodeQueryParameter(_serializers, regionId, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -1234,14 +1234,14 @@ class LeboncoinApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'text': encodeQueryParameter(_serializers, text, const FullType(String)),
-      r'category': encodeQueryParameter(_serializers, category, const FullType(String)),
-      r'region_id': encodeQueryParameter(_serializers, regionId, const FullType(String)),
-      r'department_id': encodeQueryParameter(_serializers, departmentId, const FullType(String)),
-      r'city': encodeQueryParameter(_serializers, city, const FullType(String)),
-      r'zipcode': encodeQueryParameter(_serializers, zipcode, const FullType(String)),
-      r'price_min': encodeQueryParameter(_serializers, priceMin, const FullType(int)),
-      r'price_max': encodeQueryParameter(_serializers, priceMax, const FullType(int)),
+      if (text != null) r'text': encodeQueryParameter(_serializers, text, const FullType(String)),
+      if (category != null) r'category': encodeQueryParameter(_serializers, category, const FullType(String)),
+      if (regionId != null) r'region_id': encodeQueryParameter(_serializers, regionId, const FullType(String)),
+      if (departmentId != null) r'department_id': encodeQueryParameter(_serializers, departmentId, const FullType(String)),
+      if (city != null) r'city': encodeQueryParameter(_serializers, city, const FullType(String)),
+      if (zipcode != null) r'zipcode': encodeQueryParameter(_serializers, zipcode, const FullType(String)),
+      if (priceMin != null) r'price_min': encodeQueryParameter(_serializers, priceMin, const FullType(int)),
+      if (priceMax != null) r'price_max': encodeQueryParameter(_serializers, priceMax, const FullType(int)),
       if (ownerType != null) r'owner_type': encodeQueryParameter(_serializers, ownerType, const FullType(String)),
       if (adType != null) r'ad_type': encodeQueryParameter(_serializers, adType, const FullType(String)),
       if (sort != null) r'sort': encodeQueryParameter(_serializers, sort, const FullType(String)),

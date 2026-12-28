@@ -92,9 +92,9 @@ class GitHubApi {
 
     final _queryParameters = <String, dynamic>{
       if (tab != null) r'tab': encodeQueryParameter(_serializers, tab, const FullType(String)),
-      r'year': encodeQueryParameter(_serializers, year, const FullType(int)),
-      r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
-      r'next_page_token': encodeQueryParameter(_serializers, nextPageToken, const FullType(String)),
+      if (year != null) r'year': encodeQueryParameter(_serializers, year, const FullType(int)),
+      if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
+      if (nextPageToken != null) r'next_page_token': encodeQueryParameter(_serializers, nextPageToken, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),

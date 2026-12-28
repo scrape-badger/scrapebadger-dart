@@ -1,3 +1,9 @@
+## 0.2.1
+
+- The scrape and detect methods, and the POST forms of the AI answer methods, take their request (`WebScrapeRequest` and others): before, they had no way to pass a URL or a prompt.
+- An optional parameter you leave out is no longer sent as an empty value.
+- The two methods that take a free-form body (`ebaySearchByImage`, `youtubeBatchVideoDetail`) no longer fail before sending.
+
 ## 0.2.0
 
 - Regenerated from the current OpenAPI spec, with every endpoint added since 0.1.1.

@@ -20,7 +20,7 @@ void main() {
     //
     // POST form of `/ask`, for prompts too long for a query string.
     //
-    //Future<JsonObject> geminiAskGeminiAQuestionPost({ String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> geminiAskGeminiAQuestionPost(GeminiAskRequest geminiAskRequest, { String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test geminiAskGeminiAQuestionPost', () async {
       // TODO
     });
@@ -56,7 +56,7 @@ void main() {
     //
     // POST form, for longer prompts and larger competitor sets.
     //
-    //Future<JsonObject> geminiMeasureABrandSVisibilityInAGeminiAnswerPost({ String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> geminiMeasureABrandSVisibilityInAGeminiAnswerPost(GeminiBrandVisibilityRequest geminiBrandVisibilityRequest, { String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test geminiMeasureABrandSVisibilityInAGeminiAnswerPost', () async {
       // TODO
     });

@@ -106,9 +106,9 @@ class TwitterApi {
 
     final _queryParameters = <String, dynamic>{
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
-      r'query_type': encodeQueryParameter(_serializers, queryType, const FullType(String)),
-      r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (queryType != null) r'query_type': encodeQueryParameter(_serializers, queryType, const FullType(String)),
+      if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -1278,8 +1278,8 @@ class TwitterApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'tweet_type': encodeQueryParameter(_serializers, tweetType, const FullType(String)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (tweetType != null) r'tweet_type': encodeQueryParameter(_serializers, tweetType, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -1658,7 +1658,7 @@ class TwitterApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2171,8 +2171,8 @@ class TwitterApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'category': encodeQueryParameter(_serializers, category, const FullType(String)),
-      r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
+      if (category != null) r'category': encodeQueryParameter(_serializers, category, const FullType(String)),
+      if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2389,7 +2389,7 @@ class TwitterApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2606,7 +2606,7 @@ class TwitterApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2716,7 +2716,7 @@ class TwitterApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2826,7 +2826,7 @@ class TwitterApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -2936,7 +2936,7 @@ class TwitterApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -3154,7 +3154,7 @@ class TwitterApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -3478,7 +3478,7 @@ class TwitterApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -3588,7 +3588,7 @@ class TwitterApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -3700,8 +3700,8 @@ class TwitterApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -3811,7 +3811,7 @@ class TwitterApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -3921,7 +3921,7 @@ class TwitterApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -4016,7 +4016,7 @@ class TwitterApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'monitor_id': encodeQueryParameter(_serializers, monitorId, const FullType(String)),
+      if (monitorId != null) r'monitor_id': encodeQueryParameter(_serializers, monitorId, const FullType(String)),
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
       if (pageSize != null) r'page_size': encodeQueryParameter(_serializers, pageSize, const FullType(int)),
     };
@@ -4164,7 +4164,7 @@ class TwitterApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'status': encodeQueryParameter(_serializers, status, const FullType(String)),
+      if (status != null) r'status': encodeQueryParameter(_serializers, status, const FullType(String)),
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
       if (pageSize != null) r'page_size': encodeQueryParameter(_serializers, pageSize, const FullType(int)),
     };
@@ -4257,7 +4257,7 @@ class TwitterApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'status': encodeQueryParameter(_serializers, status, const FullType(String)),
+      if (status != null) r'status': encodeQueryParameter(_serializers, status, const FullType(String)),
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
       if (pageSize != null) r'page_size': encodeQueryParameter(_serializers, pageSize, const FullType(int)),
     };
@@ -4399,7 +4399,7 @@ class TwitterApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'monitor_id': encodeQueryParameter(_serializers, monitorId, const FullType(String)),
+      if (monitorId != null) r'monitor_id': encodeQueryParameter(_serializers, monitorId, const FullType(String)),
     };
 
     final _response = await _dio.request<Object>(
@@ -4560,7 +4560,7 @@ class TwitterApi {
 
     final _queryParameters = <String, dynamic>{
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -4673,7 +4673,7 @@ class TwitterApi {
 
     final _queryParameters = <String, dynamic>{
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -4785,9 +4785,9 @@ class TwitterApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
-      r'lat': encodeQueryParameter(_serializers, lat, const FullType(double)),
-      r'long': encodeQueryParameter(_serializers, long, const FullType(double)),
+      if (query != null) r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
+      if (lat != null) r'lat': encodeQueryParameter(_serializers, lat, const FullType(double)),
+      if (long != null) r'long': encodeQueryParameter(_serializers, long, const FullType(double)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -4902,9 +4902,9 @@ class TwitterApi {
 
     final _queryParameters = <String, dynamic>{
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
-      r'tweet_type': encodeQueryParameter(_serializers, tweetType, const FullType(String)),
-      r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (tweetType != null) r'tweet_type': encodeQueryParameter(_serializers, tweetType, const FullType(String)),
+      if (count != null) r'count': encodeQueryParameter(_serializers, count, const FullType(int)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),
@@ -5015,7 +5015,7 @@ class TwitterApi {
 
     final _queryParameters = <String, dynamic>{
       r'query': encodeQueryParameter(_serializers, query, const FullType(String)),
-      r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
+      if (cursor != null) r'cursor': encodeQueryParameter(_serializers, cursor, const FullType(String)),
       if (async_ != null) r'async': encodeQueryParameter(_serializers, async_, const FullType(bool)),
       if (asyncWait != null) r'async_wait': encodeQueryParameter(_serializers, asyncWait, const FullType(int)),
       if (callbackUrl != null) r'callback_url': encodeQueryParameter(_serializers, callbackUrl, const FullType(String)),

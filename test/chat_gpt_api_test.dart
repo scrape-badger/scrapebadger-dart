@@ -20,7 +20,7 @@ void main() {
     //
     // POST form of `/ask`, for prompts too long for a query string.
     //
-    //Future<JsonObject> chatgptAskChatgptAQuestionPost({ String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> chatgptAskChatgptAQuestionPost(ChatGPTAskRequest chatGPTAskRequest, { String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test chatgptAskChatgptAQuestionPost', () async {
       // TODO
     });
@@ -65,7 +65,7 @@ void main() {
     //
     // POST form, for longer prompts and larger competitor sets.
     //
-    //Future<JsonObject> chatgptMeasureABrandSVisibilityInAChatgptAnswerPost({ String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> chatgptMeasureABrandSVisibilityInAChatgptAnswerPost(ChatGPTBrandVisibilityRequest chatGPTBrandVisibilityRequest, { String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test chatgptMeasureABrandSVisibilityInAChatgptAnswerPost', () async {
       // TODO
     });

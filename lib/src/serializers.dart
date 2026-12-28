@@ -77,9 +77,13 @@ import 'package:scrapebadger/src/model/category_info.dart';
 import 'package:scrapebadger/src/model/category_level.dart';
 import 'package:scrapebadger/src/model/category_node.dart';
 import 'package:scrapebadger/src/model/category_response.dart';
+import 'package:scrapebadger/src/model/chat_gpt_ask_request.dart';
+import 'package:scrapebadger/src/model/chat_gpt_brand_visibility_request.dart';
 import 'package:scrapebadger/src/model/colors_response.dart';
 import 'package:scrapebadger/src/model/consumer.dart';
 import 'package:scrapebadger/src/model/contact.dart';
+import 'package:scrapebadger/src/model/copilot_ask_request.dart';
+import 'package:scrapebadger/src/model/copilot_brand_visibility_request.dart';
 import 'package:scrapebadger/src/model/extract_request.dart';
 import 'package:scrapebadger/src/model/extract_rule.dart';
 import 'package:scrapebadger/src/model/feedback_request.dart';
@@ -89,6 +93,8 @@ import 'package:scrapebadger/src/model/filter_rule_response.dart';
 import 'package:scrapebadger/src/model/filter_rule_update.dart';
 import 'package:scrapebadger/src/model/filter_rule_validate_request.dart';
 import 'package:scrapebadger/src/model/filter_rule_validate_response.dart';
+import 'package:scrapebadger/src/model/gemini_ask_request.dart';
+import 'package:scrapebadger/src/model/gemini_brand_visibility_request.dart';
 import 'package:scrapebadger/src/model/git_hub_account_preview.dart';
 import 'package:scrapebadger/src/model/git_hub_achievement.dart';
 import 'package:scrapebadger/src/model/git_hub_activity_block.dart';
@@ -127,11 +133,14 @@ import 'package:scrapebadger/src/model/google_resolve_item.dart';
 import 'package:scrapebadger/src/model/google_resolve_request.dart';
 import 'package:scrapebadger/src/model/google_resolve_response.dart';
 import 'package:scrapebadger/src/model/google_resolve_row.dart';
+import 'package:scrapebadger/src/model/grok_ask_request.dart';
+import 'package:scrapebadger/src/model/grok_brand_visibility_request.dart';
 import 'package:scrapebadger/src/model/http_validation_error.dart';
 import 'package:scrapebadger/src/model/item_detail_response.dart';
 import 'package:scrapebadger/src/model/language.dart';
 import 'package:scrapebadger/src/model/location.dart';
 import 'package:scrapebadger/src/model/markets_response.dart';
+import 'package:scrapebadger/src/model/meta_ai_ask_request.dart';
 import 'package:scrapebadger/src/model/portal_api_routers_v1_asos_search_response.dart';
 import 'package:scrapebadger/src/model/portal_api_routers_v1_trustpilot_search_response.dart';
 import 'package:scrapebadger/src/model/portal_api_routers_v1_twitter_filter_rules_filter_rule_pricing_response.dart';
@@ -178,6 +187,8 @@ import 'package:scrapebadger/src/model/vinted_seller_summary.dart';
 import 'package:scrapebadger/src/model/vinted_status.dart';
 import 'package:scrapebadger/src/model/vinted_user_profile.dart';
 import 'package:scrapebadger/src/model/vinted_user_summary.dart';
+import 'package:scrapebadger/src/model/web_detect_request.dart';
+import 'package:scrapebadger/src/model/web_scrape_request.dart';
 import 'package:scrapebadger/src/model/webhook_create.dart';
 import 'package:scrapebadger/src/model/webhook_deliveries.dart';
 import 'package:scrapebadger/src/model/webhook_delivery.dart';
@@ -265,9 +276,13 @@ part 'serializers.g.dart';
   CategoryLevel,
   CategoryNode,
   CategoryResponse,
+  ChatGPTAskRequest,
+  ChatGPTBrandVisibilityRequest,
   ColorsResponse,
   Consumer,
   Contact,
+  CopilotAskRequest,
+  CopilotBrandVisibilityRequest,
   ExtractRequest,
   ExtractRule,
   FeedbackRequest,
@@ -277,6 +292,8 @@ part 'serializers.g.dart';
   FilterRuleUpdate,
   FilterRuleValidateRequest,
   FilterRuleValidateResponse,
+  GeminiAskRequest,
+  GeminiBrandVisibilityRequest,
   GitHubAccountPreview,
   GitHubAchievement,
   GitHubActivityBlock,
@@ -315,11 +332,14 @@ part 'serializers.g.dart';
   GoogleResolveRequest,
   GoogleResolveResponse,
   GoogleResolveRow,
+  GrokAskRequest,
+  GrokBrandVisibilityRequest,
   HTTPValidationError,
   ItemDetailResponse,
   Language,
   Location,
   MarketsResponse,
+  MetaAIAskRequest,
   PortalApiRoutersV1AsosSearchResponse,
   PortalApiRoutersV1TrustpilotSearchResponse,
   PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse,
@@ -366,6 +386,8 @@ part 'serializers.g.dart';
   VintedStatus,
   VintedUserProfile,
   VintedUserSummary,
+  WebDetectRequest,
+  WebScrapeRequest,
   WebhookCreate,
   WebhookDeliveries,
   WebhookDelivery,
@@ -395,6 +417,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
         () => MapBuilder<String, JsonObject?>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType(JsonObject)]),
+        () => MapBuilder<String, JsonObject>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(String)]),
