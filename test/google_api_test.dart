@@ -365,7 +365,7 @@ void main() {
 
     // Search products
     //
-    //Future<JsonObject> googleSearchProducts(String q, { String gl, int minPrice, int maxPrice, String sortBy, String hl, String domain, String lr, int page, int start, bool freeShipping, bool onSale, String safe, int nfpr, String tbs, String shoprs, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> googleSearchProducts(String q, { String gl, int minPrice, int maxPrice, String sortBy, String hl, String domain, String lr, int page, int start, bool freeShipping, bool onSale, bool includeAds, String safe, int nfpr, String tbs, String shoprs, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleSearchProducts', () async {
       // TODO
     });

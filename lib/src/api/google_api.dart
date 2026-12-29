@@ -5452,6 +5452,7 @@ class GoogleApi {
   /// * [start] - Number of results to skip.
   /// * [freeShipping] - Only products with free shipping.
   /// * [onSale] - Only products on sale.
+  /// * [includeAds] - When the results page has no sponsored products, read them from Google's ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only.
   /// * [safe] - SafeSearch: `active` or `off`.
   /// * [nfpr] - `1` turns off results for a corrected spelling.
   /// * [tbs] - Google's own advanced filter string.
@@ -5485,6 +5486,7 @@ class GoogleApi {
     int? start,
     bool? freeShipping = false,
     bool? onSale = false,
+    bool? includeAds = false,
     String? safe = 'off',
     int? nfpr = 0,
     String? tbs,
@@ -5539,6 +5541,7 @@ class GoogleApi {
       if (start != null) r'start': encodeQueryParameter(_serializers, start, const FullType(int)),
       if (freeShipping != null) r'free_shipping': encodeQueryParameter(_serializers, freeShipping, const FullType(bool)),
       if (onSale != null) r'on_sale': encodeQueryParameter(_serializers, onSale, const FullType(bool)),
+      if (includeAds != null) r'include_ads': encodeQueryParameter(_serializers, includeAds, const FullType(bool)),
       if (safe != null) r'safe': encodeQueryParameter(_serializers, safe, const FullType(String)),
       if (nfpr != null) r'nfpr': encodeQueryParameter(_serializers, nfpr, const FullType(int)),
       if (tbs != null) r'tbs': encodeQueryParameter(_serializers, tbs, const FullType(String)),

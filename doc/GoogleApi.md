@@ -3176,7 +3176,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **googleSearchProducts**
-> JsonObject googleSearchProducts(q, gl, minPrice, maxPrice, sortBy, hl, domain, lr, page, start, freeShipping, onSale, safe, nfpr, tbs, shoprs, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2)
+> JsonObject googleSearchProducts(q, gl, minPrice, maxPrice, sortBy, hl, domain, lr, page, start, freeShipping, onSale, includeAds, safe, nfpr, tbs, shoprs, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2)
 
 Search products
 
@@ -3201,6 +3201,7 @@ final int page = 789; // int | Page number, starting at 0.
 final int start = 789; // int | Number of results to skip.
 final bool freeShipping = true; // bool | Only products with free shipping.
 final bool onSale = true; // bool | Only products on sale.
+final bool includeAds = true; // bool | When the results page has no sponsored products, read them from Google's ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only.
 final String safe = safe_example; // String | SafeSearch: `active` or `off`.
 final int nfpr = 789; // int | `1` turns off results for a corrected spelling.
 final String tbs = tbs_example; // String | Google's own advanced filter string.
@@ -3214,7 +3215,7 @@ final String callbackUrl = callbackUrl_example; // String | Query form of `X-Cal
 final String idempotencyKey2 = idempotencyKey_example; // String | Query form of `Idempotency-Key`. Not sent to the scraper.
 
 try {
-    final response = api.googleSearchProducts(q, gl, minPrice, maxPrice, sortBy, hl, domain, lr, page, start, freeShipping, onSale, safe, nfpr, tbs, shoprs, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2);
+    final response = api.googleSearchProducts(q, gl, minPrice, maxPrice, sortBy, hl, domain, lr, page, start, freeShipping, onSale, includeAds, safe, nfpr, tbs, shoprs, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2);
     print(response);
 } catch on DioException (e) {
     print('Exception when calling GoogleApi->googleSearchProducts: $e\n');
@@ -3237,6 +3238,7 @@ Name | Type | Description  | Notes
  **start** | **int**| Number of results to skip. | [optional] 
  **freeShipping** | **bool**| Only products with free shipping. | [optional] [default to false]
  **onSale** | **bool**| Only products on sale. | [optional] [default to false]
+ **includeAds** | **bool**| When the results page has no sponsored products, read them from Google's ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. | [optional] [default to false]
  **safe** | **String**| SafeSearch: `active` or `off`. | [optional] [default to 'off']
  **nfpr** | **int**| `1` turns off results for a corrected spelling. | [optional] [default to 0]
  **tbs** | **String**| Google's own advanced filter string. | [optional] 
