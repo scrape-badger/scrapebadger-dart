@@ -31,6 +31,12 @@ void main() {
       // TODO
     });
 
+    // What a request that renders runs on instead, on a host whose preset is a plain request; null when nothing special is known.
+    // WebPresetSettings rendering
+    test('to test the property `rendering`', () async {
+      // TODO
+    });
+
     // Share of recent requests with this preset that returned the page (0 to 1), or null when there were too few.
     // double successRate
     test('to test the property `successRate`', () async {

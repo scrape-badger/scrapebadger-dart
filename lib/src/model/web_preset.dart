@@ -17,6 +17,7 @@ part 'web_preset.g.dart';
 /// * [mode] - none: no preset. recommended: your own parameters win over it. enforced: the settings in locked always apply.
 /// * [locked] - The groups of settings a request cannot change on this host.
 /// * [preset] - The recommended settings, or null when there is no preset.
+/// * [rendering] - What a request that renders runs on instead, on a host whose preset is a plain request; null when nothing special is known.
 /// * [successRate] - Share of recent requests with this preset that returned the page (0 to 1), or null when there were too few.
 /// * [requests] - How many recent requests success_rate is over; 0 when it is null.
 @BuiltValue()
@@ -38,6 +39,10 @@ abstract class WebPreset implements Built<WebPreset, WebPresetBuilder> {
   /// The recommended settings, or null when there is no preset.
   @BuiltValueField(wireName: r'preset')
   WebPresetSettings? get preset;
+
+  /// What a request that renders runs on instead, on a host whose preset is a plain request; null when nothing special is known.
+  @BuiltValueField(wireName: r'rendering')
+  WebPresetSettings? get rendering;
 
   /// Share of recent requests with this preset that returned the page (0 to 1), or null when there were too few.
   @BuiltValueField(wireName: r'success_rate')
@@ -90,6 +95,13 @@ class _$WebPresetSerializer implements PrimitiveSerializer<WebPreset> {
       object.preset,
       specifiedType: const FullType.nullable(WebPresetSettings),
     );
+    if (object.rendering != null) {
+      yield r'rendering';
+      yield serializers.serialize(
+        object.rendering,
+        specifiedType: const FullType.nullable(WebPresetSettings),
+      );
+    }
     yield r'success_rate';
     yield object.successRate == null ? null : serializers.serialize(
       object.successRate,
@@ -151,6 +163,14 @@ class _$WebPresetSerializer implements PrimitiveSerializer<WebPreset> {
           ) as WebPresetSettings?;
           if (valueDes == null) continue;
           result.preset.replace(valueDes);
+          break;
+        case r'rendering':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(WebPresetSettings),
+          ) as WebPresetSettings?;
+          if (valueDes == null) continue;
+          result.rendering.replace(valueDes);
           break;
         case r'success_rate':
           final valueDes = serializers.deserialize(
