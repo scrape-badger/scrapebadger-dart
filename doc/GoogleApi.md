@@ -1569,7 +1569,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **googleGoogleWebSearch**
-> JsonObject googleGoogleWebSearch(q, gl, hl, num_, start, domain, device, userAgent, requireResolvedLinks, output, location, lr, tbs, safe, uule, filter, nfpr, cr, ludocid, lsig, kgmid, si, ibp, uds, aiOverview, mode, expandRelatedQuestions, oq, sourceid, ie, googleDomain, lat, lon, radius, colorScheme, tbm, udm, noCache, asDt, asEpq, asEq, asLq, asNlo, asNhi, asOq, asQ, asQdr, asRq, asSitesearch, pages, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2)
+> JsonObject googleGoogleWebSearch(q, gl, hl, num_, start, domain, device, userAgent, requireResolvedLinks, output, location, lr, tbs, safe, uule, filter, nfpr, cr, ludocid, lsig, kgmid, si, ibp, uds, aiOverview, includeAds, mode, expandRelatedQuestions, oq, sourceid, ie, googleDomain, lat, lon, radius, colorScheme, tbm, udm, noCache, asDt, asEpq, asEq, asLq, asNlo, asNhi, asOq, asQ, asQdr, asRq, asSitesearch, pages, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2)
 
 Google web search
 
@@ -1609,6 +1609,7 @@ final String si = si_example; // String | Cached search params
 final String ibp = ibp_example; // String | Layout control
 final String uds = uds_example; // String | Google filter string
 final bool aiOverview = true; // bool | Chase deferred AI Overview page_token with a follow-up fetch and merge the result. Adds ~1s when the SERP defers the overview; the request price is unchanged.
+final bool includeAds = true; // bool | When the results page has no text ads, read them from Google's ad preview for the same search, country and location. search_metadata.ads_status says present, absent (Google sent the preview and it had no ads) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page of JSON results only.
 final String mode = mode_example; // String | 
 final String expandRelatedQuestions = expandRelatedQuestions_example; // String | Open all People Also Ask answers (true) or the first N (0-99).
 final String oq = oq_example; // String | Original query sent to Google. Defaults to q; an empty string omits it.
@@ -1643,7 +1644,7 @@ final String callbackUrl = callbackUrl_example; // String | Query form of `X-Cal
 final String idempotencyKey2 = idempotencyKey_example; // String | Query form of `Idempotency-Key`. Not sent to the scraper.
 
 try {
-    final response = api.googleGoogleWebSearch(q, gl, hl, num_, start, domain, device, userAgent, requireResolvedLinks, output, location, lr, tbs, safe, uule, filter, nfpr, cr, ludocid, lsig, kgmid, si, ibp, uds, aiOverview, mode, expandRelatedQuestions, oq, sourceid, ie, googleDomain, lat, lon, radius, colorScheme, tbm, udm, noCache, asDt, asEpq, asEq, asLq, asNlo, asNhi, asOq, asQ, asQdr, asRq, asSitesearch, pages, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2);
+    final response = api.googleGoogleWebSearch(q, gl, hl, num_, start, domain, device, userAgent, requireResolvedLinks, output, location, lr, tbs, safe, uule, filter, nfpr, cr, ludocid, lsig, kgmid, si, ibp, uds, aiOverview, includeAds, mode, expandRelatedQuestions, oq, sourceid, ie, googleDomain, lat, lon, radius, colorScheme, tbm, udm, noCache, asDt, asEpq, asEq, asLq, asNlo, asNhi, asOq, asQ, asQdr, asRq, asSitesearch, pages, prefer, xCallbackURL, idempotencyKey, async_, asyncWait, callbackUrl, idempotencyKey2);
     print(response);
 } catch on DioException (e) {
     print('Exception when calling GoogleApi->googleGoogleWebSearch: $e\n');
@@ -1679,6 +1680,7 @@ Name | Type | Description  | Notes
  **ibp** | **String**| Layout control | [optional] 
  **uds** | **String**| Google filter string | [optional] 
  **aiOverview** | **bool**| Chase deferred AI Overview page_token with a follow-up fetch and merge the result. Adds ~1s when the SERP defers the overview; the request price is unchanged. | [optional] [default to false]
+ **includeAds** | **bool**| When the results page has no text ads, read them from Google's ad preview for the same search, country and location. search_metadata.ads_status says present, absent (Google sent the preview and it had no ads) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page of JSON results only. | [optional] [default to false]
  **mode** | **String**|  | [optional] [default to 'full']
  **expandRelatedQuestions** | **String**| Open all People Also Ask answers (true) or the first N (0-99). | [optional] 
  **oq** | **String**| Original query sent to Google. Defaults to q; an empty string omits it. | [optional] 
