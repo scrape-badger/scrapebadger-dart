@@ -119,7 +119,7 @@ void main() {
     //
     // Resolve a name to LinkedIn ids (job-search ``geo_id`` / ``company_id`` helper).
     //
-    //Future<JsonObject> linkedinSuggestLocationGeoIds(String query, { String type, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> linkedinSuggestLocationGeoIds(String query, { String type, String country, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test linkedinSuggestLocationGeoIds', () async {
       // TODO
     });

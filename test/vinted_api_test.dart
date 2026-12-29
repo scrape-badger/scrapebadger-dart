@@ -83,7 +83,7 @@ void main() {
     //
     // Search Vinted brands.
     //
-    //Future<BrandsResponse> vintedSearchBrands(String keyword, { String market, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<BrandsResponse> vintedSearchBrands(String keyword, { String market, int perPage, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test vintedSearchBrands', () async {
       // TODO
     });

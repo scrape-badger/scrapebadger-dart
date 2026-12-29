@@ -1,3 +1,10 @@
+## 0.3.0
+
+- New: 21 endpoints. X: account details, verified followers, newest followers and following, follower and following IDs, highlights, list search, list members and subscribers, community members, moderators and post search, and trend locations. Google: Trends search and trending now, Flights booking options, and the Ads Transparency endpoints.
+- New: 120 options on existing methods, such as `pages` on Google Shopping, `gl` and `hl` on YouTube, and `count` on X lists and communities.
+- Methods with new options take them in the API's order. If you pass optional parameters by position, check those calls.
+- Removed: `woot_offer` on Amazon products. The API no longer reads it.
+
 ## 0.2.2
 
 - New: LinkedIn company people (`GET /v1/linkedin/companies/{universal_name}/people`).

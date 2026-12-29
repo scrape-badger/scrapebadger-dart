@@ -29,7 +29,7 @@ void main() {
     //
     // Developer info and their published apps.
     //
-    //Future<JsonObject> appStoreGetDeveloperApps(String artistId, { String country, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> appStoreGetDeveloperApps(String artistId, { String country, int limit, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test appStoreGetDeveloperApps', () async {
       // TODO
     });

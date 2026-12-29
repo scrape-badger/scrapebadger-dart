@@ -172,7 +172,7 @@ void main() {
 
     // Search users
     //
-    //Future<JsonObject> instagramSearchUsers(String query, { String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> instagramSearchUsers(String query, { int amount, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test instagramSearchUsers', () async {
       // TODO
     });

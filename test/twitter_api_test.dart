@@ -79,6 +79,15 @@ void main() {
       // TODO
     });
 
+    // Get about this account
+    //
+    // What X shows under \"About this account\": where the account is based, how it connects, when it was created, its username changes and its verification.
+    //
+    //Future<JsonObject> twitterGetAboutThisAccount(String username, { String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test twitterGetAboutThisAccount', () async {
+      // TODO
+    });
+
     // Get article by ID
     //
     // Get a long-form article by its ID.
@@ -106,6 +115,24 @@ void main() {
       // TODO
     });
 
+    // Get community members
+    //
+    // The members of an X community.
+    //
+    //Future<JsonObject> twitterGetCommunityMembers(String communityId, { int count, String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test twitterGetCommunityMembers', () async {
+      // TODO
+    });
+
+    // Get community moderators
+    //
+    // The moderators of an X community.
+    //
+    //Future<JsonObject> twitterGetCommunityModerators(String communityId, { int count, String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test twitterGetCommunityModerators', () async {
+      // TODO
+    });
+
     // Get community notes
     //
     // Get community notes (Birdwatch) for a specific tweet.
@@ -119,7 +146,7 @@ void main() {
     //
     // Get tweets from a specific community.
     //
-    //Future<JsonObject> twitterGetCommunityTweets(String communityId, { String tweetType, String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> twitterGetCommunityTweets(String communityId, { String tweetType, String cursor, int count, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test twitterGetCommunityTweets', () async {
       // TODO
     });
@@ -142,12 +169,66 @@ void main() {
       // TODO
     });
 
+    // Get follower ids
+    //
+    // Only the numeric ids of a user's followers, up to 5,000 per page.
+    //
+    //Future<JsonObject> twitterGetFollowerIds(String username, { String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test twitterGetFollowerIds', () async {
+      // TODO
+    });
+
+    // Get following ids
+    //
+    // Only the numeric ids of the accounts a user follows, up to 5,000 per page.
+    //
+    //Future<JsonObject> twitterGetFollowingIds(String username, { String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test twitterGetFollowingIds', () async {
+      // TODO
+    });
+
+    // Get latest followers
+    //
+    // A user's followers, newest first, up to 200 per page.
+    //
+    //Future<JsonObject> twitterGetLatestFollowers(String username, { String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test twitterGetLatestFollowers', () async {
+      // TODO
+    });
+
+    // Get latest following
+    //
+    // The accounts a user follows, most recently followed first, up to 200 per page.
+    //
+    //Future<JsonObject> twitterGetLatestFollowing(String username, { String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test twitterGetLatestFollowing', () async {
+      // TODO
+    });
+
     // Get list details
     //
     // Get details of a specific list.
     //
     //Future<JsonObject> twitterGetListDetails(String listId, { String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test twitterGetListDetails', () async {
+      // TODO
+    });
+
+    // Get list members
+    //
+    // The accounts on an X list.
+    //
+    //Future<JsonObject> twitterGetListMembers(String listId, { String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test twitterGetListMembers', () async {
+      // TODO
+    });
+
+    // Get list subscribers
+    //
+    // The accounts that follow an X list.
+    //
+    //Future<JsonObject> twitterGetListSubscribers(String listId, { String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test twitterGetListSubscribers', () async {
       // TODO
     });
 
@@ -193,6 +274,15 @@ void main() {
     //
     //Future<StreamMonitorResponse> twitterGetStreamMonitor(String monitorId) async
     test('test twitterGetStreamMonitor', () async {
+      // TODO
+    });
+
+    // Get trend locations
+    //
+    // The places X has trends for, with the WOEID that `/trends/place/{woeid}` takes.
+    //
+    //Future<JsonObject> twitterGetTrendLocations({ String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test twitterGetTrendLocations', () async {
       // TODO
     });
 
@@ -281,7 +371,7 @@ void main() {
     //
     // Get long-form articles written by a user.
     //
-    //Future<JsonObject> twitterGetUserArticles(String userId, { String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> twitterGetUserArticles(String userId, { String cursor, int count, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test twitterGetUserArticles', () async {
       // TODO
     });
@@ -322,6 +412,15 @@ void main() {
       // TODO
     });
 
+    // Get user highlights
+    //
+    // The posts a user shows on the Highlights tab of their profile, by numeric user id.
+    //
+    //Future<JsonObject> twitterGetUserHighlights(String userId, { String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test twitterGetUserHighlights', () async {
+      // TODO
+    });
+
     // Get user mentions
     //
     // Get tweets mentioning a specific user.
@@ -346,6 +445,15 @@ void main() {
     //
     //Future<JsonObject> twitterGetUserTweets(String username, { String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test twitterGetUserTweets', () async {
+      // TODO
+    });
+
+    // Get verified followers
+    //
+    // Verified accounts that follow a user, by numeric user id.
+    //
+    //Future<JsonObject> twitterGetVerifiedFollowers(String userId, { String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test twitterGetVerifiedFollowers', () async {
       // TODO
     });
 
@@ -425,8 +533,17 @@ void main() {
     //
     // Search tweets within a specific list.
     //
-    //Future<JsonObject> twitterSearchListTweets(String listId, String query, { String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> twitterSearchListTweets(String listId, String query, { String cursor, int count, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test twitterSearchListTweets', () async {
+      // TODO
+    });
+
+    // Search lists
+    //
+    // Search public X lists.
+    //
+    //Future<JsonObject> twitterSearchLists(String query, { String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test twitterSearchLists', () async {
       // TODO
     });
 
@@ -434,7 +551,7 @@ void main() {
     //
     // Search for places by query or coordinates.
     //
-    //Future<JsonObject> twitterSearchPlaces({ String query, double lat, double long, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> twitterSearchPlaces({ String query, double lat, double long, String ip, String granularity, int maxResults, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test twitterSearchPlaces', () async {
       // TODO
     });
@@ -445,6 +562,15 @@ void main() {
     //
     //Future<JsonObject> twitterSearchTweetsAcrossCommunities(String query, { String tweetType, int count, String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test twitterSearchTweetsAcrossCommunities', () async {
+      // TODO
+    });
+
+    // Search tweets in a community
+    //
+    // Search the tweets of one X community.
+    //
+    //Future<JsonObject> twitterSearchTweetsInACommunity(String communityId, String query, { int count, String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test twitterSearchTweetsInACommunity', () async {
       // TODO
     });
 

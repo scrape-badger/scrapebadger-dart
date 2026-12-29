@@ -29,7 +29,7 @@ void main() {
     //
     // The app's requested Android permissions, grouped.
     //
-    //Future<JsonObject> googlePlayGetAppPermissions(String appId, { String lang, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> googlePlayGetAppPermissions(String appId, { String lang, String country, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googlePlayGetAppPermissions', () async {
       // TODO
     });

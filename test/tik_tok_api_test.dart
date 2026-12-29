@@ -29,7 +29,7 @@ void main() {
     //
     // Get replies to a TikTok comment (best-effort).
     //
-    //Future<JsonObject> tiktokGetCommentReplies(String commentId, String videoId, { String region, int count, String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> tiktokGetCommentReplies(String commentId, String videoId, { String region, int count, String cursor, String username, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test tiktokGetCommentReplies', () async {
       // TODO
     });
@@ -38,7 +38,7 @@ void main() {
     //
     // Get top-level comments on a TikTok video.
     //
-    //Future<JsonObject> tiktokGetComments(String videoId, { String region, int count, String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> tiktokGetComments(String videoId, { String region, int count, String cursor, String username, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test tiktokGetComments', () async {
       // TODO
     });
@@ -128,7 +128,7 @@ void main() {
     //
     // Get TikTok's related videos for a given video.
     //
-    //Future<JsonObject> tiktokGetRelatedVideos(String videoId, { String region, int count, String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> tiktokGetRelatedVideos(String videoId, { String region, int count, String cursor, String username, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test tiktokGetRelatedVideos', () async {
       // TODO
     });
@@ -155,7 +155,7 @@ void main() {
     //
     // Get subtitle/caption tracks for a TikTok video.
     //
-    //Future<JsonObject> tiktokGetTranscript(String videoId, { String region, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> tiktokGetTranscript(String videoId, { String region, String username, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test tiktokGetTranscript', () async {
       // TODO
     });

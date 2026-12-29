@@ -7,6 +7,33 @@ void main() {
   final instance = Scrapebadger().getGoogleApi();
 
   group(GoogleApi, () {
+    // Flight booking options
+    //
+    // Where a selected flight can be booked (the airline and travel agencies) and at what price. Slower than a flight search.
+    //
+    //Future<JsonObject> googleFlightBookingOptions(String selectionToken, { String currency, String gl, String hl, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test googleFlightBookingOptions', () async {
+      // TODO
+    });
+
+    // Get an ad
+    //
+    // One ad of the Google Ads Transparency Center with its variants, dates and regions.
+    //
+    //Future<JsonObject> googleGetAnAd(String advertiserId, String creativeId, { String region, bool political, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test googleGetAnAd', () async {
+      // TODO
+    });
+
+    // Get an advertiser
+    //
+    // An advertiser of the Google Ads Transparency Center: name, country, verification and number of ads.
+    //
+    //Future<JsonObject> googleGetAnAdvertiser(String advertiserId, { String region, String startDate, String endDate, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test googleGetAnAdvertiser', () async {
+      // TODO
+    });
+
     // Get author citations-per-year chart
     //
     // Return the citations-per-year chart for a Google Scholar author.
@@ -18,7 +45,7 @@ void main() {
 
     // Get business posts
     //
-    //Future<JsonObject> googleGetBusinessPosts(String dataId, { String nextPageToken, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> googleGetBusinessPosts(String dataId, { String nextPageToken, String gl, String hl, String placeId, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleGetBusinessPosts', () async {
       // TODO
     });
@@ -41,14 +68,14 @@ void main() {
 
     // Get place photos
     //
-    //Future<JsonObject> googleGetPlacePhotos(String dataId, { String hl, String nextPageToken, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> googleGetPlacePhotos(String dataId, { String hl, String nextPageToken, String gl, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleGetPlacePhotos', () async {
       // TODO
     });
 
     // Get place reviews
     //
-    //Future<JsonObject> googleGetPlaceReviews(String dataId, { String sortBy, String hl, String nextPageToken, int results, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> googleGetPlaceReviews(String dataId, { String sortBy, String hl, String nextPageToken, int results, String gl, int offset, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleGetPlaceReviews', () async {
       // TODO
     });
@@ -66,7 +93,7 @@ void main() {
     //
     // Get a stock or index quote from Google Finance.
     //
-    //Future<JsonObject> googleGetStockIndexQuote(String q, { String hl, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> googleGetStockIndexQuote(String q, { String hl, String gl, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleGetStockIndexQuote', () async {
       // TODO
     });
@@ -102,7 +129,7 @@ void main() {
     //
     // Search Google Flights for available itineraries.
     //
-    //Future<JsonObject> googleGoogleFlightsSearch(String departureId, String arrivalId, String outboundDate, { String returnDate, String tripType, int adults, int children, int infantsInSeat, int infantsOnLap, String travelClass, String currency, String gl, String hl, String stops, int maxPrice, String sortBy, String departureToken, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> googleGoogleFlightsSearch(String departureId, String arrivalId, String outboundDate, { String returnDate, String tripType, int adults, int children, int infantsInSeat, int infantsOnLap, String travelClass, String currency, String gl, String hl, String stops, int maxPrice, String sortBy, String departureToken, String legs, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleGoogleFlightsSearch', () async {
       // TODO
     });
@@ -156,7 +183,7 @@ void main() {
     //
     // Return short-form video results (YouTube Shorts, TikToks) from Google Shorts mode.
     //
-    //Future<JsonObject> googleGoogleShortsSearch(String q, { String gl, String hl, String domain, int num_, int start, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> googleGoogleShortsSearch(String q, { String gl, String hl, String domain, int num_, int start, String safe, int nfpr, String tbs, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleGoogleShortsSearch', () async {
       // TODO
     });
@@ -165,7 +192,7 @@ void main() {
     //
     // Search Google and get structured results (organic, ads, KG, AI overview, PAA).
     //
-    //Future<JsonObject> googleGoogleWebSearch(String q, { String gl, String hl, int num_, int start, String domain, String device, String userAgent, bool requireResolvedLinks, String output, String location, String lr, String tbs, String safe, String uule, int filter, int nfpr, String cr, String ludocid, String lsig, String kgmid, String si, String ibp, String uds, bool aiOverview, String mode, String expandRelatedQuestions, String oq, String sourceid, String ie, String googleDomain, double lat, double lon, double radius, String colorScheme, String tbm, String udm, bool noCache, String asDt, String asEpq, String asEq, String asLq, String asNlo, String asNhi, String asOq, String asQ, String asQdr, String asRq, String asSitesearch, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> googleGoogleWebSearch(String q, { String gl, String hl, int num_, int start, String domain, String device, String userAgent, bool requireResolvedLinks, String output, String location, String lr, String tbs, String safe, String uule, int filter, int nfpr, String cr, String ludocid, String lsig, String kgmid, String si, String ibp, String uds, bool aiOverview, String mode, String expandRelatedQuestions, String oq, String sourceid, String ie, String googleDomain, double lat, double lon, double radius, String colorScheme, String tbm, String udm, bool noCache, String asDt, String asEpq, String asEq, String asLq, String asNlo, String asNhi, String asOq, String asQ, String asQdr, String asRq, String asSitesearch, int pages, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleGoogleWebSearch', () async {
       // TODO
     });
@@ -181,21 +208,21 @@ void main() {
     //
     // Get deep product details from Google's immersive product page.
     //
-    //Future<JsonObject> googleImmersiveProductDetail({ String pageToken, String productId, String q, String gl, String hl, String catalogId, String imageDocid, String headlineOfferDocid, String mid, bool includeOffers, bool includeVariants, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> googleImmersiveProductDetail({ String pageToken, String productId, String q, String gl, String hl, String catalogId, String imageDocid, String headlineOfferDocid, String mid, bool includeOffers, bool includeVariants, String domain, bool resolveDeepUrls, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleImmersiveProductDetail', () async {
       // TODO
     });
 
     // Interest by region
     //
-    //Future<JsonObject> googleInterestByRegion(String q, { String geo, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> googleInterestByRegion(String q, { String geo, String date, String resolution, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleInterestByRegion', () async {
       // TODO
     });
 
     // Interest over time
     //
-    //Future<JsonObject> googleInterestOverTime(String q, { String geo, String date, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> googleInterestOverTime(String q, { String geo, String date, int category, String gprop, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleInterestOverTime', () async {
       // TODO
     });
@@ -227,7 +254,7 @@ void main() {
     //
     // Related queries for a search term. Related topics are not available.
     //
-    //Future<JsonObject> googleRelatedTopicsQueries(String q, { String geo, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> googleRelatedTopicsQueries(String q, { String geo, String date, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleRelatedTopicsQueries', () async {
       // TODO
     });
@@ -241,11 +268,29 @@ void main() {
       // TODO
     });
 
+    // Search ads
+    //
+    // Ads in the Google Ads Transparency Center, by advertiser id or by domain or name.
+    //
+    //Future<JsonObject> googleSearchAds({ String advertiserId, String query, String region, String platform, String format, String startDate, String endDate, bool political, int num_, String cursor, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test googleSearchAds', () async {
+      // TODO
+    });
+
+    // Search advertisers
+    //
+    // Find advertisers and domains in the Google Ads Transparency Center by name.
+    //
+    //Future<JsonObject> googleSearchAdvertisers(String query, { String region, int num_, int numDomains, String country, String cursor, bool fuzzy, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test googleSearchAdvertisers', () async {
+      // TODO
+    });
+
     // Search Google Images
     //
     // Search Google Images for visual content.
     //
-    //Future<JsonObject> googleSearchGoogleImages(String q, { String gl, String hl, String tbs, String imgsz, String imgcolor, String imgtype, String safe, int page, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> googleSearchGoogleImages(String q, { String gl, String hl, String tbs, String imgsz, String imgcolor, String imgtype, String safe, int page, int results, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleSearchGoogleImages', () async {
       // TODO
     });
@@ -282,11 +327,20 @@ void main() {
       // TODO
     });
 
+    // Search Google Trends
+    //
+    // One endpoint for every kind of Google Trends data: pick interest over time, interest by region or related queries with `data_type`.
+    //
+    //Future<JsonObject> googleSearchGoogleTrends(String q, { String dataType, String geo, String date, int cat, String gprop, String region, String language, String tz, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test googleSearchGoogleTrends', () async {
+      // TODO
+    });
+
     // Search Google Videos
     //
     // Search Google for video results.
     //
-    //Future<JsonObject> googleSearchGoogleVideos(String q, { String gl, String hl, String tbs, String safe, int page, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> googleSearchGoogleVideos(String q, { String gl, String hl, String tbs, String safe, int page, String domain, String location, String uule, String lr, int nfpr, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleSearchGoogleVideos', () async {
       // TODO
     });
@@ -311,7 +365,7 @@ void main() {
 
     // Search products
     //
-    //Future<JsonObject> googleSearchProducts(String q, { String gl, int minPrice, int maxPrice, String sortBy, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> googleSearchProducts(String q, { String gl, int minPrice, int maxPrice, String sortBy, String hl, String domain, String lr, int page, int start, bool freeShipping, bool onSale, String safe, int nfpr, String tbs, String shoprs, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleSearchProducts', () async {
       // TODO
     });
@@ -332,9 +386,18 @@ void main() {
       // TODO
     });
 
+    // Trending now
+    //
+    // Searches trending right now in a country, with the filters of Google Trends.
+    //
+    //Future<JsonObject> googleTrendingNow({ String geo, int hours, String category, String status, String sort, String hl, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test googleTrendingNow', () async {
+      // TODO
+    });
+
     // Trending searches
     //
-    //Future<JsonObject> googleTrendingSearches({ String geo, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> googleTrendingSearches({ String geo, String hl, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test googleTrendingSearches', () async {
       // TODO
     });
