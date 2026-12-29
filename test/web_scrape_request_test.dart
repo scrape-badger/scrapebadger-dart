@@ -55,7 +55,7 @@ void main() {
       // TODO
     });
 
-    // Force JavaScript rendering. Default: false.
+    // Render the page in a browser. Default: false.
     // bool renderJs (default value: false)
     test('to test the property `renderJs`', () async {
       // TODO
@@ -103,7 +103,7 @@ void main() {
       // TODO
     });
 
-    // ISO 3166-1 alpha-2 country code for the proxy exit; the request goes out from an IP in that country (default US). Any alpha-2 code is accepted, with no allow-list. Targeting is country-level, not city-level. If no exit is available in that country the scrape fails (HTTP 200, success=false, error=fetch_failed) and is not billed; it never falls back to another country. A per-host override that pins a country takes precedence. Measured coverage per proxy tier: https://docs.scrapebadger.com/web-scraping/proxy-countries
+    // ISO 3166-1 alpha-2 country code for the proxy exit; the request goes out from an IP in that country (default US). Any alpha-2 code is accepted, with no allow-list. Targeting is country-level, not city-level. If no exit is available in that country the scrape fails (HTTP 200, success=false, error=fetch_failed) and is not billed; it never falls back to another country. A host whose preset enforces a country keeps it; the response's preset.used.country is the country used. Measured coverage per proxy tier: https://docs.scrapebadger.com/web-scraping/proxy-countries
     // String country
     test('to test the property `country`', () async {
       // TODO
@@ -154,6 +154,30 @@ void main() {
     // Natural language instruction for AI extraction.
     // String aiPrompt
     test('to test the property `aiPrompt`', () async {
+      // TODO
+    });
+
+    // Browser rendering only (set render_js: true): the page event to wait for before reading the page. networkidle waits until the page has made no network request for 500 ms, for pages that load their content late; it is the slowest. Default: domcontentloaded.
+    // String waitUntil
+    test('to test the property `waitUntil`', () async {
+      // TODO
+    });
+
+    // false returns the target's first answer (a 301 or 302 with its Location header) instead of following it. It is always an HTTP fetch, so it cannot be combined with render_js or other browser options. Default: true.
+    // bool followRedirects (default value: true)
+    test('to test the property `followRedirects`', () async {
+      // TODO
+    });
+
+    // false returns whatever the target answered, including a page that looks blocked or empty, as a normal billed result. Use it for a site whose real pages are mistaken for a block. Default: true.
+    // bool blockDetection (default value: true)
+    test('to test the property `blockDetection`', () async {
+      // TODO
+    });
+
+    // How to use the host's preset, the settings we found to work best there (GET /v1/web/presets/{host} shows them). auto: parameters you set to something other than their default win, the preset fills in the rest. prefer: the preset wins over your engine, render_js, proxy_tier, country and headers. off: only your own parameters. On a host whose preset is enforced the enforced settings always apply; the response's preset.ignored lists the parameters that were not used. Default: auto.
+    // String preset (default value: 'auto')
+    test('to test the property `preset`', () async {
       // TODO
     });
 

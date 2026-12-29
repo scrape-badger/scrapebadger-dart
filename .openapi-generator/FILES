@@ -227,6 +227,8 @@ doc/WallapopApi.md
 doc/WalmartApi.md
 doc/WebApi.md
 doc/WebDetectRequest.md
+doc/WebPreset.md
+doc/WebPresetSettings.md
 doc/WebScrapeRequest.md
 doc/WebhookCreate.md
 doc/WebhookDeliveries.md
@@ -493,6 +495,8 @@ lib/src/model/vinted_status.dart
 lib/src/model/vinted_user_profile.dart
 lib/src/model/vinted_user_summary.dart
 lib/src/model/web_detect_request.dart
+lib/src/model/web_preset.dart
+lib/src/model/web_preset_settings.dart
 lib/src/model/web_scrape_request.dart
 lib/src/model/webhook_create.dart
 lib/src/model/webhook_deliveries.dart
@@ -741,6 +745,8 @@ test/wallapop_api_test.dart
 test/walmart_api_test.dart
 test/web_api_test.dart
 test/web_detect_request_test.dart
+test/web_preset_settings_test.dart
+test/web_preset_test.dart
 test/web_scrape_request_test.dart
 test/webhook_create_test.dart
 test/webhook_deliveries_test.dart

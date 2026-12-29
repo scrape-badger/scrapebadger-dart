@@ -15,6 +15,7 @@ import 'package:scrapebadger/src/model/extract_request.dart';
 import 'package:scrapebadger/src/model/http_validation_error.dart';
 import 'package:scrapebadger/src/model/screenshot_request.dart';
 import 'package:scrapebadger/src/model/web_detect_request.dart';
+import 'package:scrapebadger/src/model/web_preset.dart';
 import 'package:scrapebadger/src/model/web_scrape_request.dart';
 
 class WebApi {
@@ -281,6 +282,88 @@ class WebApi {
     );
   }
 
+  /// Get a host&#39;s preset
+  /// The engine, proxy tier and country we recommend for a host, what a request with them costs, and which settings are enforced there. Free: it fetches nothing.  A host without a preset answers 200 with &#x60;&#x60;mode: none&#x60;&#x60;.
+  ///
+  /// Parameters:
+  /// * [host] - Hostname, e.g. www.example.com.
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [WebPreset] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<WebPreset>> webGetAHostSPreset({ 
+    required String host,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/web/presets/{host}'.replaceAll('{' r'host' '}', encodeQueryParameter(_serializers, host, const FullType(String)).toString());
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'ApiKeyAuth',
+            'keyName': 'X-API-Key',
+            'where': 'header',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    WebPreset? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(WebPreset),
+      ) as WebPreset;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<WebPreset>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Poll an auto-unblock discovery job
   /// Return the status + progress narration for an auto-unblock job.  Polled by the playground loader. &#x60;&#x60;job_id&#x60;&#x60; is an unguessable UUID handed out in the &#x60;&#x60;202 unblocking&#x60;&#x60; envelope and acts as a capability token, so any authenticated caller holding it can read the job (this is what lets several users share one discovery run&#39;s loader).
   ///
@@ -364,7 +447,7 @@ class WebApi {
   }
 
   /// Scrape a URL
-  /// Scrape a URL and return its content.  Callers pick their own request parameters (engine, proxy tier, country, JS rendering, …). When a host has a per-origin override, its access settings (engine chain, proxy tier/type/country, warm-up, injected headers) are used instead of the caller&#39;s, and the response&#39;s &#x60;&#x60;X-Proxy-Tier-Effective&#x60;&#x60; header names the tier billed; output settings (&#x60;&#x60;render_js&#x60;&#x60;, &#x60;&#x60;wait_for&#x60;&#x60;, &#x60;&#x60;js_scenario&#x60;&#x60;, &#x60;&#x60;format&#x60;&#x60;, …) stay the caller&#39;s. A blocked target returns 422 &#x60;&#x60;blocking_page_detected&#x60;&#x60; at once, with &#x60;&#x60;block_kind&#x60;&#x60;, &#x60;&#x60;vendor&#x60;&#x60; and, for a CAPTCHA wall, the gating &#x60;&#x60;captcha&#x60;&#x60;. Repeated blocks on a host with no override start a background search for a working configuration, reported as &#x60;&#x60;unblock&#x60;&#x60; / &#x60;&#x60;X-Unblock&#x60;&#x60; (&#x60;&#x60;discovering&#x60;&#x60; | &#x60;&#x60;cooldown&#x60;&#x60; | &#x60;&#x60;none&#x60;&#x60;); once found it applies to later requests automatically.  The same request failing again and again can return 429 with Retry-After. Other URLs and changed request options (including credentials) are not affected, and validation errors do not count.  A plain &#x60;&#x60;google.com/search&#x60;&#x60; URL is answered by the Google Search API: same request shape, same response shape, billed at what it actually cost.
+  /// Scrape a URL and return its content.  Some hosts have a preset: the engine, proxy tier and country that work best there. A parameter you set yourself wins over a recommended preset; an enforced preset always applies. &#x60;&#x60;preset&#x60;&#x60; in the request changes this (&#x60;&#x60;auto&#x60;&#x60; | &#x60;&#x60;prefer&#x60;&#x60; | &#x60;&#x60;off&#x60;&#x60;), and &#x60;&#x60;preset&#x60;&#x60; in the response says what was used, which of your parameters were ignored, and what we recommend. With &#x60;&#x60;raw_content&#x60;&#x60; the same is in the &#x60;&#x60;X-Preset-*&#x60;&#x60; headers.  The URL is fetched as you send it. &#x60;&#x60;requested_url&#x60;&#x60;, &#x60;&#x60;initial_status_code&#x60;&#x60; and &#x60;&#x60;redirects&#x60;&#x60; report the redirects that were followed.  A blocked target returns 422 &#x60;&#x60;blocking_page_detected&#x60;&#x60; at once, with &#x60;&#x60;block_kind&#x60;&#x60;, &#x60;&#x60;vendor&#x60;&#x60; and, for a CAPTCHA wall, the gating &#x60;&#x60;captcha&#x60;&#x60;. Repeated blocks on a host with no preset start a background search for a working configuration, reported as &#x60;&#x60;unblock&#x60;&#x60; / &#x60;&#x60;X-Unblock&#x60;&#x60; (&#x60;&#x60;discovering&#x60;&#x60; | &#x60;&#x60;cooldown&#x60;&#x60; | &#x60;&#x60;none&#x60;&#x60;); once found it applies to later requests automatically.  The same request failing again and again can return 429 with Retry-After. Other URLs and changed request options (including credentials) are not affected, and validation errors do not count.  A plain &#x60;&#x60;google.com/search&#x60;&#x60; URL is answered by the Google Search API: same request shape, same response shape, billed at what it actually cost.
   ///
   /// Parameters:
   /// * [webScrapeRequest] 

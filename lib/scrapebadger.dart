@@ -241,6 +241,8 @@ export 'package:scrapebadger/src/model/vinted_status.dart';
 export 'package:scrapebadger/src/model/vinted_user_profile.dart';
 export 'package:scrapebadger/src/model/vinted_user_summary.dart';
 export 'package:scrapebadger/src/model/web_detect_request.dart';
+export 'package:scrapebadger/src/model/web_preset.dart';
+export 'package:scrapebadger/src/model/web_preset_settings.dart';
 export 'package:scrapebadger/src/model/web_scrape_request.dart';
 export 'package:scrapebadger/src/model/webhook_create.dart';
 export 'package:scrapebadger/src/model/webhook_deliveries.dart';

@@ -188,6 +188,8 @@ import 'package:scrapebadger/src/model/vinted_status.dart';
 import 'package:scrapebadger/src/model/vinted_user_profile.dart';
 import 'package:scrapebadger/src/model/vinted_user_summary.dart';
 import 'package:scrapebadger/src/model/web_detect_request.dart';
+import 'package:scrapebadger/src/model/web_preset.dart';
+import 'package:scrapebadger/src/model/web_preset_settings.dart';
 import 'package:scrapebadger/src/model/web_scrape_request.dart';
 import 'package:scrapebadger/src/model/webhook_create.dart';
 import 'package:scrapebadger/src/model/webhook_deliveries.dart';
@@ -387,6 +389,8 @@ part 'serializers.g.dart';
   VintedUserProfile,
   VintedUserSummary,
   WebDetectRequest,
+  WebPreset,
+  WebPresetSettings,
   WebScrapeRequest,
   WebhookCreate,
   WebhookDeliveries,

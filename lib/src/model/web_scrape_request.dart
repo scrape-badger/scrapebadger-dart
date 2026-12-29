@@ -21,7 +21,7 @@ part 'web_scrape_request.g.dart';
 /// * [evalJs] - JavaScript evaluated in the loaded page after navigation and waits; its return value replaces the page HTML in content. Browser engines only. Blocking is judged on the page as the script left it (a challenge page is a 422 blocking_page_detected); with wait_for set it runs only once the selector appeared; one that does not finish in the time the render has left fails with 422 eval_js_timeout. Nothing is charged for any of these. Use it to read what the HTML does not carry, e.g. document.cookie (non-HttpOnly cookies only, and anti-bot cookies are bound to the IP and TLS fingerprint that minted them).
 /// * [engine] - Scraping engine tier to use. Default: auto.
 /// * [format] - Output format for the scraped content. Default: html.
-/// * [renderJs] - Force JavaScript rendering. Default: false.
+/// * [renderJs] - Render the page in a browser. Default: false.
 /// * [waitFor] - CSS selector or XPath to wait for before extracting.
 /// * [waitTimeout] - Max wait time in ms for wait_for selector. Default: 30000.
 /// * [waitAfterLoad] - Additional ms to wait after page load.
@@ -29,7 +29,7 @@ part 'web_scrape_request.g.dart';
 /// * [sessionId] - Your name for a browsing session: requests with the same session_id share one exit IP, fingerprint, cookies and browser storage. Scoped to your API key; lasts 30 minutes after its last successful request; a blocked IP moves the session to a new one.
 /// * [retryCount] - Max retry attempts on blocking detection. Default: 3.
 /// * [retryOnBlock] - Auto-retry on blocking page detection. Default: true.
-/// * [country] - ISO 3166-1 alpha-2 country code for the proxy exit; the request goes out from an IP in that country (default US). Any alpha-2 code is accepted, with no allow-list. Targeting is country-level, not city-level. If no exit is available in that country the scrape fails (HTTP 200, success=false, error=fetch_failed) and is not billed; it never falls back to another country. A per-host override that pins a country takes precedence. Measured coverage per proxy tier: https://docs.scrapebadger.com/web-scraping/proxy-countries
+/// * [country] - ISO 3166-1 alpha-2 country code for the proxy exit; the request goes out from an IP in that country (default US). Any alpha-2 code is accepted, with no allow-list. Targeting is country-level, not city-level. If no exit is available in that country the scrape fails (HTTP 200, success=false, error=fetch_failed) and is not billed; it never falls back to another country. A host whose preset enforces a country keeps it; the response's preset.used.country is the country used. Measured coverage per proxy tier: https://docs.scrapebadger.com/web-scraping/proxy-countries
 /// * [customHeaders] - Additional HTTP headers for the target request.
 /// * [screenshot] - Capture a full-page PNG screenshot. Default: false.
 /// * [video] - Record browser session as animated GIF. No extra charge. Default: false.
@@ -38,6 +38,10 @@ part 'web_scrape_request.g.dart';
 /// * [maxCost] - Maximum credits budget for this request.
 /// * [aiExtract] - Run AI extraction on scraped content. Default: false.
 /// * [aiPrompt] - Natural language instruction for AI extraction.
+/// * [waitUntil] - Browser rendering only (set render_js: true): the page event to wait for before reading the page. networkidle waits until the page has made no network request for 500 ms, for pages that load their content late; it is the slowest. Default: domcontentloaded.
+/// * [followRedirects] - false returns the target's first answer (a 301 or 302 with its Location header) instead of following it. It is always an HTTP fetch, so it cannot be combined with render_js or other browser options. Default: true.
+/// * [blockDetection] - false returns whatever the target answered, including a page that looks blocked or empty, as a normal billed result. Use it for a site whose real pages are mistaken for a block. Default: true.
+/// * [preset] - How to use the host's preset, the settings we found to work best there (GET /v1/web/presets/{host} shows them). auto: parameters you set to something other than their default win, the preset fills in the rest. prefer: the preset wins over your engine, render_js, proxy_tier, country and headers. off: only your own parameters. On a host whose preset is enforced the enforced settings always apply; the response's preset.ignored lists the parameters that were not used. Default: auto.
 @BuiltValue()
 abstract class WebScrapeRequest implements Built<WebScrapeRequest, WebScrapeRequestBuilder> {
   /// The URL to scrape. Must be a valid HTTP or HTTPS URL.
@@ -76,7 +80,7 @@ abstract class WebScrapeRequest implements Built<WebScrapeRequest, WebScrapeRequ
   WebScrapeRequestFormatEnum? get format;
   // enum formatEnum {  html,  markdown,  text,  };
 
-  /// Force JavaScript rendering. Default: false.
+  /// Render the page in a browser. Default: false.
   @BuiltValueField(wireName: r'render_js')
   bool? get renderJs;
 
@@ -108,7 +112,7 @@ abstract class WebScrapeRequest implements Built<WebScrapeRequest, WebScrapeRequ
   @BuiltValueField(wireName: r'retry_on_block')
   bool? get retryOnBlock;
 
-  /// ISO 3166-1 alpha-2 country code for the proxy exit; the request goes out from an IP in that country (default US). Any alpha-2 code is accepted, with no allow-list. Targeting is country-level, not city-level. If no exit is available in that country the scrape fails (HTTP 200, success=false, error=fetch_failed) and is not billed; it never falls back to another country. A per-host override that pins a country takes precedence. Measured coverage per proxy tier: https://docs.scrapebadger.com/web-scraping/proxy-countries
+  /// ISO 3166-1 alpha-2 country code for the proxy exit; the request goes out from an IP in that country (default US). Any alpha-2 code is accepted, with no allow-list. Targeting is country-level, not city-level. If no exit is available in that country the scrape fails (HTTP 200, success=false, error=fetch_failed) and is not billed; it never falls back to another country. A host whose preset enforces a country keeps it; the response's preset.used.country is the country used. Measured coverage per proxy tier: https://docs.scrapebadger.com/web-scraping/proxy-countries
   @BuiltValueField(wireName: r'country')
   String? get country;
 
@@ -144,6 +148,24 @@ abstract class WebScrapeRequest implements Built<WebScrapeRequest, WebScrapeRequ
   @BuiltValueField(wireName: r'ai_prompt')
   String? get aiPrompt;
 
+  /// Browser rendering only (set render_js: true): the page event to wait for before reading the page. networkidle waits until the page has made no network request for 500 ms, for pages that load their content late; it is the slowest. Default: domcontentloaded.
+  @BuiltValueField(wireName: r'wait_until')
+  WebScrapeRequestWaitUntilEnum? get waitUntil;
+  // enum waitUntilEnum {  commit,  domcontentloaded,  load,  networkidle,  };
+
+  /// false returns the target's first answer (a 301 or 302 with its Location header) instead of following it. It is always an HTTP fetch, so it cannot be combined with render_js or other browser options. Default: true.
+  @BuiltValueField(wireName: r'follow_redirects')
+  bool? get followRedirects;
+
+  /// false returns whatever the target answered, including a page that looks blocked or empty, as a normal billed result. Use it for a site whose real pages are mistaken for a block. Default: true.
+  @BuiltValueField(wireName: r'block_detection')
+  bool? get blockDetection;
+
+  /// How to use the host's preset, the settings we found to work best there (GET /v1/web/presets/{host} shows them). auto: parameters you set to something other than their default win, the preset fills in the rest. prefer: the preset wins over your engine, render_js, proxy_tier, country and headers. off: only your own parameters. On a host whose preset is enforced the enforced settings always apply; the response's preset.ignored lists the parameters that were not used. Default: auto.
+  @BuiltValueField(wireName: r'preset')
+  WebScrapeRequestPresetEnum? get preset;
+  // enum presetEnum {  auto,  prefer,  off,  };
+
   WebScrapeRequest._();
 
   factory WebScrapeRequest([void updates(WebScrapeRequestBuilder b)]) = _$WebScrapeRequest;
@@ -156,7 +178,10 @@ abstract class WebScrapeRequest implements Built<WebScrapeRequest, WebScrapeRequ
       ..video = false
       ..antiBot = false
       ..escalate = false
-      ..aiExtract = false;
+      ..aiExtract = false
+      ..followRedirects = true
+      ..blockDetection = true
+      ..preset = const WebScrapeRequestPresetEnum._('auto');
 
   @BuiltValueSerializer(custom: true)
   static Serializer<WebScrapeRequest> get serializer => _$WebScrapeRequestSerializer();
@@ -345,6 +370,34 @@ class _$WebScrapeRequestSerializer implements PrimitiveSerializer<WebScrapeReque
       yield serializers.serialize(
         object.aiPrompt,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.waitUntil != null) {
+      yield r'wait_until';
+      yield serializers.serialize(
+        object.waitUntil,
+        specifiedType: const FullType(WebScrapeRequestWaitUntilEnum),
+      );
+    }
+    if (object.followRedirects != null) {
+      yield r'follow_redirects';
+      yield serializers.serialize(
+        object.followRedirects,
+        specifiedType: const FullType(bool),
+      );
+    }
+    if (object.blockDetection != null) {
+      yield r'block_detection';
+      yield serializers.serialize(
+        object.blockDetection,
+        specifiedType: const FullType(bool),
+      );
+    }
+    if (object.preset != null) {
+      yield r'preset';
+      yield serializers.serialize(
+        object.preset,
+        specifiedType: const FullType(WebScrapeRequestPresetEnum),
       );
     }
   }
@@ -545,6 +598,34 @@ class _$WebScrapeRequestSerializer implements PrimitiveSerializer<WebScrapeReque
           ) as String;
           result.aiPrompt = valueDes;
           break;
+        case r'wait_until':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(WebScrapeRequestWaitUntilEnum),
+          ) as WebScrapeRequestWaitUntilEnum;
+          result.waitUntil = valueDes;
+          break;
+        case r'follow_redirects':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool;
+          result.followRedirects = valueDes;
+          break;
+        case r'block_detection':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool;
+          result.blockDetection = valueDes;
+          break;
+        case r'preset':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(WebScrapeRequestPresetEnum),
+          ) as WebScrapeRequestPresetEnum;
+          result.preset = valueDes;
+          break;
         default:
           unhandled.add(key);
           unhandled.add(value);
@@ -661,5 +742,48 @@ class WebScrapeRequestFormatEnum extends EnumClass {
 
   static BuiltSet<WebScrapeRequestFormatEnum> get values => _$webScrapeRequestFormatEnumValues;
   static WebScrapeRequestFormatEnum valueOf(String name) => _$webScrapeRequestFormatEnumValueOf(name);
+}
+
+class WebScrapeRequestWaitUntilEnum extends EnumClass {
+
+  /// Browser rendering only (set render_js: true): the page event to wait for before reading the page. networkidle waits until the page has made no network request for 500 ms, for pages that load their content late; it is the slowest. Default: domcontentloaded.
+  @BuiltValueEnumConst(wireName: r'commit')
+  static const WebScrapeRequestWaitUntilEnum commit = _$webScrapeRequestWaitUntilEnum_commit;
+  /// Browser rendering only (set render_js: true): the page event to wait for before reading the page. networkidle waits until the page has made no network request for 500 ms, for pages that load their content late; it is the slowest. Default: domcontentloaded.
+  @BuiltValueEnumConst(wireName: r'domcontentloaded')
+  static const WebScrapeRequestWaitUntilEnum domcontentloaded = _$webScrapeRequestWaitUntilEnum_domcontentloaded;
+  /// Browser rendering only (set render_js: true): the page event to wait for before reading the page. networkidle waits until the page has made no network request for 500 ms, for pages that load their content late; it is the slowest. Default: domcontentloaded.
+  @BuiltValueEnumConst(wireName: r'load')
+  static const WebScrapeRequestWaitUntilEnum load = _$webScrapeRequestWaitUntilEnum_load;
+  /// Browser rendering only (set render_js: true): the page event to wait for before reading the page. networkidle waits until the page has made no network request for 500 ms, for pages that load their content late; it is the slowest. Default: domcontentloaded.
+  @BuiltValueEnumConst(wireName: r'networkidle')
+  static const WebScrapeRequestWaitUntilEnum networkidle = _$webScrapeRequestWaitUntilEnum_networkidle;
+
+  static Serializer<WebScrapeRequestWaitUntilEnum> get serializer => _$webScrapeRequestWaitUntilEnumSerializer;
+
+  const WebScrapeRequestWaitUntilEnum._(String name): super(name);
+
+  static BuiltSet<WebScrapeRequestWaitUntilEnum> get values => _$webScrapeRequestWaitUntilEnumValues;
+  static WebScrapeRequestWaitUntilEnum valueOf(String name) => _$webScrapeRequestWaitUntilEnumValueOf(name);
+}
+
+class WebScrapeRequestPresetEnum extends EnumClass {
+
+  /// How to use the host's preset, the settings we found to work best there (GET /v1/web/presets/{host} shows them). auto: parameters you set to something other than their default win, the preset fills in the rest. prefer: the preset wins over your engine, render_js, proxy_tier, country and headers. off: only your own parameters. On a host whose preset is enforced the enforced settings always apply; the response's preset.ignored lists the parameters that were not used. Default: auto.
+  @BuiltValueEnumConst(wireName: r'auto')
+  static const WebScrapeRequestPresetEnum auto = _$webScrapeRequestPresetEnum_auto;
+  /// How to use the host's preset, the settings we found to work best there (GET /v1/web/presets/{host} shows them). auto: parameters you set to something other than their default win, the preset fills in the rest. prefer: the preset wins over your engine, render_js, proxy_tier, country and headers. off: only your own parameters. On a host whose preset is enforced the enforced settings always apply; the response's preset.ignored lists the parameters that were not used. Default: auto.
+  @BuiltValueEnumConst(wireName: r'prefer')
+  static const WebScrapeRequestPresetEnum prefer = _$webScrapeRequestPresetEnum_prefer;
+  /// How to use the host's preset, the settings we found to work best there (GET /v1/web/presets/{host} shows them). auto: parameters you set to something other than their default win, the preset fills in the rest. prefer: the preset wins over your engine, render_js, proxy_tier, country and headers. off: only your own parameters. On a host whose preset is enforced the enforced settings always apply; the response's preset.ignored lists the parameters that were not used. Default: auto.
+  @BuiltValueEnumConst(wireName: r'off')
+  static const WebScrapeRequestPresetEnum off = _$webScrapeRequestPresetEnum_off;
+
+  static Serializer<WebScrapeRequestPresetEnum> get serializer => _$webScrapeRequestPresetEnumSerializer;
+
+  const WebScrapeRequestPresetEnum._(String name): super(name);
+
+  static BuiltSet<WebScrapeRequestPresetEnum> get values => _$webScrapeRequestPresetEnumValues;
+  static WebScrapeRequestPresetEnum valueOf(String name) => _$webScrapeRequestPresetEnumValueOf(name);
 }
 
