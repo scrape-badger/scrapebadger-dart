@@ -1,3 +1,11 @@
+## 0.4.0
+
+- New: Kayak, 12 endpoints: flight, hotel and rental car search with every provider's price, flight and car price calendars, a calendar of low, medium and high hotel days for a city, destinations to explore, hotel details, rates and reviews, places and markets.
+- New: 16 Instagram endpoints: reels of a hashtag, trending audio and posts with an audio, location search with its top and recent posts, comment replies, oEmbed, single stories and highlights, pinned posts and videos of a user, search in a user's followers, and search for reels, music and suggestions.
+- New: `GET /v1/web/presets/{host}`, the web scraping preset of a site.
+- New options: `include_ads` on Google Search and Shopping, `image_only_fallback` on Google Lens, `min_price` and `max_price` on an Amazon seller's products.
+- Methods with new options take them in the API's order. If you pass optional parameters by position, check those calls.
+
 ## 0.3.0
 
 - New: 21 endpoints. X: account details, verified followers, newest followers and following, follower and following IDs, highlights, list search, list members and subscribers, community members, moderators and post search, and trend locations. Google: Trends search and trending now, Flights booking options, and the Ads Transparency endpoints.
