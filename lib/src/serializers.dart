@@ -160,6 +160,8 @@ import 'package:scrapebadger/src/model/kayak_flight_offer.dart';
 import 'package:scrapebadger/src/model/kayak_flight_search.dart';
 import 'package:scrapebadger/src/model/kayak_flight_segment.dart';
 import 'package:scrapebadger/src/model/kayak_hotel.dart';
+import 'package:scrapebadger/src/model/kayak_hotel_calendar.dart';
+import 'package:scrapebadger/src/model/kayak_hotel_calendar_day.dart';
 import 'package:scrapebadger/src/model/kayak_hotel_details.dart';
 import 'package:scrapebadger/src/model/kayak_hotel_filters.dart';
 import 'package:scrapebadger/src/model/kayak_hotel_offer.dart';
@@ -407,6 +409,8 @@ part 'serializers.g.dart';
   KayakFlightSearch,
   KayakFlightSegment,
   KayakHotel,
+  KayakHotelCalendar,
+  KayakHotelCalendarDay,
   KayakHotelDetails,
   KayakHotelFilters,
   KayakHotelOffer,

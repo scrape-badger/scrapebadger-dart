@@ -214,6 +214,8 @@ export 'package:scrapebadger/src/model/kayak_flight_offer.dart';
 export 'package:scrapebadger/src/model/kayak_flight_search.dart';
 export 'package:scrapebadger/src/model/kayak_flight_segment.dart';
 export 'package:scrapebadger/src/model/kayak_hotel.dart';
+export 'package:scrapebadger/src/model/kayak_hotel_calendar.dart';
+export 'package:scrapebadger/src/model/kayak_hotel_calendar_day.dart';
 export 'package:scrapebadger/src/model/kayak_hotel_details.dart';
 export 'package:scrapebadger/src/model/kayak_hotel_filters.dart';
 export 'package:scrapebadger/src/model/kayak_hotel_offer.dart';

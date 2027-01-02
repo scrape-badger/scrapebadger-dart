@@ -52,6 +52,15 @@ void main() {
       // TODO
     });
 
+    // Get hotel calendar
+    //
+    // Which days of the coming year are low, medium or high for hotels in a city, as Kayak rates them. Levels only, no prices, and only for the days Kayak has rated: usually 100 to 340 of them, depending on the city and the market. 5 credits; empty results free.
+    //
+    //Future<KayakHotelCalendar> kayakGetHotelCalendar(String destination, { String market, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    test('test kayakGetHotelCalendar', () async {
+      // TODO
+    });
+
     // Get hotel rates
     //
     // Every rate Kayak has for one hotel and one stay, by provider and room, cheapest first. `sign_in_required` marks prices that Kayak shows to its members only. 5 credits; empty results free.

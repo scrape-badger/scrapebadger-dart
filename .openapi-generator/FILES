@@ -181,6 +181,8 @@ doc/KayakFlightOffer.md
 doc/KayakFlightSearch.md
 doc/KayakFlightSegment.md
 doc/KayakHotel.md
+doc/KayakHotelCalendar.md
+doc/KayakHotelCalendarDay.md
 doc/KayakHotelDetails.md
 doc/KayakHotelFilters.md
 doc/KayakHotelOffer.md
@@ -515,6 +517,8 @@ lib/src/model/kayak_flight_offer.dart
 lib/src/model/kayak_flight_search.dart
 lib/src/model/kayak_flight_segment.dart
 lib/src/model/kayak_hotel.dart
+lib/src/model/kayak_hotel_calendar.dart
+lib/src/model/kayak_hotel_calendar_day.dart
 lib/src/model/kayak_hotel_details.dart
 lib/src/model/kayak_hotel_filters.dart
 lib/src/model/kayak_hotel_offer.dart
@@ -792,6 +796,8 @@ test/kayak_flight_offer_test.dart
 test/kayak_flight_search_test.dart
 test/kayak_flight_segment_test.dart
 test/kayak_flight_test.dart
+test/kayak_hotel_calendar_day_test.dart
+test/kayak_hotel_calendar_test.dart
 test/kayak_hotel_details_test.dart
 test/kayak_hotel_filters_test.dart
 test/kayak_hotel_offer_test.dart
