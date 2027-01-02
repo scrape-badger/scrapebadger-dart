@@ -1,0 +1,27 @@
+# scrapebadger.model.KayakHotelSearch
+
+## Load the model package
+```dart
+import 'package:scrapebadger/api.dart';
+```
+
+## Properties
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**market** | **String** | The country site asked. | 
+**currency** | **String** | The currency of every price, as ISO 4217. | 
+**destination** | [**KayakPlaceRef**](KayakPlaceRef.md) |  | 
+**checkIn** | **String** |  | 
+**checkOut** | **String** |  | 
+**nights** | **int** | Nights of the stay. | 
+**complete** | **bool** |  | 
+**totalResults** | **int** | Results of the search before filters. | 
+**filteredResults** | **int** | Results left by the filters. | 
+**page** | **int** | The page, from 1. | 
+**hotels** | [**BuiltList&lt;KayakHotel&gt;**](KayakHotel.md) |  | 
+**filters** | [**KayakHotelFilters**](KayakHotelFilters.md) | The values each filter can take in this search, with how many results have them and the lowest price. | 
+**url** | **String** | The same page on Kayak. | 
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

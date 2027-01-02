@@ -41,6 +41,7 @@ import 'package:scrapebadger/src/api/gumtree_api.dart';
 import 'package:scrapebadger/src/api/idealista_api.dart';
 import 'package:scrapebadger/src/api/immobiliare_api.dart';
 import 'package:scrapebadger/src/api/instagram_api.dart';
+import 'package:scrapebadger/src/api/kayak_api.dart';
 import 'package:scrapebadger/src/api/leboncoin_api.dart';
 import 'package:scrapebadger/src/api/linked_in_api.dart';
 import 'package:scrapebadger/src/api/loop_net_api.dart';
@@ -310,6 +311,12 @@ class Scrapebadger {
   /// by doing that all interceptors will not be executed
   InstagramApi getInstagramApi() {
     return InstagramApi(dio, serializers);
+  }
+
+  /// Get KayakApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  KayakApi getKayakApi() {
+    return KayakApi(dio, serializers);
   }
 
   /// Get LeboncoinApi instance, base route and serializer can be overridden by a given but be careful,

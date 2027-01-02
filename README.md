@@ -465,6 +465,19 @@ Class | Method | HTTP request | Description
 [*InstagramApi*](doc/InstagramApi.md) | [**instagramTopHashtagPosts**](doc/InstagramApi.md#instagramtophashtagposts) | **GET** /v1/instagram/hashtags/{tag}/top | Top hashtag posts
 [*InstagramApi*](doc/InstagramApi.md) | [**instagramTopLocationPosts**](doc/InstagramApi.md#instagramtoplocationposts) | **GET** /v1/instagram/locations/{location_pk}/top | Top location posts
 [*InstagramApi*](doc/InstagramApi.md) | [**instagramTrendingAudio**](doc/InstagramApi.md#instagramtrendingaudio) | **GET** /v1/instagram/audio/trending | Trending audio
+[*KayakApi*](doc/KayakApi.md) | [**kayakExploreDestinations**](doc/KayakApi.md#kayakexploredestinations) | **GET** /v1/kayak/flights/explore | Explore destinations
+[*KayakApi*](doc/KayakApi.md) | [**kayakFindPlaces**](doc/KayakApi.md#kayakfindplaces) | **GET** /v1/kayak/places | Find places
+[*KayakApi*](doc/KayakApi.md) | [**kayakGetCarPriceCalendar**](doc/KayakApi.md#kayakgetcarpricecalendar) | **GET** /v1/kayak/cars/calendar | Get car price calendar
+[*KayakApi*](doc/KayakApi.md) | [**kayakGetFlightPriceCalendar**](doc/KayakApi.md#kayakgetflightpricecalendar) | **GET** /v1/kayak/flights/calendar | Get flight price calendar
+[*KayakApi*](doc/KayakApi.md) | [**kayakGetHotel**](doc/KayakApi.md#kayakgethotel) | **GET** /v1/kayak/hotels/{hotel_id} | Get hotel
+[*KayakApi*](doc/KayakApi.md) | [**kayakGetHotelRates**](doc/KayakApi.md#kayakgethotelrates) | **GET** /v1/kayak/hotels/{hotel_id}/rates | Get hotel rates
+[*KayakApi*](doc/KayakApi.md) | [**kayakGetHotelReviews**](doc/KayakApi.md#kayakgethotelreviews) | **GET** /v1/kayak/hotels/{hotel_id}/reviews | Get hotel reviews
+[*KayakApi*](doc/KayakApi.md) | [**kayakKayakScraperHealthCheck**](doc/KayakApi.md#kayakkayakscraperhealthcheck) | **GET** /v1/kayak/health | Kayak scraper health check
+[*KayakApi*](doc/KayakApi.md) | [**kayakKayakScraperHealthCheckHead**](doc/KayakApi.md#kayakkayakscraperhealthcheckhead) | **HEAD** /v1/kayak/health | Kayak scraper health check
+[*KayakApi*](doc/KayakApi.md) | [**kayakListMarkets**](doc/KayakApi.md#kayaklistmarkets) | **GET** /v1/kayak/markets | List markets
+[*KayakApi*](doc/KayakApi.md) | [**kayakSearchFlights**](doc/KayakApi.md#kayaksearchflights) | **GET** /v1/kayak/flights/search | Search flights
+[*KayakApi*](doc/KayakApi.md) | [**kayakSearchHotels**](doc/KayakApi.md#kayaksearchhotels) | **GET** /v1/kayak/hotels/search | Search hotels
+[*KayakApi*](doc/KayakApi.md) | [**kayakSearchRentalCars**](doc/KayakApi.md#kayaksearchrentalcars) | **GET** /v1/kayak/cars/search | Search rental cars
 [*LeboncoinApi*](doc/LeboncoinApi.md) | [**leboncoinGetASellerSAds**](doc/LeboncoinApi.md#leboncoingetasellersads) | **GET** /v1/leboncoin/sellers/{user_id}/listings | Get a seller&#39;s ads
 [*LeboncoinApi*](doc/LeboncoinApi.md) | [**leboncoinGetAdDetail**](doc/LeboncoinApi.md#leboncoingetaddetail) | **GET** /v1/leboncoin/ads/{list_id} | Get ad detail
 [*LeboncoinApi*](doc/LeboncoinApi.md) | [**leboncoinGetSellerProfile**](doc/LeboncoinApi.md#leboncoingetsellerprofile) | **GET** /v1/leboncoin/sellers/{user_id} | Get seller profile
@@ -964,6 +977,52 @@ Class | Method | HTTP request | Description
  - [GrokBrandVisibilityRequest](doc/GrokBrandVisibilityRequest.md)
  - [HTTPValidationError](doc/HTTPValidationError.md)
  - [ItemDetailResponse](doc/ItemDetailResponse.md)
+ - [KayakAirline](doc/KayakAirline.md)
+ - [KayakAirport](doc/KayakAirport.md)
+ - [KayakAmenityGroup](doc/KayakAmenityGroup.md)
+ - [KayakBagAllowance](doc/KayakBagAllowance.md)
+ - [KayakBed](doc/KayakBed.md)
+ - [KayakCalendar](doc/KayakCalendar.md)
+ - [KayakCalendarDay](doc/KayakCalendarDay.md)
+ - [KayakCar](doc/KayakCar.md)
+ - [KayakCarFilters](doc/KayakCarFilters.md)
+ - [KayakCarLocation](doc/KayakCarLocation.md)
+ - [KayakCarOffer](doc/KayakCarOffer.md)
+ - [KayakCarSearch](doc/KayakCarSearch.md)
+ - [KayakCountedText](doc/KayakCountedText.md)
+ - [KayakExplore](doc/KayakExplore.md)
+ - [KayakExploreDestination](doc/KayakExploreDestination.md)
+ - [KayakFilterOption](doc/KayakFilterOption.md)
+ - [KayakFlight](doc/KayakFlight.md)
+ - [KayakFlightFilters](doc/KayakFlightFilters.md)
+ - [KayakFlightLeg](doc/KayakFlightLeg.md)
+ - [KayakFlightOffer](doc/KayakFlightOffer.md)
+ - [KayakFlightSearch](doc/KayakFlightSearch.md)
+ - [KayakFlightSegment](doc/KayakFlightSegment.md)
+ - [KayakHotel](doc/KayakHotel.md)
+ - [KayakHotelDetails](doc/KayakHotelDetails.md)
+ - [KayakHotelFilters](doc/KayakHotelFilters.md)
+ - [KayakHotelOffer](doc/KayakHotelOffer.md)
+ - [KayakHotelRates](doc/KayakHotelRates.md)
+ - [KayakHotelReviews](doc/KayakHotelReviews.md)
+ - [KayakHotelSearch](doc/KayakHotelSearch.md)
+ - [KayakMarket](doc/KayakMarket.md)
+ - [KayakMarkets](doc/KayakMarkets.md)
+ - [KayakNamedCode](doc/KayakNamedCode.md)
+ - [KayakNearbyPlace](doc/KayakNearbyPlace.md)
+ - [KayakPassengers](doc/KayakPassengers.md)
+ - [KayakPhoto](doc/KayakPhoto.md)
+ - [KayakPlace](doc/KayakPlace.md)
+ - [KayakPlaceRef](doc/KayakPlaceRef.md)
+ - [KayakPlaces](doc/KayakPlaces.md)
+ - [KayakPolicy](doc/KayakPolicy.md)
+ - [KayakPriceSummary](doc/KayakPriceSummary.md)
+ - [KayakRate](doc/KayakRate.md)
+ - [KayakRating](doc/KayakRating.md)
+ - [KayakReview](doc/KayakReview.md)
+ - [KayakReviewSummary](doc/KayakReviewSummary.md)
+ - [KayakSearchedLeg](doc/KayakSearchedLeg.md)
+ - [KayakTravelerCounts](doc/KayakTravelerCounts.md)
  - [Language](doc/Language.md)
  - [Location](doc/Location.md)
  - [MarketsResponse](doc/MarketsResponse.md)
