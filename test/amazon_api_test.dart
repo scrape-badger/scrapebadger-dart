@@ -92,7 +92,7 @@ void main() {
     //
     // Products listed in a seller's storefront.
     //
-    //Future<JsonObject> amazonGetSellerStorefrontProducts(String sellerId, { String domain, int page, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
+    //Future<JsonObject> amazonGetSellerStorefrontProducts(String sellerId, { String domain, int page, double minPrice, double maxPrice, String prefer, String xCallbackURL, String idempotencyKey, bool async_, int asyncWait, String callbackUrl, String idempotencyKey2 }) async
     test('test amazonGetSellerStorefrontProducts', () async {
       // TODO
     });
